@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Si-Yu Fang portfolio</title>
+<meta name="claude:search" content="The portfolio of Si-Yu Fang, a data science student. Lists projects in electricity price forecasting, document extraction with language models, streaming data and web development, each with a write-up page and a chart or screenshot. Plain black and grey text on white. Also: personal site, resume site.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#141414);--ink:light-dark(#141414,#f0f0f0);--text:light-dark(#4a4a4a,#b9b9b9);--soft:light-dark(#6b6b6b,#969696);--line:light-dark(#e6e6e6,#303030);--ul:light-dark(#bdbdbd,#5a5a5a);--bar:light-dark(#f4f4f4,#202020)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:32px}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;color:var(--ink);font-weight:500;font-size:16px;line-height:1.5}
+p{margin:0;text-wrap:pretty}ul{margin:0;padding:0;list-style:none}[hidden]{display:none!important}
+a{color:var(--ink);text-decoration:underline 1px var(--ul);text-underline-offset:4px;transition:text-decoration-color .15s}a:hover{text-decoration-color:currentColor}
+:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:2px}[tabindex="-1"]:focus{outline:0}
+.main{display:grid;gap:64px}.about{display:grid;gap:16px}
+section>h2{margin-bottom:20px}
+.rows{display:grid;gap:32px}
+.date{font-size:14px;line-height:24px;color:var(--soft);font-variant-numeric:tabular-nums}
+.tags{font-size:14px;color:var(--soft);margin-top:8px}
+img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:4px}
+.links{display:flex;flex-wrap:wrap;gap:0 20px}.links a,.menu a{min-height:44px;display:inline-flex;align-items:center}
+
+/* Home */
+.home{max-width:1080px;margin:auto;padding:clamp(40px,7vw,88px) max(20px,4vw)}
+.side h1{font-size:32px;line-height:1.2;letter-spacing:-.025em;font-weight:600}
+.side{display:grid;gap:28px;align-content:start;margin-bottom:56px}.role{color:var(--ink);margin-top:6px}
+.menu{display:none}
+.row{display:grid;gap:4px 24px}
+.thumb{max-width:260px}
+@media(min-width:680px){
+.home{display:grid;grid-template-columns:minmax(190px,.62fr) 1fr;gap:clamp(36px,7vw,96px)}
+.side{position:sticky;top:clamp(32px,7vw,88px);align-self:start;margin:0}
+.menu{display:grid;justify-items:start}.menu a{color:var(--soft);text-decoration:none;min-height:36px}.menu a:hover,.menu .on{color:var(--ink)}.menu .on{font-weight:500}
+}
+@media(min-width:940px){.row{grid-template-columns:120px 1fr}.p{grid-template-columns:160px 1fr}.thumb img{margin-top:4px}.p .date{display:none}}
+
+/* Project page */
+.case{max-width:680px;margin:auto;padding:clamp(28px,5vw,56px) 20px 80px;display:grid;gap:44px}
+.case h1{font-size:28px;line-height:1.25;letter-spacing:-.02em;font-weight:600;margin-bottom:10px}
+.case figure{margin:0 min(0px,calc((640px - min(92vw,920px))/2))}figcaption{font-size:14px;color:var(--soft);margin-top:10px}
+.case section{display:grid;gap:14px}.case section>h2{margin:0}.case ul{list-style:disc;padding-left:1.1em;display:grid;gap:8px}
+dl{margin:0;display:grid;gap:6px}dl div{display:grid;grid-template-columns:120px 1fr}dt{color:var(--soft)}dd{margin:0;color:var(--ink)}
+.pager{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 24px;border-top:1px solid var(--line);padding-top:18px}.pager a{min-height:44px;display:flex;align-items:center}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.thumb{display:block;align-self:start}.thumb img{aspect-ratio:16/10;object-fit:cover;object-position:0 0}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:9px 0 9px 14px;border-bottom:1px solid var(--line);font-weight:400}th:first-child,td:first-child{text-align:left;padding-left:0}th{color:var(--soft)}td{color:var(--ink)}
+</style></head><body>
+<main>
+<div id="v-home" class="home">
+ <header class="side"><div><h1 tabindex="-1">Si-Yu Fang</h1><p class="role">Data science student</p></div>
+  <nav class="menu" aria-label="Sections"><a href="#about">About</a><a href="#projects">Projects</a><a href="#other">Other work</a><a href="#education">Education</a></nav>
+  <div class="links"><a href="https://github.com/RaphaFang">GitHub</a></div></header>
+ <div class="main">
+  <section class="about" id="about"><p>I study data science at the University of Southern Denmark. I like problems with messy real data, and I care about knowing when a result can be trusted.</p>
+   <p>My thesis is about <a href="#energy">trading in the Danish electricity market</a>. I also work on <a href="#reports">reading company reports with language models</a>. Before my studies here I built <a href="#stock">real-time data pipelines</a> and <a href="#taipei">web applications</a>.</p></section>
+  <section id="projects"><h2>Projects</h2><ul class="rows" id="list"></ul></section>
+  <section id="other"><h2>Other work</h2><ul class="rows" id="more"></ul></section>
+  <section id="education"><h2>Education</h2><ul class="rows"><li class="row"><span class="date">2025 to now</span><div><h3>Data Science, University of Southern Denmark</h3><p>Coursework in statistics, machine learning, deep learning, data mining and algorithms.</p></div></li></ul></section>
+ </div></div>
+<div id="v-case" class="case" hidden></div>
+</main>
+<script src="projects.js"></script>
+<script>{
+const $=i=>document.getElementById(i),G='https://github.com/RaphaFang/';
+$('list').innerHTML=projects.map(p=>`<li class="row p"><a class="thumb" href="#${p.id}" tabindex="-1" aria-hidden="true"><img src="media/${p.id}.png" alt=""></a><span class="date">${p.year}</span><div><h3><a href="#${p.id}">${p.name}</a></h3><p>${p.line}</p><p class="tags">${p.stack}</p></div></li>`).join('');
+$('more').innerHTML=other.map(o=>`<li class="row"><span class="date">${o.year}</span><div><h3><a href="${G+o.repo}">${o.name}</a></h3><p>${o.line}</p><p class="tags">${o.stack}</p></div></li>`).join('');
+const block=b=>typeof b=='string'?`<p>${b}</p>`:b.list?`<ul>${b.list.map(t=>`<li>${t}</li>`).join('')}</ul>`:`<div class="scroll"><table><thead><tr>${b.table[0].map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${b.table.slice(1).map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+const page=p=>{const n=projects[(projects.indexOf(p)+1)%projects.length];return `<a href="#home" style="justify-self:start">Si-Yu Fang</a>
+<header><h1 tabindex="-1">${p.name}</h1><p>${p.line}</p></header>
+<figure><img src="media/${p.id}.png" alt="${p.alt}"><figcaption>${p.cap}</figcaption></figure>
+<dl>${[['Year',p.year],['Status',p.status],['Role',p.role],['Built with',p.stack],['Source',`<a href="${G+p.repo}">GitHub</a>`]].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>
+${p.body.map(([h,...b])=>`<section><h2>${h}</h2>${b.map(block).join('')}</section>`).join('')}
+<div class="pager"><a href="#projects">All projects</a><a href="#${n.id}">Next: ${n.name}</a></div>`};
+const secs=['about','projects','other','education'];let pick='';for(const e of ['wheel','touchmove','keydown'])addEventListener(e,()=>pick='',{passive:true});
+const mark=()=>{const end=innerHeight+scrollY>=document.documentElement.scrollHeight-4;let on='about';for(const s of secs)if($(s).getBoundingClientRect().top<innerHeight*.35)on=s;if(end&&scrollY>0)on='education';if(pick)on=pick;document.querySelectorAll('.menu a').forEach(a=>a.classList.toggle('on',a.hash=='#'+on))};
+const show=first=>{const h=location.hash.slice(1),p=projects.find(x=>x.id==h);pick=secs.includes(h)?h:'';if(p)$('v-case').innerHTML=page(p);$('v-home').hidden=!!p;$('v-case').hidden=!p;
+ if(pick)$(h).scrollIntoView();else if(!first||p){scrollTo(0,0);(p?$('v-case'):$('v-home')).querySelector('h1').focus({preventScroll:true})}mark()};
+addEventListener('scroll',mark,{passive:true});addEventListener('hashchange',()=>show());show(true);
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&a.hash==location.hash){e.preventDefault();show()}});
+}</script></body></html>
