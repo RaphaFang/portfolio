@@ -25,9 +25,6 @@ pip install matplotlib
 python scripts/make_charts.py path/to/lang_db
 ```
 
-## Still to confirm
+## Status and open questions
 
-- Name to show, degree title and start date
-- Contact email and work experience
-- The reasons given for building each project
-- A full screenshot of Taipei Day Trip with its photos
+See [`HANDOVER.md`](HANDOVER.md).
