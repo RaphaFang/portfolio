@@ -10,7 +10,7 @@ const projects=[
  line:'First place in a small Kaggle competition. Answer the survey and see what the model says.'},
 {id:'bitcoin',name:'Bitcoin Insights',status:'',date:'Aug – Oct 2025',year:'2025',role:'Solo project',topic:'Data engineering',tech:['Kafka','Flink','ClickHouse','Python','FastAPI','DuckDB'],repo:'Crypto-Insights',
  line:'An alert when the price of Bitcoin moves unusually far from its average.'},
-{id:'kolding',name:'Kolding Pulse',status:'',date:'May 2026',year:'2026',role:'Hackathon team. I worked on parking.',topic:'Data engineering',tech:['Python','FastAPI','DuckDB'],repo:'hackathon_2026',
+{id:'kolding',name:'Kolding Pulse',status:'',date:'May 2025',year:'2025',role:'Hackathon team. I worked on parking.',topic:'Data engineering',tech:['Python','FastAPI','DuckDB'],repo:'hackathon_2026',
  line:'A dashboard about the city centre of Kolding: who is there, how long they stay and how full the car parks may be.'},
 {id:'taipei',name:'Taipei Day Trip',status:'',date:'Jun – Jul 2024',year:'2024',role:'Solo project, front end and back end',topic:'Web applications',tech:['Python','FastAPI','SQL','JavaScript'],repo:'Taipei-Day-Trip--DONE',
  line:'Browse sights in Taipei by metro station, book a trip and check out.'},

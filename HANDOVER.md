@@ -42,7 +42,6 @@
 | 5 | 來源 repo 的分支要合併 | 使用者同意後，2026-12-24 已推上去：`sdu-25-final-team-project` 的 `short-readme`、`hackathon_2026` 的 `finished-dashboard`。等使用者開 PR 合併 |
 | 6 | TextTrace 自己的 repo | 已推到 `RaphaFang/TextTrace` 的 main（commit `0dcc5f7`）。使用者同意改載入模型的方式，所以 `models/classifier.py` 改用 numpy，另外加了 `models/detector.npz` 和 `scripts/pack_detector.py`。隊友其他的程式和 README 都沒動，README 裡列的模型檔名還是舊的。網站的 Code 連結和 `docker-compose.yml` 都改用這個 fork。不用 FastAPI 重做 |
 | 7 | 論文要不要也放一張 Coming soon 卡片 | 目前只寫在 About 和 Education |
-| 8 | Kolding Pulse 是 2025 還是 2026？ | 使用者 2026-12-25 說是 2025。但 commit 是 2026-05-22 到 27，資料是 2026 年 2 月到 5 月，履歷也寫 05/2026，所以先保留 May 2026，等使用者確認 |
 
 ## 和報告不一致的地方
 
@@ -118,6 +117,7 @@
 
 | 日期 | 決定 | 原因 |
 | --- | --- | --- |
+| 2026-12-25 | Kolding Pulse 列在 2025（May 2025） | 使用者看過不一致的地方後決定。commit 是 2026-05-22 到 27，履歷寫 05/2026，頁面上的資料日期是 2026 年 2 月到 5 月，這些都沒改。原版頁面最上面的列拿掉了年份 |
 | 2026-12-25 | Bitcoin 頁刪掉 Live price，警示放最上面，算法放在它下面 | 使用者決定。10 秒平均仍在伺服器上計算，再合成每分鐘的價格。瀏覽器現在每分鐘更新一次 |
 | 2026-12-25 | Diabetes 的結果先顯示 Yes 或 No，分數放在下面 | 使用者原本的輸出就是 Yes／No。50% 的界線在 `nb2_complete_process.ipynb` 測過（0.30 到 0.70，0.50 的正確率最高，0.7576） |
 | 2026-12-25 | Kolding 頁先說明專案，再說明使用者的部分，然後才是模擬 | 使用者要求。原本頁尾的「Who did what」併到這裡 |

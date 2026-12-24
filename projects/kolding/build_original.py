@@ -66,7 +66,7 @@ dump("about", {"special": sorted(d for d in special if d > days[-1]), "first": d
 # 2. Pages
 plotly_js = pathlib.Path(plotly.__file__).parent / "package_data/plotly.min.js"
 shutil.copy(plotly_js, out / "plotly.min.js")
-NOTE = ('<div class="copy-note">Hackathon project, May 2026. This is not an official site of Kolding Municipality. The data runs from 9 February to 8 May 2026, '
+NOTE = ('<div class="copy-note">Hackathon project. This is not an official site of Kolding Municipality. The data runs from 9 February to 8 May 2026, '
         'and parking use is simulated. The AI chat of the original is left out. <a href="/projects/kolding/">Back to the project page</a></div>')
 CSS = '''<style>.copy-note{background:#17324d;color:#fff;font:500 14px/1.45 Inter,system-ui,sans-serif;padding:10px 20px;text-align:center}.photo-by{margin:0;padding:18px 20px;text-align:center;font:400 14px/1.5 system-ui,sans-serif;color:#5b6675}.photo-by a{color:inherit}.copy-note a{color:#fff;text-decoration:underline;white-space:nowrap}
 .navbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 24px;height:auto}.nav-left{display:none}.nav-center{text-align:left}.nav-right{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0}
