@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>TextTrace</title><!-- share --><meta name="description" content="Was a text written by a person or by AI? See which words give it away."><meta property="og:type" content="website"><meta property="og:url" content="https://raphaelfang.com/projects/texttrace/"><meta property="og:title" content="TextTrace · Si-Yu Fang"><meta property="og:description" content="Was a text written by a person or by AI? See which words give it away."><meta property="og:image" content="https://raphaelfang.com/share/texttrace.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><!-- /share --><script src="/shared/shell.js"></script><link rel="stylesheet" href="/shared/base.css">
+<style>
+#words{font-size:18px;line-height:1.85;overflow-wrap:anywhere;margin-inline:-6px;padding-inline:6px}#words.long{max-height:560px;overflow-y:auto;scrollbar-width:thin}
+#words span{border-radius:5px;padding:2px 3px;margin:0 -1px;transition:opacity .15s;cursor:default}#words .wait{opacity:.3}#words .same{box-shadow:0 0 0 2px var(--ink)}
+textarea{font:inherit;font-size:17px;line-height:1.5;color:inherit;width:100%;min-height:260px;padding:14px;border:0;border-radius:14px;background:var(--well);resize:vertical}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+.sides{display:grid;grid-template-columns:1fr 1fr;gap:18px}.sides h3{font-size:15px;margin-bottom:6px}.sides button{display:grid;gap:5px;width:100%;min-height:44px;align-content:center;font-size:15px;border-radius:8px}.sides button i{display:block;height:5px;border-radius:3px;background:var(--c1)}#toai i{background:var(--c2)}.sides [aria-pressed=true]{font-weight:700}
+#pai{color:var(--ink)}#pbar{background:var(--c1)}#pbar i{background:var(--c2);transition:none}
+#line,#ruler,#hexa{touch-action:pan-y}.chart .human{fill:var(--c1);opacity:.16}.chart .robot{fill:var(--c2);opacity:.24}.chart .path{fill:none;stroke:var(--ink);stroke-width:2;stroke-linejoin:round}.chart .now{stroke:var(--ink);stroke-width:1.5}.chart .trail{fill:none;stroke:var(--c2);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.chart .end{fill:var(--c2);stroke:var(--card);stroke-width:3}.chart .half{stroke:var(--soft);stroke-dasharray:3 4}.chart .name{font-size:15px;font-weight:600;fill:var(--ink)}.chart .share{font-size:14px}
+#matrix td{text-align:center;padding:12px 4px;border:2px solid var(--card);border-radius:8px}#matrix th{border:0;padding:8px 4px;text-align:center}#matrix tr>th:first-child{text-align:left;padding-right:10px}#matrix .ok{font-weight:700}#matrix table{border-collapse:separate;border-spacing:0;min-width:300px}
+#sources li{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:8px 0}#sources .bar{grid-column:1/-1}
+#picks{max-width:560px}#picks button{padding-inline:4px}
+</style></head>
+<body data-project="texttrace"><main>
+<header id="head"></header>
+<section class="demo"><h2>Try it</h2>
+ <div class="seg" id="picks" role="group" aria-label="Choose a text"><button data-pick="alice" aria-pressed="true">Alice</button><button data-pick="ai" aria-pressed="false">By AI</button><button data-pick="mixed" aria-pressed="false">Alice by AI</button><button data-pick="own" aria-pressed="false">Your text</button></div>
+ <div class="cols wide">
+  <div class="panel">
+   <form id="form" hidden style="display:grid;gap:14px"><label for="text">Paste an English text, best with 50 words or more.</label><textarea id="text" maxlength="8000" spellcheck="false"></textarea><div class="acts"><button class="btn">Read it</button></div><p class="foot">Your text is only used for this answer. It is not stored.</p></form>
+   <div id="shown" style="display:grid;gap:16px"><p id="truth" class="foot"></p><div id="words" tabindex="0" role="region" aria-label="The text. Coloured words push the answer."></div>
+    <p class="key"><span>Sounds human</span><span style="--k:var(--c2)">Sounds like AI</span></p></div>
+  </div>
+  <div class="panel stick"><div><p class="soft">Chance that AI wrote it</p><p class="big" id="pai">&nbsp;</p></div><div class="bar" id="pbar" aria-hidden="true"><i id="fill" style="width:0"></i></div><p id="say" aria-live="polite"></p>
+   <div class="field"><label for="at">Words read<output id="o-at"></output></label><input type="range" id="at" min="1" max="2" value="2"></div>
+   <div class="acts"><button class="btn quiet" id="play">Read it word by word</button></div>
+   <div class="sides"><div><h3>Most human words</h3><div id="tohuman"></div></div><div><h3>Most AI words</h3><div id="toai"></div></div></div></div>
+ </div>
+ <div class="panel"><h3>How the answer changes with every word</h3><p class="key"><span>Chance of a person</span><span style="--k:var(--c2)">Chance of AI</span></p><svg class="chart" id="line" viewBox="0 0 900 250" role="img" aria-label="Chance that AI wrote the text after every word"></svg></div>
+ <div class="cols" id="more"><div class="panel"><h3>How much AI?</h3><p class="soft" id="say-task"></p><svg class="chart" id="ruler" viewBox="0 0 480 330" role="img" aria-label="Place between human and AI after every word"></svg></div>
+  <div class="panel"><h3>Which model?</h3><p class="soft" id="say-model"></p><svg class="chart" id="hexa" viewBox="0 0 480 330" role="img" aria-label="Pull of the six models after every word"></svg></div></div>
+ <p class="foot" id="nomore" hidden>The other two questions, how much AI and which model, only make sense for AI texts. The detector reads this one as human.</p></section>
+<section><h2>Can you trust it?</h2><div class="panel"><div class="stats" id="stats"></div><p>We tested it on 59,039 texts it had never seen. It is good at telling a person from AI. It is much weaker at saying what the AI did, because a polished and a rewritten text look alike.</p>
+  <p>Even then, one answer about one person proves nothing. In our test, 544 texts written by people were called AI.</p></div>
+ <div class="cols wide"><div class="panel"><h3>Where it goes wrong</h3><div class="seg" role="group" aria-label="Choose a question"><button data-ask="written" aria-pressed="true">Who</button><button data-ask="task" aria-pressed="false">How much</button><button data-ask="model" aria-pressed="false">Model</button></div><div class="tbl" id="matrix"></div><p class="foot">Each row is what the text really was. The columns are what the detector said, in percent of the row.</p></div>
+  <div class="panel"><h3>Wrong answers by kind of text</h3><ul id="sources"></ul><p class="foot">Share of texts where it mixed up a person and AI. The mixed texts come from the MIRAGE dataset. The scale ends at 10%.</p></div></div></section>
+<section><h2>How it works</h2><div class="cols"><div class="panel"><h3>The detector</h3><ul class="points"><li>It counts words, pairs of words and short pieces of words, 400,000 in total. It does not understand the text.</li><li>Two simple models (logistic regression) turn the counts into answers. That is why we can show how hard each word pushes.</li><li>The data comes from three public datasets with peer reviews, Reddit posts, questions and mixed texts such as news, 293,316 texts in all.</li><li>Texts about the same paper or question never appear in both training and test.</li></ul></div>
+ <div class="panel"><h3>My part</h3><ul class="points"><li>I cleaned the three datasets and merged them into one.</li><li>I trained the detector and compared versions of it.</li><li>I also tried to read the answer from inside a small language model, SmolLM2-360M. We went back to word counts, because they were enough and left more time for the views.</li><li>I worked on the layout of the app, with windows that can be moved and closed.</li></ul></div></div>
+ <p class="foot">The original is a Streamlit app with seven windows. This page uses the same trained models and four of its views. It reads the first 600 words, the original reads 1,500.</p></section>
+</main>
+<script src="/projects.js"></script><script src="/shared/glass.js"></script><script src="/shared/page.js"></script><script src="page.js"></script>
+</body></html>

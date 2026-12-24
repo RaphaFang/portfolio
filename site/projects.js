@@ -4,6 +4,8 @@ const topics=['LLM','Machine learning','Data engineering','Web applications','St
 const projects=[
 {id:'reports',name:'Reading Danish annual reports',status:'new',date:'December 2026',year:'2026',role:'Solo project',topic:'LLM',tech:['Python','Language models','Vector search'],repo:'News-and-Market-Sentiment-Analytics',report:true,
  line:'Can a language model on my own computer pull reliable facts out of company reports?'},
+{id:'texttrace',name:'TextTrace',status:'new',date:'December 2026',year:'2026',role:'Team of three. I prepared the data and trained the detector.',topic:'Machine learning',tech:['Python','scikit-learn','Streamlit'],owner:'AjayKumar-DS',repo:'TextTrace-AI-or-Human',report:true,
+ line:'Was a text written by a person or by AI? See which words give it away.'},
 {id:'diabetes',name:'Diabetes prediction',status:'',date:'October 2026',year:'2026',role:'Solo project',topic:'Machine learning',tech:['Python','scikit-learn'],repo:'sdu-ds-2026-fall/tree/main/AML/kaggle',
  line:'First place in a small Kaggle competition. Answer the survey and see what the model says.'},
 {id:'bitcoin',name:'Bitcoin Insights',status:'',date:'September 2025 to January 2026',year:'2025',role:'Solo project',topic:'Data engineering',tech:['Kafka','Flink','ClickHouse','Python','FastAPI','DuckDB'],repo:'Crypto-Insights',

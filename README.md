@@ -21,6 +21,9 @@ python -m uvicorn app.main:app --reload --port 4173
 | --- | --- |
 | `site/projects.js` | The list of projects: name, text, topic, technology, status. Edit this for most changes. |
 | `site/index.html`, `site/home.js` | Home page |
+| `site/share/` | Pictures shown when a link is shared, made by `scripts/make_share_images.py` |
+| `readmes/` | README drafts for the source repositories |
+| `site/hero.js` | The dots at the top of the home page. They read their shapes from `site/covers.js`. |
 | `site/shared/` | Look and controls shared by every page |
 | `site/covers.js` | Home page pictures, made by `scripts/make_covers.py` from the projects' own data |
 | `projects/<id>/` | One folder per project: page, API and data. See [`projects/README.md`](projects/README.md). |

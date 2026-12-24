@@ -6,9 +6,13 @@ Start the site first, then: python scripts/make_covers.py [http://127.0.0.1:4173
 
 import datetime as dt
 import json
+import math
 import pathlib
+import re
 import sys
 import urllib.request
+
+import duckdb
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BASE = sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:4173"
@@ -62,6 +66,33 @@ def reports():
     )
 
 
+def texttrace():
+    """The start of the example written by AI. The colour of a word is how hard it pushes the answer."""
+    from PIL import ImageFont
+
+    page = (ROOT / "projects/texttrace/page/page.js").read_text()
+    text = re.search(r"\nai:\{.*?text:`(.*?)`", page, re.S)[1].replace("\\n", "\n")
+    d = get("texttrace/read", {"text": text})
+    font = ImageFont.truetype("/System/Library/Fonts/Helvetica.ttc", 23)
+    top = sorted(map(abs, d["push"]))[int(len(d["push"]) * 0.95)]
+    x, y, words, bars = PAD, 34, "", ""
+    for word, push in zip(d["words"], d["push"]):
+        w = round(font.getlength(word), 1)
+        if x + w > W - PAD:
+            x, y = PAD, y + 41
+        if y > H - 8:
+            break
+        side, strong = "mark" if push > 0 else "hot", min(1, abs(push) / top)
+        words += (
+            f'<rect class="{side}" fill-opacity="{0.06 + 0.4 * strong:.2f}" x="{x - 3:.1f}" y="{y - 23}" width="{w + 6:.1f}" height="31" rx="6"/>'
+            f'<text class="word" x="{x:.1f}" y="{y}" textLength="{w}">{word}</text>'
+        )
+        # For the dots at the top of the home page: a word is a row of dots, grey if it says little
+        bars += f'<rect class="{side if strong > 0.3 else "grey"}" x="{x:.1f}" y="{y - 12}" width="{w}" height="8" rx="4"/>'
+        x += w + 10
+    return svg(words), svg(bars)
+
+
 def diabetes():
     # The page's starting answers: 245 of 442 people with a similar score had diabetes
     share = 245 / 442
@@ -90,6 +121,18 @@ def kolding():
         f'<path class="area" d="{path(band)}Z"/><path class="line" d="{path(p)}"/>'
         + dots([p[r["hour"]] for r in h if r["unusual"]], 7)
     )
+
+
+def taipei():
+    """The 58 sights at their places on the map. Used by the dots at the top of the home page."""
+    with duckdb.connect(str(ROOT / "projects/taipei/data.duckdb"), read_only=True) as db:
+        at = db.execute("select lng, lat from attraction").fetchall()
+    # One degree of longitude is shorter than one of latitude this far north
+    east, north = [a * math.cos(math.radians(25)) for a, _ in at], [b for _, b in at]
+    size = min((W - 40) / (max(east) - min(east)), (H - 20) / (max(north) - min(north)))
+    mid = lambda v: (min(v) + max(v)) / 2
+    spots = [(round(W / 2 + (a - mid(east)) * size, 1), round(H / 2 - (b - mid(north)) * size, 1)) for a, b in zip(east, north)]
+    return svg("".join(f'<circle class="full" cx="{x}" cy="{y}" r="4.5"/>' for x, y in spots)), len(at)
 
 
 def bodyfat():
@@ -138,13 +181,21 @@ def lifeexpectancy():
 
 
 price, day = bitcoin()
+sights, n_sights = taipei()
 photo = next(
     p
     for p in json.loads((ROOT / "projects/taipei/photos.json").read_text())
     if p["file"] == "File:Dadaocheng Wharf.jpg"
 )
+coloured, rows_of_words = texttrace()
 covers = {
     "reports": [reports(), "A question, the answer, and the passage it came from."],
+    "texttrace": [
+        coloured,
+        "The start of a text by AI. Orange words sound like AI, blue words sound human.",
+        rows_of_words,
+        "Each group of dots is a word in a text by AI. Orange sounds like AI, blue sounds human.",
+    ],
     "diabetes": [
         diabetes(),
         "Of 100 people with a similar score, about 55 had diabetes.",
@@ -155,11 +206,13 @@ covers = {
     ],
     "kolding": [
         kolding(),
-        "Simulated parking on 10 April 2026. The band is a normal day, the dots are unusual hours.",
+        "Simulated parking on 10 April 2026. The band is a normal day, the orange dots are unusual hours.",
     ],
     "taipei": [
         f'<img src="{photo["photo"]}" alt="" width="960" height="600" loading="lazy">',
         f"Dadaocheng Wharf. Photo: {photo['author']}, {photo['licence']}.",
+        sights,
+        f"{n_sights} sights, each at its place on the map.",
     ],
     "bodyfat": [
         bodyfat(),
@@ -171,11 +224,11 @@ covers = {
     ],
     "lifeexpectancy": [
         lifeexpectancy(),
-        "Finland since 1800. The dots are unusual years.",
+        "Finland since 1800. The orange dots are unusual years.",
     ],
 }
 text = (
-    "/* Made by scripts/make_covers.py from the projects' own data. [picture, text below it] */\nconst covers="
+    "/* Made by scripts/make_covers.py from the projects' own data. [picture, text below it, picture and text for the dots at the top if they differ] */\nconst covers="
     + json.dumps(covers, ensure_ascii=False, indent=0)
     + ";\n"
 )

@@ -25,7 +25,7 @@ One folder per project. The folder name is the project `id` in `site/projects.js
 </body></html>
 ```
 
-`page.js` fills the header and the bottom bar. The home page picture comes from `scripts/make_covers.py`: add a function there for a new project.
+`page.js` fills the header and the bottom bar. The home page picture comes from `scripts/make_covers.py`: add a function there for a new project. Then run `scripts/make_share_images.py`, which makes the picture for shared links and writes the tags in the page.
 
 ## Rules
 

@@ -1,4 +1,5 @@
 """Checks that hold for the whole site: every project has what the home page promises."""
+import html
 import json
 import re
 import subprocess
@@ -52,6 +53,23 @@ def test_coming_soon_has_no_page(client, p):
 def test_every_page_has_theme_and_list(client):
     for url in ["/"] + [f"/projects/{p['id']}/" for p in OPEN]:
         assert '<script src="/shared/shell.js"></script>' in client.get(url).text.split("</head>")[0], url
+
+
+def test_top_of_home_page_shows_every_open_project(client):
+    page = client.get("/").text
+    assert sorted(re.findall(r'data-dots="(\w+)"', page)) == sorted(p["id"] for p in OPEN)
+
+
+@pytest.mark.parametrize("address, image", [("/", "home")] + [(f"/projects/{p['id']}/", p["id"]) for p in OPEN])
+def test_shared_link_has_picture_and_text(client, address, image):
+    """If this fails after a change in projects.js, run scripts/make_share_images.py."""
+    tags = dict(re.findall(r'<meta (?:property|name)="([^"]+)" content="([^"]*)">', client.get(address).text))
+    assert tags["og:url"] == "https://raphaelfang.com" + address and tags["description"]
+    assert tags["og:image"] == f"https://raphaelfang.com/share/{image}.png"
+    assert client.get(f"/share/{image}.png").content[:4] == b"\x89PNG"
+    if image != "home":
+        p = next(p for p in OPEN if p["id"] == image)
+        assert html.unescape(tags["og:title"]).startswith(p["name"]) and html.unescape(tags["og:description"]) == p["line"]
 
 
 def test_every_topic_is_listed():
