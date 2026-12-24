@@ -4,7 +4,7 @@ const topics=['LLM','Machine learning','Data engineering','Web applications','St
 const projects=[
 {id:'reports',name:'Reading Danish annual reports',status:'new',date:'December 2026',year:'2026',role:'Solo project',topic:'LLM',tech:['Python','Language models','Vector search'],repo:'News-and-Market-Sentiment-Analytics',report:true,course:'News and Market Sentiment Analytics',
  line:'Can a language model on my own computer pull reliable facts out of company reports?'},
-{id:'texttrace',name:'TextTrace',status:'new',date:'December 2026',year:'2026',role:'Team of three. I prepared the data and trained the detector.',topic:'Machine learning',tech:['Python','scikit-learn','Streamlit'],owner:'AjayKumar-DS',repo:'TextTrace-AI-or-Human',report:true,course:'Applied Machine Learning and Data Visualization',
+{id:'texttrace',name:'TextTrace',status:'new',date:'December 2026',year:'2026',role:'Team of three. I prepared the data and trained the detector.',topic:'Machine learning',tech:['Python','scikit-learn','Streamlit'],repo:'TextTrace',report:true,course:'Applied Machine Learning and Data Visualization',
  line:'Was a text written by a person or by AI? See which words give it away.'},
 {id:'diabetes',name:'Diabetes prediction',status:'',date:'October 2026',year:'2026',role:'Team of three. I did the modelling.',topic:'Machine learning',tech:['Python','scikit-learn'],repo:'sdu-ds-2026-fall/tree/main/AML/kaggle',course:'Applied Machine Learning',
  line:'First place in a small Kaggle competition. Answer the survey and see what the model says.'},

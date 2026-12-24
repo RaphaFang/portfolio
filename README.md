@@ -8,7 +8,7 @@ Personal portfolio site with projects people can try in the browser. One FastAPI
 docker compose up --build
 ```
 
-Then open http://localhost:8000. This also starts the full TextTrace app, which is made with Streamlit and is a second, larger image (1.2 GB). To run only the site: `docker compose up -d app`. Without Docker:
+Then open http://localhost:8000. This also starts the full TextTrace app, which is made with Streamlit and is a second, larger image (815 MB). To run only the site: `docker compose up -d app`. Without Docker:
 
 ```bash
 pip install -r requirements.txt

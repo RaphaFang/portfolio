@@ -34,12 +34,12 @@
 
 | # | 問題 | 目前的做法 |
 | --- | --- | --- |
-| 1 | 德國雲端是哪一家、什麼規格？ | 沒有寫死任何一家。2026-12-24 縮小後重建，在本機的 Docker（arm64）裡，網站用約 260 到 370 MB 記憶體，映像檔 437 MB。TextTrace 完整版另外用約 350 到 600 MB，映像檔 1.19 GB。建議至少 2 GB 記憶體，九個專案頁都打得開。還沒在伺服器上試過 |
+| 1 | 德國雲端是哪一家、什麼規格？ | 沒有寫死任何一家。2026-12-24 縮小後重建，在本機的 Docker（arm64）裡，網站用約 260 到 370 MB 記憶體，映像檔 437 MB。TextTrace 完整版縮小後，使用中約 380 MB（原本 504 MB），映像檔 815 MB（原本 1.19 GB）。建議至少 2 GB 記憶體，九個專案頁都打得開。還沒在伺服器上試過 |
 | 2 | 要不要放 email？ | 網站只放 LinkedIn 和 GitHub。履歷上的 email 和電話都沒有放 |
-| 3 | 報告裡隊友的名字能不能公開？ | 網頁版 PDF 已移除隊友姓名與所有 email，原檔沒動 |
-| 4 | Bitcoin 接下來的方向 | 使用者不要跨交易所比價，想從自己算的移動平均延伸。用 120 天、每分鐘的資料試了四種（見下面「移動平均的測試」），建議做「異常波動提醒」，等使用者決定 |
+| 3 | 報告裡隊友的名字能不能公開？ | 使用者決定用「Anonymous teammate 1」這類佔位。Genes、Life expectancy、TextTrace 的 PDF 都已改好，email 和學號都刪掉。TextTrace 報告裡的 repo 網址改成使用者的 fork。原檔沒動 |
+| 4 | Bitcoin 接下來的方向 | 使用者選了「離均線異常遠時提醒」。已說明技術架構，等使用者同意後開始做 |
 | 5 | 來源 repo 的分支要合併 | 使用者同意後，2026-12-24 已推上去：`sdu-25-final-team-project` 的 `short-readme`、`hackathon_2026` 的 `finished-dashboard`。等使用者開 PR 合併 |
-| 6 | TextTrace 自己的 repo | 使用者已 fork 成 `RaphaFang/TextTrace`。`~/Desktop/TextTrace` 有還沒 commit 的 Docker 設定和 README，問過使用者再推到 fork。要不要用 FastAPI 重做也等使用者決定，建議不要整個重做，只在現有頁面補功能 |
+| 6 | TextTrace 自己的 repo | 已把 `Dockerfile` 和 `.dockerignore` 推到 `RaphaFang/TextTrace` 的 main（commit `882fcc1`）。使用者要求不動隊友的東西，所以 README 和程式都沒改。網站的 Code 連結和 `docker-compose.yml` 都改用這個 fork。不用 FastAPI 重做 |
 | 7 | 論文要不要也放一張 Coming soon 卡片 | 目前只寫在 About 和 Education |
 
 ## 和報告不一致的地方
@@ -58,14 +58,14 @@
 
 ## 內容與數字的來源
 
-除了 TextTrace，來源 repo 都在 `github.com/RaphaFang/`。每個專案的 `build_data.py` 寫明怎麼從來源重建資料。
+來源 repo 都在 `github.com/RaphaFang/`。每個專案的 `build_data.py` 寫明怎麼從來源重建資料。
 
 | 專案 | 來源 repo | 出處 |
 | --- | --- | --- |
 | 首頁、Experience、Education | 無 | 使用者的履歷 PDF 與 `certification` 資料夾 |
 | `reports` | `News-and-Market-Sentiment-Analytics` | 報告表 2 到 5；notebook 05、07、09 到 12 |
 | `diabetes` | `sdu-ds-2026-fall`，`AML/kaggle/` | `nb3_final_gb.ipynb` 的參數重新訓練；`nb2_complete_process.ipynb`（模型比較）；`test_inspect.ipynb`（792／2,221 組） |
-| `texttrace` | `AjayKumar-DS/TextTrace-AI-or-Human`（隊友的公開 repo，MIT，commit `c102499`） | 直接用 repo 裡訓練好的模型，只換存檔格式，62 篇文字的答案和原本一致。準確率由 `corpus_predictions.parquet` 重算，和報告一致。範例文字是公版書和 Claude 寫的，沒有放資料集裡的文字，因為裡面有真實郵件和新聞當事人 |
+| `texttrace` | `RaphaFang/TextTrace`（fork 自隊友的公開 repo `AjayKumar-DS/TextTrace-AI-or-Human`，MIT，commit `c102499`） | 直接用 repo 裡訓練好的模型，只換存檔格式，62 篇文字的答案和原本一致。準確率由 `corpus_predictions.parquet` 重算，和報告一致。範例文字是公版書和 Claude 寫的，沒有放資料集裡的文字，因為裡面有真實郵件和新聞當事人 |
 | `bodyfat` | `sdu-ds-2026-spring`，`817_statistic_modeling/project` | 用原始資料重算公式，和報告表 12 的測試案例一致 |
 | `genes` | `sdu-ds-2026-spring`，`805_multivariate_statistical_analysis/team_project` | 報告表 2；重算的排序與分數；commit `485c440` |
 | `kolding` | `hackathon_2026` | `koldi_Hack/`。使用者 2026-12-23 確認資料可以公開。使用者的部分是停車 |
@@ -93,8 +93,8 @@
 - 換頁很快、電腦又很忙時，Chrome 的 console 偶爾有一則「ViewTransition opt-in disabled」。瀏覽器只是略過那次換頁動畫，不影響使用。
 - 不存在的網址只顯示 `{"detail":"Not Found"}`，沒有自己的 404 頁。
 - 分享用的預覽圖（`site/share/`）要等 `raphaelfang.com` 上線後，LinkedIn 才抓得到。上線後要實際貼一次網址確認。
-- 來源 repo 的 README：`hackathon_2026`、`sdu-ds-2026-fall`、`sdu-ds-2026-spring` 沒有；`sdu-25-final-team-project` 是 GitHub 操作說明；`News-and-Market-Sentiment-Analytics` 只有標題和一張圖。雇主按 Code 會看到這些。 草稿在 `readmes/`。`Crypto-Insights` 的草稿等方向決定後再寫。`bodyfat` 的資料檔（`examdata.csv`、`examdata2.csv`）在使用者本機的 `SDU-2026-spring/817_statistic_modeling`，是課程提供的資料，不公開。README 草稿和網頁都寫明由課程提供。
-- `hackathon_2026` 的公開 repo 裡有一張 Getty 圖庫的照片（`koldi_Hack/frontend/assets/forecast_banner.jpg`），還有幾張來源不明的照片。網站上的版本已全部換成 Wikimedia Commons 的照片。舊檔要不要刪，等使用者決定。
+- 來源 repo 的 README：`hackathon_2026`、`sdu-ds-2026-fall`、`sdu-ds-2026-spring` 沒有；`sdu-25-final-team-project` 是 GitHub 操作說明；`News-and-Market-Sentiment-Analytics` 只有標題和一張圖。雇主按 Code 會看到這些。 草稿在 `readmes/`，使用者會自己手動加上去。`kolding` 和 `life-expectancy` 兩份已在推上去的分支裡，合併就好。`Crypto-Insights` 的草稿等方向決定後再寫。`bodyfat` 的資料檔（`examdata.csv`、`examdata2.csv`）在使用者本機的 `SDU-2026-spring/817_statistic_modeling`，是課程提供的資料，不公開。README 草稿和網頁都寫明由課程提供。
+- `hackathon_2026` 的 Getty 圖庫照片（`koldi_Hack/frontend/assets/forecast_banner.jpg`）已在 `finished-dashboard` 分支刪掉，原本的位置改成純色。合併到 main 之前，main 上還看得到。舊 commit 裡仍然有，使用者說沒關係。同一個資料夾還有幾張來源不明的照片沒處理。
 - TextTrace 完整版會從 Google 載入字型。在德國公開之前最好改成自己存放字型。
 - Taipei 原版的來源 repo 仍有密碼存明文、價格由瀏覽器送出的問題。使用者決定先不處理。網站上的版本沒有這兩個問題。
 - 還沒確認德國的伺服器連得到 Binance。連不到時頁面會說明，圖停在最後的價格。
@@ -120,6 +120,7 @@
 | 2026-12-23 | 每個專案一個完整頁面，不再用首頁展開的卡片 | 互動內容需要空間，也有自己的網址 |
 | 2026-12-23 | 刪掉 Stock Insights；Vocabulary trainer 和 Danish electricity trading 改成 Coming soon | 使用者決定 |
 | 2026-12-23 | Bitcoin 用一個 Python 程式做簡化版，不跑 Kafka、Flink、ClickHouse、Grafana | 原架構太重。頁面上有說明原本的架構 |
+| 2026-12-24 | TextTrace 維持 Streamlit，只縮小映像檔：拿掉 app 沒用到的 pyarrow、altair、pydeck，資料檔改用 fastparquet 讀 | 使用者要更小更輕。40 篇文字的答案和準確率表都和原本完全相同。也試過 Alpine，再小 130 MB，但要從原始碼編譯 scikit-learn，不值得 |
 | 2026-12-24 | Taipei 頁拿掉自己做的示範，只留原版介面的入口 | 使用者覺得不用呈現兩次 |
 | 2026-12-24 | Kolding 的第一段改名為「The part I worked on: parking simulation」，加上「How I simulated a parking day」，停車場只先顯示五個，「What counts as normal」移到「What was really counted」下面 | 使用者要求。使用者原本提議叫 detector，但它是估算，沒有偵測車位 |
 | 2026-12-24 | 標題旁加 PDF 按鈕，標題下加課程名稱 | 使用者要讓人看到報告是真的 |

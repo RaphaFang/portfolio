@@ -7,7 +7,7 @@ const ic={back:'<path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1
 const H=document.getElementById('head');H.className='hero';
 H.innerHTML=`${P.status=='new'?'<p class="eyebrow">New</p>':''}<div class="title"><h1>${P.name}</h1>${P.report?`<a class="btn pdf" href="report.pdf" target="_blank" rel="noopener" aria-label="Open the report as a PDF"><svg class="i">${ic.pdf}</svg>PDF</a>`:''}</div><p class="soft">${P.line}</p><p class="foot">${P.date}. ${P.role.replace(/\.$/,'')}. ${P.tech.join(', ')}</p>${P.course?`<p class="foot">From the ${/ and Data/.test(P.course)?'courses':'course'} ${P.course}, University of Southern Denmark</p>`:''}`;
 const link=(href,icon,text,out)=>`<a href="${href}"${out?' target="_blank" rel="noopener"':''}><svg class="i">${ic[icon]}</svg>${text}</a>`;
-document.body.insertAdjacentHTML('beforeend',`<div class="dock"><nav class="tabs glass" aria-label="Project">${link('/#projects','back','Home')}${P.report?link('report.pdf','pdf','Report',1):''}${P.repo?link('https://github.com/'+(P.owner||'RaphaFang')+'/'+P.repo,'code','Code',1):''}${link('/projects/'+next.id+'/','next','Next')}</nav></div>`);
+document.body.insertAdjacentHTML('beforeend',`<div class="dock"><nav class="tabs glass" aria-label="Project">${link('/#projects','back','Home')}${P.report?link('report.pdf','pdf','Report',1):''}${P.repo?link('https://github.com/RaphaFang/'+P.repo,'code','Code',1):''}${link('/projects/'+next.id+'/','next','Next')}</nav></div>`);
 const bar=document.querySelector('.tabs'),fit=()=>Glass.bend(bar,10);fit();addEventListener('resize',fit);
 /* Keep the filled part of every slider in step with its value */
 const fill=e=>e.style.setProperty('--p',100*(e.value-e.min)/(e.max-e.min)+'%');
