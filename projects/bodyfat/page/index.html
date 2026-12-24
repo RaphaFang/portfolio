@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Estimating body fat</title><!-- share --><meta name="description" content="Two formulas that estimate body fat from a tape measure, one for men and one for women."><meta property="og:type" content="website"><meta property="og:url" content="https://raphaelfang.com/projects/bodyfat/"><meta property="og:title" content="Estimating body fat · Si-Yu Fang"><meta property="og:description" content="Two formulas that estimate body fat from a tape measure, one for men and one for women."><meta property="og:image" content="https://raphaelfang.com/share/bodyfat.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><!-- /share --><script src="/shared/shell.js"></script><link rel="stylesheet" href="/shared/base.css">
+<style>.range{position:relative;height:38px}.range i{position:absolute;top:0;height:12px;border-radius:6px}.range .all{left:0;right:0;background:var(--well)}.range .span{background:color-mix(in srgb,var(--c1) 35%,transparent);transition:left .3s,width .3s}.range .dot{width:12px;margin-left:-6px;background:var(--c1);transition:left .3s}.range span{position:absolute;top:18px;font-size:13px;color:var(--soft)}</style></head>
+<body data-project="bodyfat"><main>
+<header id="head"></header>
+<section class="demo"><h2>Try it</h2>
+ <div class="cols wide">
+  <form class="panel" id="form"><div class="seg" role="group" aria-label="Formula"><button type="button" data-sex="M" aria-pressed="true">Man</button><button type="button" data-sex="F" aria-pressed="false">Woman</button></div><div id="fields" style="display:grid;gap:14px"></div></form>
+  <div class="panel stick" aria-live="polite"><p class="soft">Estimated body fat</p><p class="big" id="est">&nbsp;</p>
+   <div class="range" aria-hidden="true"><i class="all"></i><i class="span" id="span"></i><i class="dot" id="dot"></i><span style="left:0">0%</span><span style="right:0">60%</span></div>
+   <p id="say"></p><p class="note" id="warn" hidden></p></div>
+ </div></section>
+<section><h2>The formula</h2><div class="panel"><p class="soft">This is the calculation with your numbers in it.</p><div class="tbl" id="sum"></div></div></section>
+<section><h2>How I built it</h2><div class="panel"><ul class="points">
+ <li>I started with 436 people, 252 men and 184 women. A principal component plot and a t-test both showed that men and women needed separate formulas.</li>
+ <li>The assignment allowed at most three tape measurements. I narrowed them down with variance inflation factors, lasso and stepwise regression.</li>
+ <li>The waist measurement matters most for both. One more centimetre adds about 0.74 points of body fat for men and 0.36 for women, if everything else stays the same.</li>
+ <li>I removed three men from the data: one listed as 75 cm tall, one with 0% body fat, and one extreme case that pulled the line.</li></ul></div></section>
+<section><h2>How good is it?</h2><div class="panel"><div class="stats" id="stats"></div><p>The margin is wide. For one person the true value is usually within about 8 points for men and 7 for women, so this is a rough guide and not a measurement.</p><p>It gets worse at the extremes. In the report, a very slim man came out at minus 3% and a very large man at 56%. This page warns you when a number falls outside the people I had data on.</p></div></section>
+</main>
+<script src="/projects.js"></script><script src="/shared/glass.js"></script><script src="/shared/page.js"></script><script src="page.js"></script>
+</body></html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Life expectancy anomalies</title><!-- share --><meta name="description" content="Pick a country and find the years when it moved differently from the rest of the world."><meta property="og:type" content="website"><meta property="og:url" content="https://raphaelfang.com/projects/lifeexpectancy/"><meta property="og:title" content="Life expectancy anomalies · Si-Yu Fang"><meta property="og:description" content="Pick a country and find the years when it moved differently from the rest of the world."><meta property="og:image" content="https://raphaelfang.com/share/lifeexpectancy.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><!-- /share --><script src="/shared/shell.js"></script><link rel="stylesheet" href="/shared/base.css">
+<style>
+.top{display:grid;gap:14px}.top .seg{max-width:none}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 18px}
+.plot{touch-action:pan-y;border-radius:12px;cursor:crosshair}.plot .late{stroke:var(--soft);fill:none;stroke-width:2;stroke-dasharray:2 5;stroke-linecap:round}
+.plot .mark{fill:var(--c2);stroke:var(--card);stroke-width:1}.plot .cross{stroke:var(--soft);stroke-width:1}.plot .at{fill:var(--c1);stroke:var(--card);stroke-width:2}.plot .at.odd{fill:var(--c2)}
+.plot .hit{fill:transparent}
+.read{min-height:3em}
+.rank button{width:100%;display:grid;grid-template-columns:1fr auto;gap:6px 14px;padding:10px 0;min-height:44px}.rank li+li{border-top:1px solid var(--line)}
+.rank button[aria-current=true] span:first-child{font-weight:600;color:var(--tint)}.rank .bar{grid-column:1/-1;height:6px}.rank .bar i{background:var(--c2)}
+.scroll{max-height:430px;overflow-y:auto;overscroll-behavior:contain;margin-inline:-4px;padding-inline:4px}
+@container(min-width:580px){.top{grid-template-columns:1fr 1.15fr}}
+</style></head>
+<body data-project="lifeexpectancy"><main>
+<header id="head"></header>
+<section class="demo"><h2>Try it</h2>
+ <div class="panel">
+  <div class="top"><select id="country" aria-label="Country"></select>
+   <div class="seg" role="group" aria-label="What counts as unusual"><button type="button" data-kind="short" aria-pressed="true">Sudden change</button><button type="button" data-kind="long" aria-pressed="false">Off its trend</button></div></div>
+  <div><div class="head"><h3 id="title">&nbsp;</h3><div class="key"><span>Life expectancy in years</span><span style="--k:var(--c2)">Unusual year</span></div></div></div>
+  <svg class="chart plot" id="plot" tabindex="0" role="slider" aria-label="Year on the chart"></svg>
+  <p class="read num" id="read">&nbsp;</p>
+  <div class="field"><label for="limit">Mark a year when its score is above<output id="o-limit"></output></label><input type="range" id="limit" min="2" max="10" step="0.5" value="3"><p class="foot" id="hint"></p></div>
+  <label class="switch"><span>Include UN estimates and forecasts, 2020 to 2100</span><input type="checkbox" id="late"></label>
+  <details><summary>List the unusual years</summary><p id="list" class="num"></p></details>
+ </div></section>
+<section><h2>All countries</h2><p class="soft" id="sum">&nbsp;</p>
+ <div class="cols"><div class="panel"><h3>Most unusual years</h3><p class="foot">Pick a country to see it in the chart.</p><ul class="rank scroll" id="rank" tabindex="-1"></ul></div>
+  <div class="panel stick"><h3>Countries marked in each year</h3><svg class="chart plot" id="years" role="img" aria-label="Number of countries marked in each year"></svg><p class="read num" id="yread">&nbsp;</p></div></div></section>
+<section><h2>How the score works</h2><div class="panel"><ul class="points">
+ <li>For a sudden change, I take how much life expectancy moved since the year before. For the trend, I take how far it is from its average over the last ten years.</li>
+ <li>I then compare that number with the same number for all 184 countries in the same year.</li>
+ <li>The score says how many standard deviations the country is from the average country that year. The report marks a year when the score is above 3.</li></ul>
+ <p>So a marked year means the country moved differently from the rest of the world. It does not mean it was unusual for that country alone.</p></div></section>
+<section><h2>What it can and cannot tell</h2><div class="panel"><ul class="points">
+ <li>A marked year can be a real event, such as a war or a famine. It can also come from the way old values were estimated. The score cannot tell the two apart.</li>
+ <li>A disaster that hits everyone disappears. In 1918 the average over all countries fell from 35.6 to 23.5 years, and at a score of 3 not one country is marked, because almost all of them fell together. Finland's chart shows a deep drop that year without a mark.</li>
+ <li>Early data is thin. In 1850, 166 of the 184 countries have exactly the same value as the year before. Any country with yearly ups and downs stands out against that, which helps explain why Iceland and Finland rank so high.</li>
+ <li>After 2019 the values are UN estimates and forecasts, so they are left out unless you switch them on. The report calls the marks after 2030 false alarms.</li></ul></div></section>
+<section><h2>Where the data comes from</h2><div class="panel">
+ <p>This was a course project by a team of five. I did the anomaly detection and part of the data cleaning. Ten small countries were removed because each had 150 years of missing values.</p>
+ <p>The original file was not saved with the code, so I downloaded the table again. Version 14 from March 2024 gives the same results as my saved notebook: 130 countries with at least one sudden change, and the same countries at the top. Gapminder has published a newer version since, so its own site can show other numbers.</p>
+ <p class="foot">Based on free material from <a href="https://www.gapminder.org/data/documentation/gd004/">Gapminder.org</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The scores are my own calculation.</p></div></section>
+</main>
+<script src="/projects.js"></script><script src="/shared/glass.js"></script><script src="/shared/page.js"></script><script src="page.js"></script>
+</body></html>

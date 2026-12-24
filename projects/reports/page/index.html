@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Reading Danish annual reports</title><!-- share --><meta name="description" content="Can a language model on my own computer pull reliable facts out of company reports?"><meta property="og:type" content="website"><meta property="og:url" content="https://raphaelfang.com/projects/reports/"><meta property="og:title" content="Reading Danish annual reports · Si-Yu Fang"><meta property="og:description" content="Can a language model on my own computer pull reliable facts out of company reports?"><meta property="og:image" content="https://raphaelfang.com/share/reports.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><!-- /share --><script src="/shared/shell.js"></script><link rel="stylesheet" href="/shared/base.css"><link rel="stylesheet" href="page.css"></head>
+<body data-project="reports"><main>
+<header id="head"></header>
+
+<section class="demo"><h2>Compare the settings</h2>
+<div class="panel">
+ <div class="ctl">
+  <div class="field"><span id="l1">Reports</span><div class="seg" role="group" aria-labelledby="l1" data-set="sample"><button value="ordinary" aria-pressed="true">100 ordinary</button><button value="long" aria-pressed="false">10 long</button></div></div>
+  <div class="field"><span id="l2">The model reads</span><div class="seg" role="group" aria-labelledby="l2" data-set="method"><button value="full" aria-pressed="false">Full text</button><button value="rag" aria-pressed="true">Passages</button></div></div>
+  <div class="field"><span id="l3">Thinking</span><div class="seg" role="group" aria-labelledby="l3" data-set="thinking"><button value="" aria-pressed="true">Off</button><button value="1" aria-pressed="false">On</button></div></div>
+ </div>
+ <div class="pair" id="demo">
+  <div><p class="soft">Correct answers, local model</p><p class="big" id="acc">&nbsp;</p><div class="rows" id="accRows"></div></div>
+  <div><p class="soft" id="timeName">Time to read them all</p><p class="big" id="time">&nbsp;</p><div class="rows" id="timeRows"></div></div>
+ </div>
+ <p class="foot" id="say" aria-live="polite"></p>
+</div>
+<p class="foot">These are stored results. The model needs more memory than this server has, so it does not run here. Claude's score rests on fewer answers and is not a like-for-like comparison. I explain why below.</p>
+</section>
+
+<section class="wide-gap"><h2>The question</h2>
+<p class="say">Could a language model on my own computer read company reports, so that nothing has to be sent to a cloud service?</p>
+<p>I gave Qwen3.8 27B, running through Ollama on a machine with 32 GB of memory, real annual reports from the Danish Business Authority. It answered the same 17 questions about each one. Then I compared it with Claude Opus 5.5, a commercial cloud model.</p>
+<div class="panel"><div class="stats three"><p><b>110</b><span>annual reports</span></p><p><b>17</b><span>questions for each report</span></p><p><b>4</b><span>settings of the local model</span></p></div></div>
+</section>
+
+<section class="wide-gap"><h2>How it works</h2>
+<ol class="steps">
+ <li><h3>Collect</h3><p>Reports from virk.dk, as web pages or PDFs.</p></li>
+ <li><h3>Clean</h3><p>Everything becomes plain text. Scanned pages go through text recognition.</p></li>
+ <li><h3>Read</h3><p>Either the full text, or only the three best passages for each question.</p></li>
+ <li><h3>Answer</h3><p>17 answers in a fixed format, each with a quote from the report.</p></li>
+ <li><h3>Check</h3><p>Compared with the figures the company filed in machine-readable form.</p></li>
+</ol>
+<div class="panel">
+ <h3>One question, one real answer</h3>
+ <dl class="ex">
+  <div><dt>Question</dt><dd>Does the report state that assets are pledged or provided as security?</dd></div>
+  <div><dt>Allowed answers</dt><dd>yes, no</dd></div>
+  <div><dt>Answer</dt><dd><strong>yes</strong></dd></div>
+  <div><dt>Quote</dt><dd><q lang="da">Til sikkerhed for gæld til realkreditinstitutter, 4.018 tkr., er der givet pant i grunde og bygninger, hvis regnskabsmæssige værdi pr. 31. december 2021 udgør 5.999 tkr.</q></dd></div>
+  <div><dt>In English</dt><dd>Land and buildings worth DKK 5,999 thousand in the accounts on 31 December 2021 are pledged as security for mortgage debt of DKK 4,018 thousand.</dd></div>
+ </dl>
+ <p class="foot">This answer is from Claude, and it is one of the 90 I checked by hand. The local model got the same question in the same format.</p>
+</div>
+</section>
+
+<section class="wide-gap"><h2>What I found</h2>
+<div class="panel find"><div><p class="big">96%</p><p class="soft">of answers correct on ordinary reports</p></div><p class="say">On ordinary reports, every local setting gave about the same result.</p></div>
+<div class="panel find"><div><p class="big">78 to 82%</p><p class="soft">correct on 10 long reports</p></div><p class="say">Length matters most. These reports have 207,000 to 582,000 characters.</p></div>
+<div class="panel find"><div><p class="big">2.1 h</p><p class="soft">instead of 3.5 h for 100 reports, thinking off</p></div><div class="stack"><p class="say">Reading only the best passages kept the accuracy and saved time.</p><p class="soft">Finding the passages took another 43 minutes, which is not in the 2.1 hours.</p></div></div>
+<div class="panel find"><div><p class="big">+3 to 4</p><p class="soft">percentage points from thinking, long reports only</p></div><p class="say">Thinking helped on long reports. On ordinary ones it only took longer.</p></div>
+</section>
+
+<section class="wide-gap"><h2>Local model and Claude</h2>
+<p class="say">Only the seven number questions give a fair comparison.</p>
+<div class="panel"><div class="pair">
+ <div><h3>100 ordinary reports</h3><div class="rows fair" id="fair-ordinary"></div></div>
+ <div><h3>10 long reports</h3><div class="rows fair" id="fair-long"></div></div>
+</div><p class="foot">Share of number answers that match the filed figures.</p></div>
+<p>For the other ten questions there is often no filed answer, so Claude supplied most of the reference answers. There, the local model's score mostly shows how often it agrees with Claude, and Claude itself is scored only where a filed text exists. On the ordinary reports that is 132 answers instead of 1,000. Claude also read those filed texts first, before I went through them. Its overall scores of 99.3% and 97.3% are therefore not a fair comparison.</p>
+</section>
+
+<section class="wide-gap"><h2>Browse by question</h2>
+<div class="seg on-bg" role="group" aria-label="Reports" data-set="browse"><button value="ordinary" aria-pressed="false">100 ordinary</button><button value="long" aria-pressed="true">10 long</button></div>
+<div class="cols" id="browse">
+ <div class="panel"><div><h3>Numbers</h3><p class="foot">Checked against the filed figures</p></div><div id="q-number"></div></div>
+ <div class="panel"><div><h3>Everything else</h3><p class="foot">Checked mostly against Claude</p></div><div id="q-text"></div></div>
+</div>
+<p class="foot">The bar runs from the weakest to the strongest of the four local settings. Open a question to see each one. With only 6 to 10 answers per question on the long reports, one answer changes the score a lot.</p>
+</section>
+
+<section class="wide-gap"><h2>Can the answers be trusted?</h2>
+<div class="cols">
+ <div class="panel"><p class="big">87 of 90</p><p>answers from Claude were right when I checked ten reports by hand.</p></div>
+ <div class="panel"><p class="big">94 to 97%</p><p>of the local model's quotes were found word for word in ordinary reports. For Claude it was 99.6%.</p></div>
+</div>
+<p>On the long reports, only 62 to 75% of the local model's quotes were found word for word. A quote makes an answer easy to check, but it still has to be checked.</p>
+</section>
+
+<section class="wide-gap"><h2>What went wrong, and the limits</h2>
+<ul class="group">
+ <li><h3>A bad scan</h3><p class="soft">Text recognition failed on one report. The local model got none of its figures right, and in one setting it ran to its output limit and gave no answers.</p></li>
+ <li><h3>Mixed units</h3><p class="soft">One report mentions thousands of kroner in a sentence, but its tables are in kroner. The model used the wrong unit.</p></li>
+ <li><h3>Rare cases</h3><p class="soft">Only two of the 100 reports were filed with a going concern warning. No setting found both, and neither did Claude. A score of 98% hides that.</p></li>
+ <li><h3>A small test</h3><p class="soft">One local model, 100 ordinary reports and only 10 long ones. The results for long reports need a larger test.</p></li>
+ <li><h3>The person checking</h3><p class="soft">I am not an accountant and Danish is not my language, so my hand check is not perfect. The filed figures can also be wrong or missing.</p></li>
+</ul>
+<p>My conclusion: a local model is good enough for short reports. Long reports, scans and unusual layouts need a stronger model or a person who knows the field.</p>
+</section>
+</main>
+<script src="/projects.js"></script><script src="/shared/glass.js"></script><script src="/shared/page.js"></script><script src="page.js"></script>
+</body></html>

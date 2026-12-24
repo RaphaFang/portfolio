@@ -1,0 +1,56 @@
+.ctl{display:grid;gap:14px}
+.ctl .seg button{padding:0 4px;white-space:nowrap}
+.ctl .field>span{font-size:15px;color:var(--soft)}
+.pair{display:grid;gap:30px}.pair>div{display:grid;gap:10px;align-content:start}
+.rows{display:grid;gap:9px;margin-top:6px}
+.row{display:grid;grid-template-columns:1fr auto;gap:5px 12px;align-items:center;font-size:15px;color:var(--soft);font-variant-numeric:tabular-nums}
+.row .bar{grid-area:2/1/3/3}.row>:last-child{text-align:right}.row.on{color:var(--ink);font-weight:600}
+.bar{display:flex}.bar i{flex:none;border-radius:0;background:var(--c0);transition:width .45s cubic-bezier(.2,.8,.2,1)}
+.fair .row{color:var(--ink);font-weight:400}
+.row.on .bar i{background:var(--c1)}.row.cl .bar i{background:var(--c2)}
+.bar i+i{opacity:.45;box-shadow:inset 1.5px 0 var(--card)}
+.wide-gap{gap:18px}
+.say{font-size:22px;line-height:1.3;letter-spacing:-.012em;font-weight:600;max-width:32em;text-wrap:balance}
+section>p{max-width:42em}
+.stack{display:grid;gap:8px}
+.stats.three{grid-template-columns:repeat(3,1fr)}
+.find{gap:16px}.find .soft{margin-top:8px}.stack .soft{margin:0}.find .big{white-space:nowrap}
+
+/* Steps */
+.steps{list-style:none;display:grid;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:0 0 24px 46px}
+.steps li:last-child{padding-bottom:0}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-size:15px;font-weight:600}
+.steps li:not(:last-child)::after{content:"";position:absolute;left:14.5px;top:36px;bottom:6px;width:1px;background:var(--c0)}
+.steps p{font-size:15px;color:var(--soft)}.steps h3{line-height:30px}
+.ex{display:grid;gap:12px}.ex div{display:grid;gap:2px}.ex dt{font-size:15px}.ex q{quotes:none}
+
+/* Questions */
+#browse details{border-bottom:1px solid var(--line)}#browse details:last-child{border:0}
+#browse summary{color:var(--ink);font-weight:400;display:grid;grid-template-columns:minmax(0,1fr) 5.5em 5.6em 8px;gap:12px;padding:8px 0;font-size:15px}
+#browse summary>:nth-child(3){text-align:right;font-variant-numeric:tabular-nums}
+#browse summary::after{content:"";width:7px;height:7px;border:solid var(--soft);border-width:0 1.8px 1.8px 0;transform:translateY(-2px) rotate(45deg);transition:transform .25s}#browse [open]>summary::after{transform:translateY(2px) rotate(225deg)}
+#browse summary:hover>:first-child,#browse [open]>summary>:first-child{color:var(--tint)}
+.span{height:8px;border-radius:4px;background:var(--well);position:relative}.span i{position:absolute;top:0;bottom:0;min-width:8px;border-radius:4px;background:var(--c1)}
+.more{padding:2px 0 18px;display:grid;gap:10px}
+
+@container(min-width:560px){
+ .row{grid-template-columns:9.2em 1fr 5em;gap:12px}.row .bar{grid-area:auto}
+ .ctl{grid-template-columns:repeat(3,1fr);gap:18px}.pair{grid-template-columns:1fr 1fr;gap:36px}
+ .ex div{grid-template-columns:140px 1fr;gap:16px}
+ #timeRows .row{grid-template-columns:9.2em 1fr 6em}
+}
+@container(min-width:740px){
+ .demo .panel{gap:26px}
+ .say{font-size:28px;line-height:1.22}.wide-gap{gap:24px}main{gap:88px!important}
+ .big{font-size:72px}.pair .big{font-size:64px}
+ .find{grid-template-columns:1fr 1fr;align-items:center;gap:36px;padding:44px 36px}.find .say{font-size:24px}
+ .cols>.panel>.big{font-size:60px}
+ .steps{grid-template-columns:repeat(5,1fr);gap:20px}.steps li{padding:44px 0 0}
+ .steps li:not(:last-child)::after{left:40px;right:-10px;top:15px;bottom:auto;width:auto;height:1px}
+}
+/* Sections settle in while scrolling. Without support, or with reduced motion, nothing moves. */
+@media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){
+ .find,.wide-gap>.panel,.steps li,.wide-gap>.say{animation:settle linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
+ @keyframes settle{from{opacity:.25;transform:translateY(22px)}}
+}}

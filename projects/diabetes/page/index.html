@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Diabetes prediction</title><!-- share --><meta name="description" content="First place in a small Kaggle competition. Answer the survey and see what the model says."><meta property="og:type" content="website"><meta property="og:url" content="https://raphaelfang.com/projects/diabetes/"><meta property="og:title" content="Diabetes prediction · Si-Yu Fang"><meta property="og:description" content="First place in a small Kaggle competition. Answer the survey and see what the model says."><meta property="og:image" content="https://raphaelfang.com/share/diabetes.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><!-- /share --><script src="/shared/shell.js"></script><link rel="stylesheet" href="/shared/base.css">
+<style>#moves li,#cv li{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:8px 0}#cv .bar{grid-column:1/-1}.two{display:grid;gap:0 28px}@media(min-width:560px){.two{grid-template-columns:1fr 1fr}}form.panel{gap:14px}</style></head>
+<body data-project="diabetes"><main>
+<header id="head"></header>
+<section class="demo"><h2>Try it</h2>
+ <div class="cols wide">
+  <form class="panel" id="form">
+   <div class="two" style="row-gap:14px"><div class="field"><label for="height">Height<output id="o-height"></output></label><input type="range" id="height" min="140" max="205" value="172"></div>
+   <div class="field"><label for="weight">Weight<output id="o-weight"></output></label><input type="range" id="weight" min="40" max="180" value="86"></div></div>
+   <div class="two" style="row-gap:14px"><div class="field"><label for="Age">Age</label><select id="Age"></select></div>
+   <div class="field"><label for="GenHlth">General health</label><select id="GenHlth"><option value="1">Excellent</option><option value="2">Very good</option><option value="3" selected>Good</option><option value="4">Fair</option><option value="5">Poor</option></select></div></div>
+   <div class="two" id="main-switches"></div>
+   <details><summary>Answer the other questions</summary><div class="two" id="more-switches"></div>
+    <div class="two" style="row-gap:14px;margin-top:12px"><div class="field"><label for="MentHlth">Days of poor mental health, last 30<output id="o-MentHlth"></output></label><input type="range" id="MentHlth" min="0" max="30" value="0"></div>
+    <div class="field"><label for="PhysHlth">Days of poor physical health, last 30<output id="o-PhysHlth"></output></label><input type="range" id="PhysHlth" min="0" max="30" value="0"></div>
+    <div class="field"><label for="Education">Education</label><select id="Education"><option value="1">No school or kindergarten only</option><option value="2">Grades 1 to 8</option><option value="3">Some high school</option><option value="4">High school</option><option value="5" selected>Some college</option><option value="6">College graduate</option></select></div>
+    <div class="field"><label for="Income">Household income, US dollars</label><select id="Income"><option value="1">Under 10,000</option><option value="2">10,000 to 15,000</option><option value="3">15,000 to 20,000</option><option value="4">20,000 to 25,000</option><option value="5">25,000 to 35,000</option><option value="6">35,000 to 50,000</option><option value="7" selected>50,000 to 75,000</option><option value="8">75,000 or more</option></select></div></div></details>
+  </form>
+  <div class="panel stick" aria-live="polite"><p class="soft">The model’s score for diabetes</p><p class="big" id="score">&nbsp;</p><div class="bar" aria-hidden="true"><i id="fill" style="width:0"></i></div>
+   <p id="say"></p><div><h3>What moved it most</h3><ul id="moves"></ul></div><p class="foot">This shows how a model works. It is not medical advice. Your answers are not stored.</p></div>
+ </div></section>
+<section><h2>How often is it right?</h2><div class="panel"><div class="stats" id="stats"></div><p>I kept 5,302 people out of the training and tested on them. Half of the people in this data had diabetes, far more than in a normal population. So the score is only fair for this data, and is too high for people in general.</p>
+ <h3>Does a score of 70% mean 70%?</h3><p class="soft">Each dot is a group of people with a similar score. On the line, the score matches what really happened.</p><svg class="chart" id="calib" viewBox="0 -26 640 386" role="img" aria-label="Score against the share of people who really had diabetes. All ten groups lie close to the line."></svg></div></section>
+<section><h2>Choosing the model</h2><div class="cols"><div class="panel"><ul id="cv"></ul><p class="foot">Cross-validated accuracy after tuning. The scale starts at 70%.</p></div>
+ <div class="panel"><p>I tuned 14 models. The best ones were almost equal, so I spent my time on checking whether each small gain was real.</p><p>One idea was to count risk factors, such as high blood pressure and earlier heart disease. It gave my best single score, 75.9%. But over 20 random splits it beat the plain model only 12 times, by 0.02 points on average. That could be luck.</p><p>The survey itself sets a limit. I grouped people with nearly the same answers, and 792 of 2,221 groups contained both yes and no.</p></div></div></section>
+</main>
+<script src="/projects.js"></script><script src="/shared/glass.js"></script><script src="/shared/page.js"></script><script src="page.js"></script>
+</body></html>
