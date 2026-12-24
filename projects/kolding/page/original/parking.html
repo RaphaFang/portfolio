@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Parking | Kolding Pulse</title>
+  <link rel="stylesheet" href="styles.css" />
+  
+  <script src="plotly.min.js"></script><script src="plotly-2.js"></script>
+<style>.copy-note{background:#17324d;color:#fff;font:500 14px/1.45 Inter,system-ui,sans-serif;padding:10px 20px;text-align:center}.photo-by{margin:0;padding:18px 20px;text-align:center;font:400 14px/1.5 system-ui,sans-serif;color:#5b6675}.photo-by a{color:inherit}.copy-note a{color:#fff;text-decoration:underline;white-space:nowrap}
+.navbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 24px;height:auto}.nav-left{display:none}.nav-center{text-align:left}.nav-right{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0}
+.parking-hero .hero-content{background:rgba(23,50,77,.82);padding:28px 32px;margin-left:65px;border-radius:20px}.parking-hero .hero-content>*{margin-left:0;margin-right:0}
+@media(max-width:768px){.navbar{padding:14px 20px!important;position:static}.nav-center h1{font-size:34px}.nav-right{justify-content:flex-start}section[class*=hero]{height:380px!important;padding:20px!important;box-sizing:border-box}
+.hero-content{max-width:100%!important;margin:0!important}.hero-content h1{font-size:34px!important;line-height:1.15!important}.hero-content p{font-size:16px!important}.live-badge{display:none}.parking-main-card,.forecast-card{padding:20px 12px!important}}</style><link rel="icon" href="/favicon.svg"></head>
+
+<body><div class="copy-note">Hackathon project, May 2026. This is not an official site of Kolding Municipality. The data runs from 9 February to 8 May 2026, and parking use is simulated. The AI chat of the original is left out. <a href="/projects/kolding/">Back to the project page</a></div>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-left"></div>
+  <div class="nav-center">
+    <h1>Kolding Pulse</h1>
+    <p>Urban Intelligence Platform</p>
+  </div>
+  <div class="nav-right">
+    <a href="index.html">Overview</a>
+    <a href="city.html">City</a>
+    <a href="parking.html">Parking</a>
+    <a href="forecast.html">Forecast</a>
+    <a href="kolding_quest.html">Kolding Quest</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="parking-hero">
+  <div class="hero-content">
+    <h1>Smart Parking in Kolding</h1>
+    <p>Parking use and street traffic, hour by hour.</p>
+  </div>
+</section>
+
+<!-- SHARED DATE PICKER -->
+<section class="parking-dashboard">
+
+  <div class="parking-date-bar">
+    <label for="parkingDate">Select date</label>
+    <input type="date" id="parkingDate" value="2026-02-14" />
+    <button onclick="reloadParkingCharts()">Update</button>
+  </div>
+
+  <!-- TRAFFIC FLOW / CONGESTION CHART -->
+  <div class="parking-main-card">
+    <div class="section-top">
+      <div>
+        <h2>🚗 Traffic Flow</h2>
+        <p>Street congestion and mobility movement — historical vs expected.</p>
+      </div>
+      <div class="live-badge">FEB TO MAY 2026</div>
+    </div>
+    <div id="congestionChart" class="parking-chart"></div>
+  </div>
+
+  <!-- SMART PARKING INTELLIGENCE CHART -->
+  <div class="parking-main-card">
+    <div class="section-top">
+      <div>
+        <h2>🅿 Smart Parking Intelligence</h2>
+        <p>Parking occupancy, traffic flow and mobility analytics for Kolding.</p>
+      </div>
+      <div class="live-badge">SIMULATED</div>
+    </div>
+    <div id="parkingChart" class="parking-chart"></div>
+  </div>
+
+  <!-- KPI -->
+  <!-- <div class="parking-kpi-grid">
+    <div class="parking-kpi">
+      <div class="kpi-emoji">🅿</div>
+      <h3>Occupancy</h3>
+      <p>Parking demand and usage patterns</p>
+    </div>
+    <div class="parking-kpi">
+      <div class="kpi-emoji">🚗</div>
+      <h3>Traffic Flow</h3>
+      <p>Congestion and mobility movement</p>
+    </div>
+    <div class="parking-kpi">
+      <div class="kpi-emoji">⚡</div>
+      <h3>EV Charging</h3>
+      <p>Sustainable mobility support</p>
+    </div>
+  </div> -->
+
+  <!-- SMART ROW -->
+  <div class="parking-smart-row">
+
+    <!-- MAP -->
+    <div class="smart-card map-card">
+      <div>
+        <h3>📍 Live Parking Access</h3>
+        <p>Official Kolding parking map with real-time availability.</p>
+      </div>
+      <button class="parking-map-btn" onclick="window.open('https://parkering.kolding.dk/', '_blank')">
+        <div class="btn-icon">🗺️</div>
+        <div>
+          <div class="btn-title">Open Parking Map</div>
+          <div class="btn-sub">Live parking status</div>
+        </div>
+        <div class="btn-arrow">↗</div>
+      </button>
+    </div>
+
+    <!-- AI CARD -->
+    
+
+  </div>
+
+</section>
+
+<!-- CHAT -->
+<script src="app.js"></script>
+<p class="photo-by">Map at the top: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors</p></body>
+</html>

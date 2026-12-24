@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+name="viewport"
+content="width=device-width, initial-scale=1.0"
+/>
+
+<title>
+Forecast | Kolding Pulse
+</title>
+
+<link
+rel="stylesheet"
+href="styles.css"
+/>
+
+
+
+<script src="plotly.min.js"></script><script src="plotly-2.js"></script>
+
+<style>.copy-note{background:#17324d;color:#fff;font:500 14px/1.45 Inter,system-ui,sans-serif;padding:10px 20px;text-align:center}.photo-by{margin:0;padding:18px 20px;text-align:center;font:400 14px/1.5 system-ui,sans-serif;color:#5b6675}.photo-by a{color:inherit}.copy-note a{color:#fff;text-decoration:underline;white-space:nowrap}
+.navbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 24px;height:auto}.nav-left{display:none}.nav-center{text-align:left}.nav-right{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0}
+.parking-hero .hero-content{background:rgba(23,50,77,.82);padding:28px 32px;margin-left:65px;border-radius:20px}.parking-hero .hero-content>*{margin-left:0;margin-right:0}
+@media(max-width:768px){.navbar{padding:14px 20px!important;position:static}.nav-center h1{font-size:34px}.nav-right{justify-content:flex-start}section[class*=hero]{height:380px!important;padding:20px!important;box-sizing:border-box}
+.hero-content{max-width:100%!important;margin:0!important}.hero-content h1{font-size:34px!important;line-height:1.15!important}.hero-content p{font-size:16px!important}.live-badge{display:none}.parking-main-card,.forecast-card{padding:20px 12px!important}}</style><link rel="icon" href="/favicon.svg"></head>
+
+<body><div class="copy-note">Hackathon project, May 2026. This is not an official site of Kolding Municipality. The data runs from 9 February to 8 May 2026, and parking use is simulated. The AI chat of the original is left out. <a href="/projects/kolding/">Back to the project page</a></div>
+
+<!-- NAVBAR -->
+
+<nav class="navbar">
+
+<div class="nav-left"></div>
+
+<div class="nav-center">
+
+<h1>
+Kolding Pulse
+</h1>
+
+<p>
+Urban Intelligence Platform
+</p>
+
+</div>
+
+  <div class="nav-right">
+    <a href="index.html">Overview</a>
+    <a href="city.html">City</a>
+    <a href="parking.html">Parking</a>
+    <a href="forecast.html">Forecast</a>
+    <a href="kolding_quest.html">Kolding Quest</a>
+  </div>
+
+</nav>
+
+
+<!-- HERO -->
+
+<section class="forecast-hero">
+
+<div class="hero-content">
+
+<h1>
+Forecasting
+Urban Kolding
+</h1>
+
+<p>
+Predictive intelligence for
+movement patterns and future
+city activity.
+</p>
+
+</div>
+
+</section>
+
+
+<!-- DASHBOARD -->
+
+<section class="forecast-dashboard">
+
+<!-- HOURLY -->
+
+<div class="forecast-card">
+
+<div class="section-top">
+
+<div>
+
+<h2>
+🔮 Hourly Arrival Forecast
+</h2>
+
+<p>
+Expected pedestrian arrivals
+for selected dates and
+scenarios.
+</p>
+
+</div>
+
+<div class="live-badge">
+PREDICTIVE
+</div>
+
+</div>
+
+
+<div class="forecast-controls">
+
+<div class="forecast-input">
+
+<label>
+Date
+</label>
+
+<input
+type="date"
+id="fcDate"
+value="2026-02-14"
+/>
+
+</div>
+
+<div class="forecast-input">
+
+<label>
+Scenario
+</label>
+
+<select id="fcEvent">
+
+<option value="1.0">
+Normal day
+</option>
+
+<option value="1.45">
+School holiday
+</option>
+
+<option value="1.60">
+Valentine's-scale
+</option>
+
+<option value="1.90">
+Fastelavn-scale
+</option>
+
+<option value="0.65">
+Shops shut
+</option>
+
+</select>
+
+</div>
+
+</div>
+
+
+<div class="forecast-kpi-grid">
+
+<div class="forecast-kpi">
+<div class="v" id="fcWeekday">-</div>
+<div class="k">Weekday</div>
+</div>
+
+<div class="forecast-kpi">
+<div class="v" id="fcTotal">-</div>
+<div class="k">Expected</div>
+</div>
+
+<div class="forecast-kpi">
+<div class="v" id="fcRange">-</div>
+<div class="k">Range</div>
+</div>
+
+<div class="forecast-kpi">
+<div class="v" id="fcPeak">-</div>
+<div class="k">Peak</div>
+</div>
+
+</div>
+
+<div
+id="forecastChart"
+class="forecast-chart"
+>
+</div>
+
+<div
+class="forecast-actual"
+id="fcActual"
+>
+
+<b>
+Actual data:
+</b>
+
+<div class="actual-row">
+
+<span>
+Actual:
+<b id="fcActualTotal">
+-
+</b>
+</span>
+
+<span>
+Error:
+<b id="fcActualErr">
+-
+</b>
+</span>
+
+<span>
+Peak:
+<b id="fcActualPeak">
+-
+</b>
+</span>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- RANGE -->
+
+<div class="forecast-card">
+
+<div class="section-top">
+
+<div>
+
+<h2>
+📈 Forecast Range Overview
+</h2>
+
+<p>
+Forecast vs actual totals
+across selected periods.
+</p>
+
+</div>
+
+</div>
+
+<div class="forecast-controls">
+
+<div class="forecast-input">
+
+<label>
+From
+</label>
+
+<input
+type="date"
+id="rgFrom"
+value="2026-02-09"
+/>
+
+</div>
+
+<div class="forecast-input">
+
+<label>
+To
+</label>
+
+<input
+type="date"
+id="rgTo"
+value="2026-05-08"
+/>
+
+</div>
+
+<div class="forecast-input">
+
+<label>
+Scenario
+</label>
+
+<select id="rgEvent">
+
+<option value="1.0">
+Normal
+</option>
+
+<option value="1.45">
+School holiday
+</option>
+
+<option value="1.60">
+Valentine
+</option>
+
+<option value="1.90">
+Fastelavn
+</option>
+
+<option value="0.65">
+Shops shut
+</option>
+
+</select>
+
+</div>
+
+</div>
+
+<div class="forecast-kpi-grid">
+
+<div class="forecast-kpi">
+<div class="v" id="rgDays">-</div>
+<div class="k">Days</div>
+</div>
+
+<div class="forecast-kpi">
+<div class="v" id="rgFcTotal">-</div>
+<div class="k">Forecast</div>
+</div>
+
+<div class="forecast-kpi">
+<div class="v" id="rgActTotal">-</div>
+<div class="k">Actual</div>
+</div>
+
+<div class="forecast-kpi">
+<div class="v" id="rgBusiest">-</div>
+<div class="k">Busiest</div>
+</div>
+
+</div>
+
+<div
+id="rangeChart"
+class="forecast-chart"
+>
+</div>
+
+</div>
+
+
+</section>
+
+
+<!-- CHAT -->
+
+<script src="app.js"></script>
+
+<p class="photo-by">Photo at the top: <a href="https://commons.wikimedia.org/wiki/File:Koldinghus_-_Old_castle_in_Kolding_-_Denmark_017.jpg">S.Juhl</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a>, Wikimedia Commons</p></body>
+</html>

@@ -1,10 +1,10 @@
 """Trains the model from the settings saved in nb3_final_gb.ipynb and stores what the page needs.
 
 Usage: python -m projects.diabetes.build_data PATH_TO/AML/kaggle
-Writes model.joblib and data.duckdb. No survey rows are stored.
+Writes model.npz and data.duckdb. No survey rows are stored.
 """
 import pathlib, sys
-import duckdb, joblib, pandas as pd
+import duckdb, numpy as np, pandas as pd
 from sklearn.ensemble import GradientBoostingClassifier
 from sklearn.model_selection import train_test_split
 
@@ -16,7 +16,15 @@ y = pd.read_csv(src / "y_train.csv").set_index("ID").Diabetes.eq("Yes").astype(i
 Xt, Xv, yt, yv = train_test_split(X, y, test_size=.1, random_state=42, stratify=y)  # the split used in nb2
 model = GradientBoostingClassifier(learning_rate=.05, n_estimators=200, subsample=.8, min_samples_leaf=50, max_depth=5, random_state=42).fit(Xt.to_numpy(), yt)
 p = model.predict_proba(Xv.to_numpy())[:, 1]
-joblib.dump(model, here / "model.joblib", compress=3)
+# Only the numbers of the trees are stored, so the site does not need scikit-learn. A leaf points to itself.
+trees = [t.tree_ for t in model.estimators_[:, 0]]
+roots = np.cumsum([0] + [t.node_count for t in trees])
+nodes = np.arange(roots[-1])
+left, right = (np.concatenate([getattr(t, side) + r for t, r in zip(trees, roots)]) for side in ("children_left", "children_right"))
+leaf = np.concatenate([t.children_left for t in trees]) < 0
+np.savez_compressed(here / "model.npz", roots=roots[:-1], left=np.where(leaf, nodes, left), right=np.where(leaf, nodes, right),
+    feature=np.where(leaf, 0, np.concatenate([t.feature for t in trees])), split=np.concatenate([t.threshold for t in trees]),
+    value=np.concatenate([t.value[:, 0, 0] for t in trees]) * model.learning_rate, start=np.log(yt.mean() / (1 - yt.mean())), depth=model.max_depth)
 test = pd.DataFrame({"band": (p * 10).astype(int).clip(0, 9), "p": p, "yes": yv.to_numpy(), "right": (p >= .5) == yv.to_numpy()})
 bands = test.groupby("band").agg(people=("yes", "size"), yes=("yes", "sum"), mean_p=("p", "mean")).reset_index()
 facts = pd.DataFrame([("train", len(Xt)), ("test", len(Xv)), ("accuracy", float(test.right.mean())),

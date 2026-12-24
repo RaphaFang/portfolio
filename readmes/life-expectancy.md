@@ -1,31 +1,27 @@
 # Life expectancy analysis
 
-A course project by a team of five at the University of Southern Denmark, on life expectancy around the world since 1800. Each member looked at a question of their own, and a Dash app brings parts of the work together.
+A course project by a team of five at the University of Southern Denmark. It looks at life expectancy in 184 countries since 1800. Each member studied one question, and a Dash app brings the parts together.
 
-## My part: finding unusual years
+I (Si-Yu Fang) cleaned the data, found the unusual years, and joined the parts into one app. A year is unusual when a country moves far away from the average of all countries in that year, by more than three standard deviations.
 
-I (Si-Yu Fang) did the anomaly detection and part of the data cleaning. The question: in which years did a country move differently from the rest of the world?
+## Run it
 
-- **Sudden change:** how much life expectancy moved since the year before.
-- **Off its trend:** how far it is from its average over the last ten years.
+```bash
+pip install "pandas<3" matplotlib plotly dash dash-bootstrap-components
+python -c "from cleaning.utils import generate_cleaned_data as g; g('cleaning/life expected.csv', 'cleaned_data.csv')"
+python main.py
+```
 
-Each number is compared with the same number for all 184 countries in the same year. The score says how many standard deviations the country is from the average. A score above 3 marks the year. In my notebook, 130 countries had at least one sudden change.
-
-A marked year can be a real event, such as a war or a famine. It can also come from the way old values were estimated. The score cannot tell the two apart. A disaster that hits every country at once, such as 1918, is not marked.
+Then open http://localhost:8050.
 
 ## Files
 
-| File | What it does |
+| Path | Content |
 | --- | --- |
-| `cleaning/` | Checks for missing values, and removes ten small countries that each lack 150 years |
-| `modules/siyu_analysis/`, `modules/si_yu.ipynb` | My anomaly scores and charts |
-| `modules/` | One module for each member, and the app in `main.py` |
-| `main.py` | Runs everything and starts the app |
+| `cleaning/` | The data, and the step that removes ten small countries with half of their years missing |
+| `modules/si_yu.py`, `modules/si_yu.ipynb` | Unusual years |
+| `modules/` | One file for each member, and the app in `main.py` |
 
-## Running it
+## Data
 
-The notebooks keep their saved output, so you can read the results without running anything.
-
-The code does not run as it is, because the data file is missing. It expects the exact table we used, from [Gapminder](https://www.gapminder.org/data/), with 194 countries, saved as `cleaning/life expected.csv`. A newer download has another number of countries and stops with an error. The code was written for pandas 2, and also needs matplotlib, plotly, dash and dash-bootstrap-components.
-
-Data: based on free material from Gapminder.org, CC BY 4.0.
+Free material from [Gapminder](https://www.gapminder.org/data/documentation/gd004/), CC BY 4.0, version of March 2024. The table runs to 2100, so its last part is a projection. A sudden change can be a real event or a gap in old records, and the score cannot tell them apart.

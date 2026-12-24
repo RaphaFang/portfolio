@@ -14,6 +14,11 @@
 - 首頁依主題排列時，一排一張寬卡片，文字在左、圖在右。
 - 首頁第一屏是名字、一句話和一群點（`site/hero.js`）。滑鼠移到句子裡的詞，點會排成那個專案的真實資料。手機第一次點是切換，再點一次才打開專案。
 - 卡片的圖在 `site/covers.js`，由 `scripts/make_covers.py` 用各專案的真實資料畫出來，一張圖只說一件事。
+- 有 PDF 報告的專案（reports、texttrace、bodyfat、genes、lifeexpectancy），標題右邊有 PDF 按鈕。課程專案在標題下寫明是哪門課（`site/projects.js` 的 `course`）。課名都從使用者的課程講義確認過。
+- 三個專案頁有一個截圖區塊，點下去會到完整的原版頁面：Taipei 在 `/tdt/v1/`，Kolding 在 `/projects/kolding/original/`，TextTrace 在 `/apps/texttrace/`。
+  - Taipei：專案頁不再有自己的示範，直接點進原本的介面。伺服器程式只剩 `projects/taipei/original.py`。介面由 `projects/taipei/build_original.py` 從來源 repo 產生。登入、付款都是示範，不收任何個人資料。`/tdt/v1/` 也是舊 README 裡那個失效的網址，上線後會重新可用。
+  - Kolding：使用者本機 `refactored_v2` 的靜態版，由 `projects/kolding/build_original.py` 產生。沒有 AI 聊天、Google 表單和市政府標誌。
+  - TextTrace：Streamlit 有自己的伺服器，不能放進 FastAPI，所以是 `docker-compose.yml` 的第二個服務。只想開網站本身：`docker compose up -d app`。
 - 用 Docker 打包，`docker-compose.yml` 有本機和伺服器兩種跑法，伺服器用 Caddy 處理 HTTPS。
 - 還沒有部署。目標網域是 `raphaelfang.com`（使用者已買）。這個 repo 是 private。
 
@@ -29,11 +34,13 @@
 
 | # | 問題 | 目前的做法 |
 | --- | --- | --- |
-| 1 | 德國雲端是哪一家、什麼規格？ | 沒有寫死任何一家。2026-12-24 加上 TextTrace 後重建，在本機的 Docker 裡剛啟動時用約 280 MB 記憶體（先前跑久一點時是 370 MB），映像檔 760 MB，九個專案頁都打得開。還沒在伺服器上試過 |
+| 1 | 德國雲端是哪一家、什麼規格？ | 沒有寫死任何一家。2026-12-24 縮小後重建，在本機的 Docker（arm64）裡，網站用約 260 到 370 MB 記憶體，映像檔 437 MB。TextTrace 完整版另外用約 350 到 600 MB，映像檔 1.19 GB。建議至少 2 GB 記憶體，九個專案頁都打得開。還沒在伺服器上試過 |
 | 2 | 要不要放 email？ | 網站只放 LinkedIn 和 GitHub。履歷上的 email 和電話都沒有放 |
 | 3 | 報告裡隊友的名字能不能公開？ | 網頁版 PDF 已移除隊友姓名與所有 email，原檔沒動 |
-| 4 | Kaggle 第一名的證明 | 依使用者口述。來源資料夾沒有排行榜或比賽連結 |
-| 5 | Genes 專案裡使用者做了哪一部分？ | 只寫 Team of three |
+| 4 | Bitcoin 接下來的方向 | 使用者不要跨交易所比價，想從自己算的移動平均延伸。用 120 天、每分鐘的資料試了四種（見下面「移動平均的測試」），建議做「異常波動提醒」，等使用者決定 |
+| 5 | 來源 repo 的分支要合併 | 使用者同意後，2026-12-24 已推上去：`sdu-25-final-team-project` 的 `short-readme`、`hackathon_2026` 的 `finished-dashboard`。等使用者開 PR 合併 |
+| 6 | TextTrace 自己的 repo | 使用者已 fork 成 `RaphaFang/TextTrace`。`~/Desktop/TextTrace` 有還沒 commit 的 Docker 設定和 README，問過使用者再推到 fork。要不要用 FastAPI 重做也等使用者決定，建議不要整個重做，只在現有頁面補功能 |
+| 7 | 論文要不要也放一張 Coming soon 卡片 | 目前只寫在 About 和 Education |
 
 ## 和報告不一致的地方
 
@@ -43,9 +50,11 @@
 - **Genes，T² 為什麼顯著**：報告說是基因太多造成的假象。但 p 值已經把基因數算進去了；打亂分組後只有 4% 的隨機基因組顯著。這個檢查是為網頁另外做的，不在報告裡。使用者決定網頁上只寫一個列點：報告的原因，加上「兩群病人很多基因都不同」是另一個可能原因。
 - **年報，時間**：報告的 2.1 小時沒有算進搜尋段落的 43 分鐘（notebook 05）。
 - **年報，引文**：94 到 97% 只適用一般報告，長報告是 62 到 75%（notebook 12）。
-- **Kolding，停車佔用率是模擬的**：每天從 15% 開始，加上估計車輛的 40%，停 2 到 6 小時。這些是假設，沒有用真實停車資料校正。算法在使用者本機的 `Kolding Hackathon 2026/all_ipy/packup.ipynb` 和 `street.ipynb`，不在 repo 裡。
+- **Kolding，停車佔用率是模擬的**：每天從 15% 開始，加上估計車輛的 40%，停 2 到 6 小時。這些是假設，沒有用真實停車資料校正。那次停車場讀數只用了車位數，沒有用當時停了幾台；人流和尖峰時間也沒有進到停車模型，尖峰是感測器資料算出來的。使用者記得有用到，但 notebook 裡沒有，所以網頁沒有寫。算法在使用者本機的 `Kolding Hackathon 2026/all_ipy/packup.ipynb` 和 `street.ipynb`，還不在公開的 repo 裡（已推到 `hackathon_2026` 的 `finished-dashboard` 分支，還沒合併）。
 - **TextTrace，資料量**：報告第 3 節寫整份資料有 59,039 篇，那其實是測試集。全部是 293,316 篇（同一節前面的數字，也和 repo 相同）。
 - **Life expectancy**：分數是和同一年的其他國家比，不是和自己的歷史比。
+
+- **Kaggle**：使用者 2026-12-24 給的排行榜截圖：DSK807-AML-2026 Assignment 1，Private leaderboard 第一名，0.76304，第二名 0.76281。排行榜上是三人隊，使用者說全部自己做，所以網頁寫「Team of three. I did the modelling.」。交出去的 `submission_v18_GB.csv` 用同樣的參數和全部 53,019 筆重新訓練，17,673 個答案完全相同。網頁上的模型只用 90% 訓練，留 5,302 筆測試。截圖有隊友名字，沒有放上網站。
 
 ## 內容與數字的來源
 
@@ -60,9 +69,20 @@
 | `bodyfat` | `sdu-ds-2026-spring`，`817_statistic_modeling/project` | 用原始資料重算公式，和報告表 12 的測試案例一致 |
 | `genes` | `sdu-ds-2026-spring`，`805_multivariate_statistical_analysis/team_project` | 報告表 2；重算的排序與分數；commit `485c440` |
 | `kolding` | `hackathon_2026` | `koldi_Hack/`。使用者 2026-12-23 確認資料可以公開。使用者的部分是停車 |
-| `lifeexpectancy` | `sdu-25-final-team-project` | 算法來自 `modules/siyu_analysis/core_func.py`。資料是 Gapminder v14，CC BY 4.0 |
+| `lifeexpectancy` | `sdu-25-final-team-project` | 算法來自 `modules/siyu_analysis/core_func.py`。資料是 Gapminder 2024 年 3 月 5 日的版本（commit `11068e35`），CC BY 4.0。它有 196 國，原檔 194 國少了香港和台灣：notebook 存下的 160 個數字和 184 國名單全部相符，原始程式也能用它跑完 |
 | `bitcoin` | `Crypto-Insights` | 視窗計算規則來自 Flink 的 Java 程式。價格即時來自 Binance |
 | `taipei` | `Taipei-Day-Trip--DONE` | `raw_data/taipei-attractions.json` 翻成英文。照片連到 Wikimedia Commons，不存在這裡 |
+
+## 移動平均的測試
+
+2026-12-24，Binance BTCUSDT 的每分鐘資料，120 天（價格跌 36%）。只是探索，還沒放上網站。
+
+| 玩法 | 結果 |
+| --- | --- |
+| 短均線高於長均線就持有，每次交易 0.1% 手續費 | 六種長度組合扣掉手續費後全部虧損，19% 到幾乎歸零。同期一直持有約虧 36% 到 38% |
+| 離均線越遠，之後越會拉回 | 相關係數都在正負 0.06 以內，幾乎沒有訊號 |
+| 價格離 60 分鐘均線超過平常距離的 3 倍時提醒 | 每天約 2.3 次。提醒後一小時的波動中位數 0.42%，平常是 0.21%。但往哪個方向走看不出來（57% 往回） |
+| 一次買完和分批買，跟那一小時的均價比 | 平均差距 0.22%，分四次買降到 0.08% |
 
 ## 已知的問題
 
@@ -73,7 +93,10 @@
 - 換頁很快、電腦又很忙時，Chrome 的 console 偶爾有一則「ViewTransition opt-in disabled」。瀏覽器只是略過那次換頁動畫，不影響使用。
 - 不存在的網址只顯示 `{"detail":"Not Found"}`，沒有自己的 404 頁。
 - 分享用的預覽圖（`site/share/`）要等 `raphaelfang.com` 上線後，LinkedIn 才抓得到。上線後要實際貼一次網址確認。
-- 來源 repo 的 README：`hackathon_2026`、`sdu-ds-2026-fall`、`sdu-ds-2026-spring` 沒有；`sdu-25-final-team-project` 是 GitHub 操作說明；`News-and-Market-Sentiment-Analytics` 只有標題和一張圖。雇主按 Code 會看到這些。 草稿在 `readmes/`，等使用者自己貼過去。其中 `sdu-25-final-team-project` 的程式缺資料檔，現在的 pandas 也跑不動，草稿裡已寫明。
+- 來源 repo 的 README：`hackathon_2026`、`sdu-ds-2026-fall`、`sdu-ds-2026-spring` 沒有；`sdu-25-final-team-project` 是 GitHub 操作說明；`News-and-Market-Sentiment-Analytics` 只有標題和一張圖。雇主按 Code 會看到這些。 草稿在 `readmes/`。`Crypto-Insights` 的草稿等方向決定後再寫。`bodyfat` 的資料檔（`examdata.csv`、`examdata2.csv`）在使用者本機的 `SDU-2026-spring/817_statistic_modeling`，是課程提供的資料，不公開。README 草稿和網頁都寫明由課程提供。
+- `hackathon_2026` 的公開 repo 裡有一張 Getty 圖庫的照片（`koldi_Hack/frontend/assets/forecast_banner.jpg`），還有幾張來源不明的照片。網站上的版本已全部換成 Wikimedia Commons 的照片。舊檔要不要刪，等使用者決定。
+- TextTrace 完整版會從 Google 載入字型。在德國公開之前最好改成自己存放字型。
+- Taipei 原版的來源 repo 仍有密碼存明文、價格由瀏覽器送出的問題。使用者決定先不處理。網站上的版本沒有這兩個問題。
 - 還沒確認德國的伺服器連得到 Binance。連不到時頁面會說明，圖停在最後的價格。
 - 只能跑一個 uvicorn worker，因為 DuckDB 檔一次只能有一個程式寫入。
 - 玻璃邊緣的折射效果只有 Chromium 瀏覽器有，其他瀏覽器只有模糊和亮邊。
@@ -97,6 +120,15 @@
 | 2026-12-23 | 每個專案一個完整頁面，不再用首頁展開的卡片 | 互動內容需要空間，也有自己的網址 |
 | 2026-12-23 | 刪掉 Stock Insights；Vocabulary trainer 和 Danish electricity trading 改成 Coming soon | 使用者決定 |
 | 2026-12-23 | Bitcoin 用一個 Python 程式做簡化版，不跑 Kafka、Flink、ClickHouse、Grafana | 原架構太重。頁面上有說明原本的架構 |
+| 2026-12-24 | Taipei 頁拿掉自己做的示範，只留原版介面的入口 | 使用者覺得不用呈現兩次 |
+| 2026-12-24 | Kolding 的第一段改名為「The part I worked on: parking simulation」，加上「How I simulated a parking day」，停車場只先顯示五個，「What counts as normal」移到「What was really counted」下面 | 使用者要求。使用者原本提議叫 detector，但它是估算，沒有偵測車位 |
+| 2026-12-24 | 標題旁加 PDF 按鈕，標題下加課程名稱 | 使用者要讓人看到報告是真的 |
+| 2026-12-24 | 專案頁加上完整原版的截圖入口，放在原本的區塊裡 | 使用者要求 |
+| 2026-12-24 | 論文改成 AI control。electricity trading 是個人專案，不再寫成論文 | 使用者要我查記憶，2026-12-08 的紀錄是這個題目 |
+| 2026-12-24 | Bitcoin 的時間改成 2025 年 8 月到 10 月 | 使用者說之後幾乎沒做，commit 也停在 2025-10-03。履歷還寫到 2026 年 1 月，要一起改 |
+| 2026-12-24 | Genes 寫成幾乎全部是使用者做的，並說明教授給了很多現成的程式 | 使用者說的 |
+| 2026-12-24 | 年報的 csv 和 parquet 混用、寫死的路徑都不改 | 使用者決定 |
+| 2026-12-24 | 網站執行時不用 scikit-learn，糖尿病和 TextTrace 改用 numpy 算 | 映像檔從 760 MB 降到 427 MB。和原本的程式比過，2 萬組問卷答案相同，42 段文字最多只差小數第四位。scikit-learn 只留在 `requirements-dev.txt`，給 `build_data.py` 用 |
 | 2026-12-24 | hero 定案 | 使用者在手機上看過後要求 commit |
 | 2026-12-24 | 每一頁都有分享用的預覽圖；來源 repo 的 README 草稿放在這個 repo 的 `readmes/` | 使用者要求。來源 repo 不能從這裡改動 |
 | 2026-12-24 | TextTrace 的分工寫成：清理並合併資料、訓練偵測器、試 SmolLM2、參與版面 | 依 git 紀錄整理，使用者確認是自己實際做的 |
@@ -119,5 +151,5 @@
 ## 下一步
 
 1. 使用者看過每一頁，確認文字和角色描述。
-2. 回答上面的問題，特別是第 1、4 題。
+2. 回答上面的問題，特別是第 1、4、6 題。
 3. 租好伺服器後，照 `README.md` 的步驟部署到 `raphaelfang.com`。

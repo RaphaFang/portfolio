@@ -33,4 +33,4 @@ For one person the true value is usually within about 8 points for men and 7 for
 
 ## Running it
 
-The course data is not in this repository. The script expects it at `data/examdata.csv`. Change the folder in `setwd()` at the top of `main.R`. It uses the R packages car, glmnet, dplyr, ggplot2 and MASS.
+The course provided the data, so it is not included here. The script expects it at `data/examdata.csv` and `data/examdata2.csv`. Change the folder in `setwd()` at the top of `main.R`. It uses the R packages car, glmnet, dplyr, ggplot2 and MASS.

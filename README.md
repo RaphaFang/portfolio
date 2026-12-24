@@ -8,7 +8,7 @@ Personal portfolio site with projects people can try in the browser. One FastAPI
 docker compose up --build
 ```
 
-Then open http://localhost:8000. Without Docker:
+Then open http://localhost:8000. This also starts the full TextTrace app, which is made with Streamlit and is a second, larger image (1.2 GB). To run only the site: `docker compose up -d app`. Without Docker:
 
 ```bash
 pip install -r requirements.txt
@@ -27,6 +27,7 @@ python -m uvicorn app.main:app --reload --port 4173
 | `site/shared/` | Look and controls shared by every page |
 | `site/covers.js` | Home page pictures, made by `scripts/make_covers.py` from the projects' own data |
 | `projects/<id>/` | One folder per project: page, API and data. See [`projects/README.md`](projects/README.md). |
+| `projects/<id>/build_original.py` | Makes the full original pages of Taipei and Kolding from their sources |
 | `app/main.py` | Finds the project folders and serves everything |
 | `tests/` | Checks for the whole site. Each project folder has its own tests as well. |
 | `drafts/`, `media/`, `scripts/make_charts.py` | Earlier versions. Not part of the site. |

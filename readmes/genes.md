@@ -5,7 +5,7 @@ The data holds gene activity from 286 people with breast cancer. In 69 of them t
 - **GSEA** asks if the genes of a set gather at one end of a ranking of all 12,643 genes.
 - **Hotelling's T²** asks if there is any difference between the two groups, in any mix of the genes.
 
-This was an exercise in multivariate statistics by a team of three.
+This was an exercise in multivariate statistics by a team of three. I (Si-Yu Fang) did almost all of the work. Our professor gave us much of the code to start with.
 
 ## Result
 

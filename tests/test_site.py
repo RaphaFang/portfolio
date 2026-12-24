@@ -38,7 +38,9 @@ def test_project_is_complete(client, p):
     assert page.status_code == 200 and f'data-project="{p["id"]}"' in page.text and 'class="demo"' in page.text
     for f in re.findall(r'(?:src|href)="([^"#:]+)"', page.text):
         url = f if f.startswith("/") else f"/projects/{p['id']}/{f}"
-        assert client.get(url).status_code == 200, url
+        # The full TextTrace app is a service of its own: the site sends visitors on (307) or says that it is off (503)
+        good = (307, 503) if url.startswith("/apps/") else (200,)
+        assert client.get(url, follow_redirects=False).status_code in good, url
     assert f'"{p["id"]}": [' in client.get("/covers.js").text
     if p.get("report"):
         r = client.get(f"/projects/{p['id']}/report.pdf")

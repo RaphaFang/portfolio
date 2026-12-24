@@ -14,6 +14,7 @@ Predict from a health survey whether a person has diabetes. This was a small Kag
 
 I tuned 14 models. The best ones were almost equal, so I spent my time on checking whether each small gain was real.
 
+- First place on the final ranking, with 0.76304. We were a team of three on Kaggle, and I did the modelling. The entry is the model from `nb3_final_gb.ipynb`, trained on all 53,019 people.
 - Adding a count of risk factors gave my best single score, 75.9%. Over 20 random splits it beat the plain model only 12 times, by 0.02 points on average. That could be luck.
 - The survey itself sets a limit. I grouped people with nearly the same answers, and 792 of 2,221 groups contained both yes and no.
 

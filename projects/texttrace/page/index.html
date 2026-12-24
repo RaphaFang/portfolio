@@ -15,7 +15,7 @@ textarea{font:inherit;font-size:17px;line-height:1.5;color:inherit;width:100%;mi
 </style></head>
 <body data-project="texttrace"><main>
 <header id="head"></header>
-<section class="demo"><h2>Try it</h2>
+<section class="demo" id="try"><h2>Try it</h2>
  <div class="seg" id="picks" role="group" aria-label="Choose a text"><button data-pick="alice" aria-pressed="true">Alice</button><button data-pick="ai" aria-pressed="false">By AI</button><button data-pick="mixed" aria-pressed="false">Alice by AI</button><button data-pick="own" aria-pressed="false">Your text</button></div>
  <div class="cols wide">
   <div class="panel">
@@ -31,7 +31,8 @@ textarea{font:inherit;font-size:17px;line-height:1.5;color:inherit;width:100%;mi
  <div class="panel"><h3>How the answer changes with every word</h3><p class="key"><span>Chance of a person</span><span style="--k:var(--c2)">Chance of AI</span></p><svg class="chart" id="line" viewBox="0 0 900 250" role="img" aria-label="Chance that AI wrote the text after every word"></svg></div>
  <div class="cols" id="more"><div class="panel"><h3>How much AI?</h3><p class="soft" id="say-task"></p><svg class="chart" id="ruler" viewBox="0 0 480 330" role="img" aria-label="Place between human and AI after every word"></svg></div>
   <div class="panel"><h3>Which model?</h3><p class="soft" id="say-model"></p><svg class="chart" id="hexa" viewBox="0 0 480 330" role="img" aria-label="Pull of the six models after every word"></svg></div></div>
- <p class="foot" id="nomore" hidden>The other two questions, how much AI and which model, only make sense for AI texts. The detector reads this one as human.</p></section>
+ <p class="foot" id="nomore" hidden>The other two questions, how much AI and which model, only make sense for AI texts. The detector reads this one as human.</p>
+ <a class="leave" href="/apps/texttrace/"><img src="full.webp" width="1600" height="1000" alt="The full TextTrace app with word cloud, writing task, model hexagon and two area charts" loading="lazy"><span><b>Open the full app</b><span class="foot">Seven linked windows that you can move and resize. It works best on a computer.</span></span><svg class="i"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></section>
 <section><h2>Can you trust it?</h2><div class="panel"><div class="stats" id="stats"></div><p>We tested it on 59,039 texts it had never seen. It is good at telling a person from AI. It is much weaker at saying what the AI did, because a polished and a rewritten text look alike.</p>
   <p>Even then, one answer about one person proves nothing. In our test, 544 texts written by people were called AI.</p></div>
  <div class="cols wide"><div class="panel"><h3>Where it goes wrong</h3><div class="seg" role="group" aria-label="Choose a question"><button data-ask="written" aria-pressed="true">Who</button><button data-ask="task" aria-pressed="false">How much</button><button data-ask="model" aria-pressed="false">Model</button></div><div class="tbl" id="matrix"></div><p class="foot">Each row is what the text really was. The columns are what the detector said, in percent of the row.</p></div>

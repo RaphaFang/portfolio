@@ -1,14 +1,14 @@
 from pathlib import Path
 
 import duckdb
-import joblib
 import numpy as np
 from fastapi import APIRouter
 from pydantic import BaseModel, Field
 
 HERE = Path(__file__).parent
 router = APIRouter()
-model = joblib.load(HERE / "model.joblib")
+with np.load(HERE / "model.npz") as saved:
+    TREES = dict(saved)
 with duckdb.connect(str(HERE / "data.duckdb"), read_only=True) as c:
     rows = lambda q: [dict(zip([d[0] for d in c.description], r)) for r in c.execute(q).fetchall()]
     BANDS, CV = rows("from bands order by band"), rows("from cv order by accuracy desc")
@@ -42,6 +42,15 @@ class Answers(BaseModel):
     Gender: int = yes_no()
 
 
+def chance(table):
+    """The chance of diabetes for each row, from the 200 trees that build_data.py stored."""
+    row, at = np.arange(len(table))[:, None], np.tile(TREES["roots"], (len(table), 1))
+    table = table.astype(np.float32)  # scikit-learn compares in this precision
+    for _ in range(TREES["depth"]):
+        at = np.where(table[row, TREES["feature"][at]] <= TREES["split"][at], TREES["left"][at], TREES["right"][at])
+    return 1 / (1 + np.exp(-TREES["start"] - TREES["value"][at].sum(1)))
+
+
 @router.get("/about")
 def about():
     return {"facts": FACTS, "bands": BANDS, "cv": CV}
@@ -53,7 +62,7 @@ def predict(a: Answers):
     # Row 0 is the person. Row i+1 is the same person with one answer set to the typical one.
     table = np.tile(x, (len(x) + 1, 1))
     table[np.arange(1, len(x) + 1), np.arange(len(x))] = BASE
-    p = model.predict_proba(table)[:, 1]
+    p = chance(table)
     moves = sorted(({"name": n, "effect": float(p[0] - q)} for n, q in zip(NAMES, p[1:])), key=lambda m: -abs(m["effect"]))
     band = next((b for b in BANDS if b["band"] == min(9, int(p[0] * 10))), None)
     return {"probability": float(p[0]), "answer": bool(p[0] >= .5), "band": band, "moves": [m for m in moves[:5] if abs(m["effect"]) >= .005]}

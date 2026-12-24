@@ -6,10 +6,35 @@ services:
     restart: unless-stopped
     ports: ["127.0.0.1:8000:8000"]
     volumes: ["data:/data"]
+    environment: {TEXTTRACE_CHECK: "http://texttrace:8501"}
     read_only: true
     tmpfs: ["/tmp"]
     cap_drop: ["ALL"]
     security_opt: ["no-new-privileges:true"]
+  # The full TextTrace app. It is made with Streamlit, which needs its own server, so it runs next to the site.
+  # To save about 600 MB of memory, start only the site with: docker compose up -d app
+  texttrace:
+    build:
+      # The team's repo at one fixed commit
+      context: https://github.com/AjayKumar-DS/TextTrace-AI-or-Human.git#c10249991286415c70d3acdcd0eb251d284a42dd
+      dockerfile_inline: |
+        FROM python:3.13-slim
+        WORKDIR /srv
+        ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 HOME=/tmp
+        COPY requirements.txt .
+        RUN pip install --no-cache-dir -r requirements.txt && find /usr/local/lib/python3.13/site-packages -type d -name tests -prune -exec rm -rf {} + && useradd --system --uid 10001 texttrace
+        COPY . .
+        USER texttrace
+        EXPOSE 8501
+        HEALTHCHECK --interval=30s --timeout=5s --start-period=40s CMD ["python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8501/apps/texttrace/_stcore/health', timeout=4)"]
+        CMD ["streamlit", "run", "app.py", "--server.address=0.0.0.0", "--server.port=8501", "--server.headless=true", "--server.baseUrlPath=apps/texttrace", "--server.fileWatcherType=none", "--browser.gatherUsageStats=false", "--client.toolbarMode=viewer"]
+    restart: unless-stopped
+    ports: ["127.0.0.1:8501:8501"]
+    read_only: true
+    tmpfs: ["/tmp"]
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 1500m
   web:
     image: caddy:2-alpine
     profiles: ["web"]

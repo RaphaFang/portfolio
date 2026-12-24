@@ -40,7 +40,7 @@ let wide=0;new ResizeObserver(()=>{const w=$('plot').clientWidth;if(w!=wide){wid
 /* Car parks: one stored reading */
 let parks,sort='near',open=false;
 const list=()=>{const by={near:(a,b)=>a.metres-b.metres,full:(a,b)=>b.occupancy-a.occupancy||b.spaces-a.spaces,big:(a,b)=>b.spaces-a.spaces}[sort],s=[...parks].sort(by);
- $('parks').innerHTML=(open?s:s.slice(0,8)).map(p=>`<li><div class="park"><h3>${p.name}</h3><b class="num">${pc(p.occupancy)}</b><span class="foot num">${p.free} of ${p.spaces} spaces free</span><span class="foot num">${p.metres} m</span><div class="bar" aria-hidden="true"><i style="width:${p.occupancy*100}%"></i></div></div></li>`).join('');
+ $('parks').innerHTML=(open?s:s.slice(0,5)).map(p=>`<li><div class="park"><h3>${p.name}</h3><b class="num">${pc(p.occupancy)}</b><span class="foot num">${p.free} of ${p.spaces} spaces free</span><span class="foot num">${p.metres} m</span><div class="bar" aria-hidden="true"><i style="width:${p.occupancy*100}%"></i></div></div></li>`).join('');
  $('more').hidden=false;$('more').textContent=open?'Show fewer':`Show all ${parks.length}`;$('more').setAttribute('aria-expanded',open)};
 document.querySelectorAll('[data-sort]').forEach(b=>b.onclick=()=>{if(!parks)return;sort=b.dataset.sort;document.querySelectorAll('[data-sort]').forEach(x=>x.setAttribute('aria-pressed',x==b));list()});
 $('more').onclick=()=>{open=!open;list()};

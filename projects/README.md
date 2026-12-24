@@ -7,6 +7,8 @@ One folder per project. The folder name is the project `id` in `site/projects.js
 | `page/index.html` | The page, served at `/projects/<id>/`. May load `page/page.js` and other files beside it. |
 | `page/report.pdf` | Optional report. Names and emails of other people are removed. |
 | `router.py` | Optional. Exposes `router = APIRouter()`, served at `/api/<id>/`. Pass `lifespan=` for background work. |
+| `original.py` | Optional. The full original app: its `app` is served under its `PATH`. Made or explained by `build_original.py`. |
+| `page/full.webp` | Optional. Picture of that full page, 1600 by 1000, inside `<a class="leave">` on the project page. |
 | `build_data.py` | Rebuilds `data.duckdb` from the source repository. Takes the source path as an argument. |
 | `data.duckdb` | Small, read-only results. Never raw personal data. |
 

@@ -21,6 +21,12 @@ def test_risk_factors_raise_the_score():
     assert r["probability"] > .8 and r["answer"] and r["moves"][0]["effect"] > 0
 
 
+def test_same_answers_as_scikit_learn():
+    """The answers of the trained model before build_data.py stored its trees as plain numbers."""
+    ill = typical | dict(HighBP=1, HighChol=1, BMI=38, GenHlth=5, Age=10, HeartDiseaseorAttack=1)
+    assert [client.post("/predict", json=a).json()["probability"] for a in (typical, ill)] == pytest.approx([0.12527468491530547, 0.929002158153389], abs=1e-9)
+
+
 def test_about_matches_the_notebook():
     d = client.get("/about").json()
     assert d["facts"]["accuracy"] == pytest.approx(.758, abs=.001)

@@ -3,6 +3,7 @@
 Every folder in projects/ is one project:
   router.py   optional, its `router` is served under /api/<folder>
   page/       static files, served under /projects/<folder>/
+  original.py optional, the full original app: its `app` is served under its `PATH`
 Everything else comes from site/.
 """
 import logging
@@ -47,6 +48,13 @@ for folder in sorted(p for p in (ROOT / "projects").iterdir() if p.is_dir()):
             logging.getLogger("uvicorn.error").exception("Project %s is off, its router failed to load", folder.name)
         else:
             app.include_router(router, prefix=f"/api/{folder.name}", tags=[folder.name])
+    if (folder / "original.py").exists():
+        try:
+            original = import_module(f"projects.{folder.name}.original")
+        except Exception:
+            logging.getLogger("uvicorn.error").exception("The original app of %s is off, it failed to load", folder.name)
+        else:
+            app.mount(original.PATH, original.app)
     if (folder / "page").is_dir():
         app.mount(f"/projects/{folder.name}", StaticFiles(directory=folder / "page", html=True))
 
