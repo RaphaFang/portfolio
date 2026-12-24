@@ -35,7 +35,7 @@ def test_every_router_loaded(client):
 @pytest.mark.parametrize("p", OPEN, ids=lambda p: p["id"])
 def test_project_is_complete(client, p):
     page = client.get(f"/projects/{p['id']}/")
-    assert page.status_code == 200 and f'data-project="{p["id"]}"' in page.text and 'class="demo"' in page.text
+    assert page.status_code == 200 and f'data-project="{p["id"]}"' in page.text and 'class="demo' in page.text
     for f in re.findall(r'(?:src|href)="([^"#:]+)"', page.text):
         url = f if f.startswith("/") else f"/projects/{p['id']}/{f}"
         # The full TextTrace app is a service of its own: the site sends visitors on (307) or says that it is off (503)

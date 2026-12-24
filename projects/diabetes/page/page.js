@@ -15,7 +15,7 @@ const asked=({name:n,split,above})=>{const k=Math.floor(split),opt=i=>$(n).optio
 const signed=(v,d=2)=>(v<0?'−':'+')+Math.abs(v).toFixed(d);
 let steps;
 const calc=()=>{if(!steps)return;const {start,adds:a,sum,tree}=steps,at=+$('tree').value,p=1/(1+Math.exp(-sum));
- $('sum').innerHTML=`s = ${start.toFixed(2)} ${a.slice(0,3).map(v=>signed(v,4).replace(/^./,'$& ')).join(' ')} + … ${signed(a[199],4).replace(/^./,'$& ')} = <b>${sum.toFixed(3).replace('-','−')}</b><br>score = 1 / (1 + e<sup>${signed(-sum,3).replace('+','')}</sup>) = <b>${pct(p,1)}</b>`;
+ $('sum').innerHTML=`s = ${start.toFixed(2)} ${a.slice(0,3).map(v=>signed(v,4).replace(/^./,'$& ')).join(' ')} + … ${signed(a[199],4).replace(/^./,'$& ')} = <b>${sum.toFixed(3).replace('-','−')}</b><br>score = 1 / (1 + e<sup>${signed(-sum,3).replace('+','')}</sup>) = <b>${pct(p,1)}</b><br>answer = <b>${p>=.5?'Yes':'No'}</b>, because ${pct(p,1)} is ${p>=.5?'50% or more':'less than 50%'}`;
  $('o-tree').textContent=`Tree ${at} of 200`;$('asks').innerHTML=tree.map(asked).join('')+`<li>Adds <b>${signed(a[at-1],4)}</b> to s</li>`;
  let s=start;const run=[s,...a.map(v=>s+=v)].map(v=>1/(1+Math.exp(-v))),svg=$('path'),W=Math.max(260,svg.clientWidth),H=180,X=i=>44+(W-54)*i/200,Y=v=>8+(H-34)*(1-v);
  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=[0,.5,1].map(v=>`<line class="grid" x1="44" x2="${W-10}" y1="${Y(v)}" y2="${Y(v)}"/><text x="36" y="${Y(v)+4}" text-anchor="end">${v*100}%</text>`).join('')+[0,50,100,150,200].filter(i=>i!=150||W>400).map(i=>`<text x="${X(i)}" y="${H-4}" text-anchor="${i==200?'end':'middle'}">${i?i+(i==200?' trees':''):'Start'}</text>`).join('')+`<path class="l1" d="M${run.map((v,i)=>X(i).toFixed(1)+' '+Y(v).toFixed(1)).join('L')}"/><circle class="f2" r="6" stroke="var(--card)" stroke-width="2" cx="${X(at)}" cy="${Y(run[at])}"/>`};
@@ -23,10 +23,10 @@ let run=0;
 const ask=async()=>{const me=++run,h=+$('height').value,w=+$('weight').value,bmi=w/(h/100)**2;$('o-height').textContent=h+' cm';$('o-weight').textContent=`${w} kg, BMI ${bmi.toFixed(1)}`;for(const k of ['MentHlth','PhysHlth'])$('o-'+k).textContent=$(k).value;
  const b={BMI:Math.max(12,Math.min(98,Math.round(bmi)))};for(const k in {...main,...more})b[k]=+$(k).checked;for(const k of ['Age','GenHlth','MentHlth','PhysHlth','Education','Income'])b[k]=+$(k).value;
  try{const r=await fetch('/api/diabetes/predict?tree='+$('tree').value,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});if(!r.ok)throw 0;const d=await r.json();if(me!=run)return;steps=d.steps;calc();
- $('score').textContent=pct(d.probability);$('fill').style.width=pct(d.probability);
- $('say').textContent=`The model says ${d.answer?'yes':'no'}. In the test group, ${d.band.yes} of ${d.band.people} people with a similar score really had diabetes.`;
+ $('answer').textContent=d.answer?'Yes':'No';$('score').textContent=`Score ${pct(d.probability,1)}. Yes starts at 50%.`;$('fill').style.width=pct(d.probability);
+ $('say').textContent=`In the test group, ${d.band.yes} of ${d.band.people} people with a similar score really had diabetes.`;
  $('moves').innerHTML=d.moves.map(m=>`<li><span>${label[m.name]}</span><span class="num">${m.effect>0?'+':'−'}${Math.abs(m.effect*100).toFixed(0)} points</span></li>`).join('')||'<li class="soft">These answers are all typical for someone without diabetes.</li>'}
- catch{if(me==run){$('score').textContent='–';$('say').textContent='The model is not available right now. Please try again in a moment.'}}};
+ catch{if(me==run){$('answer').textContent='–';$('score').textContent='';$('say').textContent='The model is not available right now. Please try again in a moment.'}}};
 $('form').addEventListener('input',ask);$('tree').oninput=ask;new ResizeObserver(calc).observe($('path').parentNode);$('form').onsubmit=e=>e.preventDefault();ask();
 fetch('/api/diabetes/about').then(r=>r.json()).then(({facts:f,bands,cv})=>{
  $('stats').innerHTML=[[f.accuracy,'of all answers were right'],[f.found,'of people with diabetes were found'],[f.cleared,'of people without it were cleared']].map(([n,t])=>`<div><b>${pct(n,1)}</b><span>${t}</span></div>`).join('');

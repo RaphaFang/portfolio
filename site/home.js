@@ -3,7 +3,7 @@ const $=i=>document.getElementById(i),R=document.documentElement,{S,spring,bend,
 /* Project list, sorted three ways, see projects.js */
 const badge=p=>p.status=='new'?'<p class="eyebrow">New</p>':p.status=='soon'?'<p class="eyebrow soon">Coming soon</p>':'';
 const cover=p=>`<figure class="cover">${covers[p.id][0]}<figcaption>${covers[p.id][1]}</figcaption></figure>`;
-const text=p=>`<div>${badge(p)}<h4>${p.name}</h4><p>${p.line}</p><p class="foot">${p.year}. ${p.tech.join(', ')}</p></div>`;
+const text=p=>`<div>${badge(p)}<h4>${p.name}</h4><p>${p.line}</p><p class="foot">${p.date}. ${p.tech.join(', ')}</p></div>`;
 const card=p=>p.status=='soon'?`<div class="card soon-card">${text(p)}</div>`:`<a class="card" href="/projects/${p.id}/">${text(p)}${cover(p)}</a>`;
 const row=p=>p.status=='soon'?`<div class="row off"><span></span>${text(p)}</div>`:`<a class="row" href="/projects/${p.id}/">${cover(p)}${text(p)}</a>`;
 const show=by=>{document.querySelectorAll('#projects [data-by]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.by==by));

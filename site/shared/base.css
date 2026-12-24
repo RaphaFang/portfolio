@@ -17,7 +17,7 @@ button,input,select{font:inherit;color:inherit}button{background:none;border:0;p
 .soft{color:var(--soft)}.foot{font-size:15px;color:var(--soft)}.num{font-variant-numeric:tabular-nums}
 svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 main{container-type:inline-size;max-width:980px;margin:auto;padding:28px 16px 140px;display:grid;gap:44px}
-.hero{display:grid;gap:12px;padding-inline:4px}.hero>*{max-width:680px}.title{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;max-width:none}.title .btn{flex:none;min-height:40px;padding:0 16px;font-size:15px}
+.hero{display:grid;gap:12px;padding-inline:4px}.hero>*{max-width:680px}.title{display:grid;gap:10px 20px;max-width:none}.meta{display:flex;align-items:center;gap:16px;min-height:40px;color:var(--soft);white-space:nowrap}.title .btn{flex:none;min-height:40px;padding:0 16px;font-size:15px}
 .links{display:flex;flex-wrap:wrap;gap:0 22px}.links a{min-height:44px;display:inline-flex;align-items:center;text-decoration:none}
 section{display:grid;gap:14px}section>h2,section>.foot,section>p{padding-inline:4px}
 .eyebrow{font-size:14px;font-weight:600;color:var(--warn)}.eyebrow.soon{color:var(--soft)}
@@ -81,6 +81,6 @@ svg.chart{display:block;width:100%;height:auto;overflow:visible;font-size:13px;f
 
 @media(min-width:820px){main{padding:64px 32px 150px;gap:56px}h1{font-size:44px}}
 /* These follow the width of the page itself, because the list on the left takes some of the window */
-@container(min-width:740px){.cols{grid-template-columns:1fr 1fr}.cols.wide{grid-template-columns:1.25fr 1fr}.panel{padding:26px}.stick{position:sticky;top:32px;align-self:start}}
+@container(min-width:740px){.title{grid-template-columns:1fr auto;align-items:center}.cols{grid-template-columns:1fr 1fr}.cols.wide{grid-template-columns:1.25fr 1fr}.panel{padding:26px}.stick{position:sticky;top:32px;align-self:start}}
 @media(prefers-reduced-transparency:reduce),(prefers-contrast:more){.glass{background:var(--card)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border:1px solid var(--soft)}}
 @media(prefers-reduced-motion:reduce){*,::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){transition-duration:.01s!important;animation-duration:.01s!important}}

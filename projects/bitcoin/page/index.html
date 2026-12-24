@@ -1,51 +1,34 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Bitcoin Insights</title><!-- share --><meta name="description" content="Live Bitcoin prices, with an alert when a move is unusual."><meta property="og:type" content="website"><meta property="og:url" content="https://raphaelfang.com/projects/bitcoin/"><meta property="og:title" content="Bitcoin Insights · Si-Yu Fang"><meta property="og:description" content="Live Bitcoin prices, with an alert when a move is unusual."><meta property="og:image" content="https://raphaelfang.com/share/bitcoin.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><!-- /share --><script src="/shared/shell.js"></script><link rel="stylesheet" href="/shared/base.css">
+<title>Bitcoin Insights</title><!-- share --><meta name="description" content="An alert when the price of Bitcoin moves unusually far from its average."><meta property="og:type" content="website"><meta property="og:url" content="https://raphaelfang.com/projects/bitcoin/"><meta property="og:title" content="Bitcoin Insights · Si-Yu Fang"><meta property="og:description" content="An alert when the price of Bitcoin moves unusually far from its average."><meta property="og:image" content="https://raphaelfang.com/share/bitcoin.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><!-- /share --><script src="/shared/shell.js"></script><link rel="stylesheet" href="/shared/base.css">
 <style>
 .stats.small b{font-size:22px}
-.lead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px 24px}.lead>div{display:grid;gap:8px}
-.big{font-size:clamp(40px,12vw,56px)}
-.empty :is(.stats,.chart,.key,#read,#band-read,#state,#why,details,.big,#when){display:none}
+.empty :is(.stats,.chart,.key,#band-read,#state,#why,#status,details){display:none}
 #status.off{color:var(--warn)}
-#chart,#band{touch-action:pan-y;cursor:crosshair;border-radius:8px}
+#band{touch-action:pan-y;cursor:crosshair;border-radius:8px}
 .dot1{fill:var(--c1);stroke:var(--card);stroke-width:2}.hit{fill:var(--c2);stroke:var(--card);stroke-width:2}.hair{stroke:var(--soft);stroke-width:1}
 .band{fill:var(--soft);opacity:.16}.avg{fill:none;stroke:var(--soft);stroke-width:1.5;stroke-dasharray:5 4}
 #state{font-size:28px;line-height:1.15;font-weight:700;letter-spacing:-.022em}#state.on{color:var(--warn)}
 .key .area::before{border-radius:3px;background:var(--soft);opacity:.35}.key .dash::before{height:0;width:18px;border-radius:0;background:none;border-top:2px dashed var(--soft)}
 .own td{font-weight:600}
-#read,#band-read{min-height:4.41em}
+#band-read{min-height:4.41em}
 @media(max-width:480px){.demo table{font-size:14px}.demo :is(th,td):not(:first-child){padding-left:8px}}
 .flow{list-style:none;display:grid;gap:26px}
 .flow li{background:var(--card);border:1px solid var(--edge);border-radius:16px;padding:12px 14px;position:relative;font-size:15px;line-height:1.4}.flow b{display:block;font-size:17px;font-weight:600}
 .flow li+li::before{content:"";position:absolute;left:24px;top:-22px;height:16px;border-left:2px solid var(--soft)}
 .flow li+li::after{content:"";position:absolute;left:21px;top:-14px;width:6px;height:6px;border:solid var(--soft);border-width:0 2px 2px 0;transform:rotate(45deg)}
-@container(min-width:740px){#read,#band-read{min-height:1.47em}.flow{grid-auto-flow:column;grid-auto-columns:1fr}
+@container(min-width:740px){#band-read{min-height:1.47em}.flow{grid-auto-flow:column;grid-auto-columns:1fr}
 .flow li+li::before{left:-22px;top:50%;height:0;width:16px;border-left:0;border-top:2px solid var(--soft)}
 .flow li+li::after{left:-14px;top:calc(50% - 3px);transform:rotate(-45deg)}}
 </style></head>
 <body data-project="bitcoin"><main>
 <header id="head"></header>
 
-<section class="demo" id="live"><h2>Live price</h2>
-<div class="seg" id="range" role="group" aria-label="Time shown"><button data-v="15" aria-pressed="true">15 min</button><button data-v="60" aria-pressed="false">1 hour</button><button data-v="360" aria-pressed="false">6 hours</button></div>
-<div class="panel">
-<div class="lead"><div><p class="big" id="price">&nbsp;</p><p class="foot" id="when">Average price of 10 seconds</p></div><p class="foot" id="status" role="status">Connecting</p></div>
-<div class="stats small"><div><b id="last">–</b><span>Last trade</span></div><div><b id="n">–</b><span>Trades in the 10 seconds</span></div><div><b id="qty">–</b><span>Bitcoin traded</span></div><div><b id="lat">–</b><span>Delay after the last trade</span></div></div>
-<p class="note" id="error" hidden></p>
-<svg class="chart" id="chart" role="img" tabindex="0" aria-label="Bitcoin price over time. Use the arrow keys to read values."></svg>
-<p class="foot num" id="read">&nbsp;</p>
-<details><summary>Show the latest numbers as a table</summary><div class="tbl"><table><thead><tr><th>Start</th><th>Average</th><th>Trades</th></tr></thead><tbody id="rows"></tbody></table></div></details>
-</div></section>
-
-<section><h2>How an unusual move is found</h2><div class="panel">
-<p class="formula"><b>average</b> = sum of (price × amount) / sum of amounts, over the last hour<br><b>distance</b> = price / average − 1<br><b>usual</b> = √ (mean of distance², over the last 7 days)<br><b>alert</b> when | distance | &gt; 3 × usual</p>
-<p>The price comes once a minute. After an alert there is no new one until the price has been back to normal for an hour.</p></div></section>
-
 <section class="demo empty" id="alert"><h2>Unusual move alert</h2>
 <div class="seg" id="hours" role="group" aria-label="Time shown"><button data-v="6" aria-pressed="false">6 hours</button><button data-v="24" aria-pressed="true">24 hours</button><button data-v="168" aria-pressed="false">7 days</button></div>
 <div class="panel">
 <p class="note" id="wait" role="status">Loading</p>
-<div role="status"><p id="state"></p><p class="soft" id="why"></p></div>
+<div role="status"><p id="state"></p><p class="soft" id="why"></p></div><p class="foot" id="status" role="status"></p>
 <div class="key"><span>Price</span><span class="dash">Average</span><span class="area">Normal range</span><span style="--k:var(--c2)">Alert</span></div>
 <svg class="chart" id="band" role="img" tabindex="0" aria-label="Bitcoin price with its moving average, the normal range around it and the alerts. Use the arrow keys to read values."></svg>
 <p class="foot num" id="band-read">&nbsp;</p>
@@ -54,6 +37,10 @@
 <div class="stats small"><div><b id="count">–</b><span id="count-of">Alerts</span></div><div><b id="moved">–</b><span>Typical move in the hour after an alert</span></div><div><b id="normal">–</b><span>Typical move in any hour</span></div></div>
 <details><summary>Show the alerts of the last 7 days</summary><p class="soft" id="none" hidden>There were none at this setting.</p><div class="tbl"><table><thead><tr><th>Time</th><th>From the average</th><th>One hour later</th></tr></thead><tbody id="list"></tbody></table></div></details>
 </div></section>
+
+<section><h2>How an unusual move is found</h2><div class="panel">
+<p class="formula"><b>average</b> = sum of (price × amount) / sum of amounts, over the last hour<br><b>distance</b> = price / average − 1<br><b>usual</b> = √ (mean of distance², over the last 7 days)<br><b>alert</b> when | distance | &gt; 3 × usual</p>
+<p>The price comes once a minute. After an alert there is no new one until the price has been back to normal for an hour.</p></div></section>
 
 <section><h2>Why one hour?</h2>
 <p>The 10-second average from my original system is good for showing a live price. For an alert it is too short, because an average that short stays right next to the price. So I tested longer averages on older prices.</p>
@@ -68,13 +55,13 @@
 </section>
 
 <section><h2>What runs on this page</h2>
-<ol class="flow"><li><b>Binance</b>The same live trades</li><li><b>One Python process</b>Works out the averages and the alerts</li><li><b>DuckDB</b>Keeps two weeks of prices</li><li><b>Your browser</b>Gets each result as it is ready</li></ol>
-<p>One Python process does the work of Kafka, Flink, ClickHouse and Grafana, which together would be too heavy for one small page. For every 10 seconds it adds up price times amount for each trade, and divides by the total amount. That is a simple sum, so it is quick.</p>
-<p>The rules are the same as in my Flink job, including a 2 second wait for trades that arrive late. The one difference is that Flink gave a new average every second, and this page gives one every 10 seconds. The alert is new. The original system did not have one.</p>
+<ol class="flow"><li><b>Binance</b>The same live trades</li><li><b>One Python process</b>Works out the averages and the alerts</li><li><b>DuckDB</b>Keeps two weeks of prices</li><li><b>Your browser</b>Gets a new result every minute</li></ol>
+<p>One Python process does the work of Kafka, Flink, ClickHouse and Grafana, which together would be too heavy for one small page. For every 10 seconds it adds up price times amount for each trade, and divides by the total amount. Six of these make one minute, and the alert works with the minutes.</p>
+<p>The rules for the 10 seconds are the same as in my Flink job, including a 2 second wait for trades that arrive late. The one difference is that Flink gave a new average every second, and this page gives one every 10 seconds. The alert is new. The original system did not have one.</p>
 </section>
 
 <section><h2>Limits</h2>
-<ul class="points"><li>The prices come from one exchange, and are in USDT, a token meant to stay at one US dollar.</li><li>After a restart, missing history is rebuilt from Binance's own summaries of one second and one minute. The averages are the same, but there is no delay to show for them.</li><li>The delay compares two clocks, Binance's and my server's, so it can be slightly off.</li><li>If Binance cannot be reached, the chart stops at the last known price and the page says so.</li></ul>
+<ul class="points"><li>The prices come from one exchange, and are in USDT, a token meant to stay at one US dollar.</li><li>After a restart, missing history is rebuilt from Binance's own summaries of one minute.</li><li>If Binance cannot be reached, the chart stops at the last known price and the page says so.</li></ul>
 </section>
 </main>
 <script src="/projects.js"></script><script src="/shared/glass.js"></script><script src="/shared/page.js"></script><script src="page.js"></script>

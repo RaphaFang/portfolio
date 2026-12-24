@@ -1,11 +1,9 @@
 {
-const $=id=>document.getElementById(id),SIZE=1e4,API='/api/bitcoin/',HOUR=36e5;
+const $=id=>document.getElementById(id),API='/api/bitcoin/',HOUR=36e5;
 const usd=(v,d=2)=>v==null?'–':'$'+v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
 const clock=(t,s=1)=>new Date(t).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',...(s?{second:'2-digit'}:{})});
 const day=t=>new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short'});
-const pc=(v,d=2)=>Math.abs(v*100).toFixed(d)+'%',sign=v=>(v<0?'−':'+')+pc(v),many=(n,w)=>`${n.toLocaleString('en-US')} ${w}${n==1?'':'s'}`;
-let minutes=15,rows=[],now={};
-// one row: [start, average, trades, amount, delay, last trade price]
+const pc=(v,d=2)=>Math.abs(v*100).toFixed(d)+'%',sign=v=>(v<0?'−':'+')+pc(v);
 
 /* ---- A line over time that can be read with the pointer or the arrow keys ---- */
 function ticks(a,b,n){const raw=(b-a)/n,p=10**Math.floor(Math.log10(raw)),s=[1,2,5,10].find(k=>k*p>=raw)*p,out=[];for(let v=Math.ceil(a/s)*s;v<=b;v+=s)out.push(v);return[out,s]}
@@ -43,48 +41,11 @@ function Chart(svg,get,read){ // get() gives {rows,t0,t1,step,every,lines,band,d
     e.preventDefault();
   });
   new ResizeObserver(draw).observe(svg.parentNode);
-  return{draw,pick,idle:()=>picked==null};
-}
-
-/* ---- The price every 10 seconds ---- */
-function status(text,off){const s=$('status');if(s.textContent!=text)s.textContent=text;s.classList.toggle('off',!!off)}
-function words(){
-  const w=rows.at(-1),age=w?Date.now()-w[0]-SIZE:0;
-  if(now.state=='live')status(age>9e4?'Connected. Filling in missing prices':'Live from Binance',age>9e4);
-  else if(now.state=='starting')status('Connecting to Binance');
-  else if(now.state)status('Binance cannot be reached. Trying again',1);
-}
-function numbers(){
-  const w=rows.at(-1);if(!w)return;
-  $('price').textContent=usd(w[1]);$('when').textContent=`Average price, ${clock(w[0])} to ${clock(w[0]+SIZE)}`;
-  $('last').textContent=usd(now.price??w[5]);$('n').textContent=w[2].toLocaleString('en-US');$('qty').textContent=w[3].toFixed(3);
-  $('lat').textContent=w[4]==null?'–':(w[4]/1000).toFixed(1)+' s';
-  $('rows').replaceChildren(...rows.slice(-10).reverse().map(r=>line([clock(r[0]),usd(r[1]),r[2].toLocaleString('en-US')])));
-}
-const line=cells=>{const tr=document.createElement('tr');cells.forEach(t=>tr.insertCell().textContent=t);return tr};
-const live=Chart($('chart'),()=>{const t1=(rows.at(-1)?.[0]??0)+SIZE;return{rows,t1,t0:t1-minutes*6e4,step:SIZE,every:{15:5,60:15,360:60}[minutes]*6e4,lines:[[1,'l1']]}},w=>{
-  const f=now.filling;
-  $('read').textContent=w?`${clock(w[0])} to ${clock(w[0]+SIZE)}: average ${usd(w[1])}, ${many(w[2],'trade')}.`:now.state=='live'&&f?`Filling now, from ${clock(f.start)}: ${many(f.n,'trade')}, average so far ${usd(f.vwap)}.`:'Point at the chart, or use the arrow keys, to read a value.';
-});
-function render(){$('live').classList.toggle('empty',!rows.length);numbers();words();live.draw()}
-function fail(text){$('error').textContent=text;$('error').hidden=!text;if(text)$('live').classList.add('empty')}
-let asked=0;
-async function load(){
-  const id=++asked;
-  try{
-    const r=await fetch(API+'windows?minutes='+minutes);if(!r.ok)throw 0;const d=await r.json();
-    if(id!=asked)return;
-    now=d;rows=d.rows;
-    fail(rows.length?'':d.state=='live'||d.state=='starting'?'Collecting the first prices. This takes a few seconds.':'There are no recent prices, because Binance cannot be reached.');render();
-  }catch{if(id==asked){status('The server does not answer. Trying again',1);if(!rows.length)fail('The live prices could not be loaded.')}}
-}
-function add(d){
-  for(const w of d.rows){const i=rows.findLastIndex(r=>r[0]<=w[0]);if(i>=0&&rows[i][0]==w[0])rows[i]=w;else rows.splice(i+1,0,w)}
-  if(!rows.length)return;
-  const from=rows.at(-1)[0]+SIZE-minutes*6e4;rows=rows.filter(w=>w[0]>=from);fail('');render();
+  return{draw,pick};
 }
 
 /* ---- The alert ---- */
+const line=cells=>{const tr=document.createElement('tr');cells.forEach(t=>tr.insertCell().textContent=t);return tr};
 const set={average:60,limit:3,hours:24},long={15:'15-minute',60:'1-hour',240:'4-hour'};let A={ready:false,rows:[],alerts:[]};
 const median=v=>{const s=[...v].sort((a,b)=>a-b),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2};
 const band=Chart($('band'),()=>{const t1=(A.rows.at(-1)?.[0]??0)+6e4;return{rows:A.rows,t1,t0:t1-set.hours*HOUR,step:(A.every||1)*6e4,every:{6:1,24:4,168:24}[set.hours]*HOUR,lines:[[2,'avg'],[1,'l1']],band:[3,4],dots:A.alerts}},w=>{
@@ -94,7 +55,8 @@ function alerts(){
   $('alert').classList.toggle('empty',!A.ready);$('wait').hidden=A.ready;if(!A.ready)return;
   const n=A.now,last=A.alerts.at(-1),recent=last&&n.start-last[0]<HOUR,over=n.times>set.limit,name=long[set.average];
   $('state').textContent=recent||over?`Alert: unusually far ${(over?n.away:last[2])<0?'below':'above'} the average`:'No alert now';$('state').classList.toggle('on',!!(recent||over));
-  $('why').textContent=(recent&&!over?`The alert came at ${clock(last[0],0)}. `:'')+`The price is ${pc(n.away)} ${n.away<0?'below':'above'} its ${name} average. Up to ${pc(n.usual*set.limit)} is normal at this setting.`;
+  $('why').textContent=(recent&&!over?`The alert came at ${clock(last[0],0)}. `:'')+`The price is ${usd(n.price,0)}, ${pc(n.away)} ${n.away<0?'below':'above'} its ${name} average. Up to ${pc(n.usual*set.limit)} is normal at this setting.`;
+  const old=n.age>24e4;$('status').textContent=old?`No new prices since ${clock(n.start,0)}. Trying Binance again.`:`Live from Binance, updated ${clock(n.start+6e4,0)}`;$('status').classList.toggle('off',old);
   $('count').textContent=A.alerts.length;$('count-of').textContent=`Alerts in the last ${Math.round(A.days)==1?'day':Math.round(A.days)+' days'}`;
   const moved=A.alerts.map(a=>a[4]).filter(v=>v!=null).map(Math.abs);
   $('moved').textContent=moved.length?pc(median(moved)):'–';$('normal').textContent=A.normal==null?'–':pc(A.normal);
@@ -102,14 +64,14 @@ function alerts(){
   $('none').hidden=!!A.alerts.length;$('list').closest('.tbl').hidden=!A.alerts.length;
   band.draw();
 }
-let turn=0;
+let turn=0,asked=0;
 async function check(){
-  const id=++turn;
+  const id=++turn;asked=Date.now();
   try{const r=await fetch(API+'alerts?'+new URLSearchParams(set));if(!r.ok)throw 0;const d=await r.json();if(id==turn){A=d.ready?d:{ready:false,rows:[],alerts:[]};$('wait').textContent='Collecting two weeks of prices. This takes a few seconds.';alerts()}}
   catch{if(id==turn&&!A.ready){$('wait').textContent='The alerts could not be loaded.';alerts()}}
 }
 const choose=(id,done)=>document.querySelectorAll(`#${id} button`).forEach(b=>b.onclick=()=>{document.querySelectorAll(`#${id} button`).forEach(o=>o.setAttribute('aria-pressed',o==b));done(+b.dataset.v)});
-choose('range',v=>{minutes=v;live.pick(null);load()});choose('hours',v=>{set.hours=v;band.pick(null);check()});choose('average',v=>{set.average=v;check()});
+choose('hours',v=>{set.hours=v;band.pick(null);check()});choose('average',v=>{set.average=v;check()});
 const slide=()=>{const e=$('limit');set.limit=+e.value;e.style.setProperty('--p',(e.value-e.min)/(e.max-e.min)*100+'%');$('o-limit').textContent=`${e.value} times the usual distance`};
 $('limit').oninput=()=>{slide();check()};slide();
 
@@ -127,12 +89,11 @@ function connect(){
   clearTimeout(again);es?.close();
   if(!window.EventSource)return;
   es=new EventSource(API+'stream');
-  es.onopen=()=>{load();check()}; // also after a reconnect, to fill the time that was missed
-  es.addEventListener('now',e=>{now=JSON.parse(e.data);if(now.price!=null)$('last').textContent=usd(now.price);words();if(live.idle()&&rows.length)live.pick(null)});
-  es.addEventListener('windows',e=>add(JSON.parse(e.data)));
+  es.onopen=check; // also after a reconnect, to fill the time that was missed
   es.addEventListener('minute',check);
-  es.onerror=()=>{status('Connection lost. Trying again',1);if(es.readyState==2){load();again=setTimeout(connect,1e4)}};
+  es.onerror=()=>{if(es.readyState==2)again=setTimeout(connect,1e4)};
 }
-load();check();connect();
+check();connect();
+setInterval(()=>{if(!document.hidden&&Date.now()-asked>9e4)check()},3e4); // no minute came: ask, so the page can say that prices are old
 document.addEventListener('visibilitychange',()=>{if(document.hidden){clearTimeout(again);es?.close()}else connect()});
 }

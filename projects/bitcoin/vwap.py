@@ -86,11 +86,6 @@ class Windower:
                 del self.open[start]
         return out
 
-    def current(self) -> Window | None:
-        """The newest window that is still filling."""
-        starts = [s for s, a in self.open.items() if not a.fired]
-        return self.open[max(starts)].result(max(starts), 0) if starts else None
-
 
 def from_seconds(rows) -> list[Window]:
     """True VWAP windows from Binance 1-second candles.

@@ -1,4 +1,4 @@
-"""Live Bitcoin prices and alerts: Binance trades > 10-second windows > minutes > DuckDB > Server-Sent Events.
+"""Alerts for unusual Bitcoin prices: Binance trades > 10-second windows > minutes > DuckDB > Server-Sent Events.
 
 Everything runs in the web process. If Binance cannot be reached the page keeps working with the
 stored windows and the task keeps trying. Run a single uvicorn worker: DuckDB allows one writer.
@@ -214,8 +214,6 @@ class Feed:
         kept = [w for w in self.windows[-len(batch) - 5:] if w.start in starts]
         if kept and self.store.con:
             await self.in_db(self.store.save, kept, {})
-        if self.streams:
-            self.send("windows", {"rows": [row(w) for w in kept]})
         # The last window of a minute finishes it, and a late trade can still correct it
         done = self.windows[-1].start + SIZE if self.windows else 0
         ended = {w.start - w.start % MINUTE for w in batch if w.live}
@@ -247,16 +245,17 @@ class Feed:
         return {
             "ready": True, "every": every, "rows": table(rows, price, mean, mean - band, mean + band),
             "alerts": table(at, price, away, away / usual, moved), "days": round((len(price) - first) / 1440, 1),
-            "now": {"start": int(start[-1]), "price": float(price[-1]), "average": float(mean[-1]), "away": float(away[-1]), "usual": float(usual[-1]), "times": float(abs(away[-1]) / usual[-1])},
+            "now": {"start": int(start[-1]), "age": now_ms() - int(start[-1]), "price": float(price[-1]), "average": float(mean[-1]), "away": float(away[-1]), "usual": float(usual[-1]), "times": float(abs(away[-1]) / usual[-1])},
             "normal": float(np.nanmedian(normal)) if last - first > 60 else None,
         }
 
     def status(self):
-        cur = self.windower.current() if self.windower else None
-        return {"state": self.state, "price": self.price, "at": self.price_at, "filling": {"start": cur.start, "vwap": cur.vwap, "n": cur.n} if cur else None}
+        return {"state": self.state, "price": self.price, "at": self.price_at}
 
     def send(self, event, data):
-        text = message(event, data)
+        self.tell(f"event: {event}\ndata: {json.dumps(data, separators=(',', ':'))}\n\n")
+
+    def tell(self, text):
         for q in list(self.streams):
             try:
                 q.put_nowait(text)
@@ -267,14 +266,10 @@ class Feed:
                 q.put_nowait(None)
 
     async def tick(self):
+        """An empty line now and then keeps quiet connections open."""
         while True:
-            await asyncio.sleep(1)
-            if self.streams:
-                self.send("now", self.status())
-
-
-def message(event, data) -> str:
-    return f"event: {event}\ndata: {json.dumps(data, separators=(',', ':'))}\n\n"
+            await asyncio.sleep(25)
+            self.tell(": still here\n\n")
 
 
 COLUMNS = ["start", "vwap", "n", "qty", "latency", "last"]
@@ -323,7 +318,7 @@ async def status():
 
 @router.get("/stream")
 async def stream():
-    """Server-Sent Events: `now` every second, `windows` when a window closes and `minute` when a minute is complete."""
+    """Server-Sent Events: `minute` when a minute is complete."""
     if len(feed.streams) >= MAX_STREAMS:
         raise HTTPException(503, "Too many open streams")
 
@@ -331,7 +326,7 @@ async def stream():
         q = asyncio.Queue(30)
         feed.streams.add(q)
         try:
-            yield "retry: 5000\n\n" + message("now", feed.status())
+            yield "retry: 5000\n\n"
             async with asyncio.timeout(STREAM_SECONDS):
                 while (text := await q.get()) is not None:
                     yield text

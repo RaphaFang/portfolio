@@ -1,6 +1,6 @@
 # 交接入口：開新對話先讀這一頁
 
-**最後更新：2026-12-24**
+**最後更新：2026-12-25**
 
 這一頁記錄：現在做到哪、決定了什麼、還有什麼沒決定。怎麼跑、檔案在哪看 [`README.md`](README.md)，專案資料夾的規則看 [`projects/README.md`](projects/README.md)。
 
@@ -14,11 +14,12 @@
 - 首頁依主題排列時，一排一張寬卡片，文字在左、圖在右。
 - 首頁第一屏是名字、一句話和一群點（`site/hero.js`）。滑鼠移到句子裡的詞，點會排成那個專案的真實資料。手機第一次點是切換，再點一次才打開專案。
 - 卡片的圖在 `site/covers.js`，由 `scripts/make_covers.py` 用各專案的真實資料畫出來，一張圖只說一件事。
-- 有 PDF 報告的專案（reports、texttrace、bodyfat、genes、lifeexpectancy），標題右邊有 PDF 按鈕。課程專案在標題下寫明是哪門課（`site/projects.js` 的 `course`）。課名都從使用者的課程講義確認過。
-- 三個專案頁有一個截圖區塊，點下去會到完整的原版頁面：Taipei 在 `/tdt/v1/`，Kolding 在 `/projects/kolding/original/`，TextTrace 在 `/apps/texttrace/`。
+- 每個專案頁的標題右邊有月份和年份（`site/projects.js` 的 `date`，月份用英文縮寫），首頁卡片也用同一個日期。手機上放在標題下面。
+- 有 PDF 報告的專案（reports、texttrace、bodyfat、genes、lifeexpectancy），日期右邊有 PDF 按鈕。課程專案在標題下寫明是哪門課（`site/projects.js` 的 `course`）。課名都從使用者的課程講義確認過。
+- 三個專案頁有一個截圖區塊，點下去會到完整的原版頁面：Taipei 在 `/tdt/v1/`，Kolding 在 `/projects/kolding/original/`，TextTrace 在 `/projects/texttrace/full.html`。三個原版頁面的最上面都有一條列可以回到專案頁。
   - Taipei：專案頁不再有自己的示範，直接點進原本的介面。伺服器程式只剩 `projects/taipei/original.py`。介面由 `projects/taipei/build_original.py` 從來源 repo 產生。登入、付款都是示範，不收任何個人資料。`/tdt/v1/` 也是舊 README 裡那個失效的網址，上線後會重新可用。
   - Kolding：使用者本機 `refactored_v2` 的靜態版，由 `projects/kolding/build_original.py` 產生。沒有 AI 聊天、Google 表單和市政府標誌。
-  - TextTrace：Streamlit 有自己的伺服器，不能放進 FastAPI，所以是 `docker-compose.yml` 的第二個服務。只想開網站本身：`docker compose up -d app`。
+  - TextTrace：Streamlit 有自己的伺服器，不能放進 FastAPI，所以是 `docker-compose.yml` 的第二個服務，在 `/apps/texttrace/`。`full.html` 用 iframe 包住它，上面加一條回到專案頁的列，隊友的程式不用改。只想開網站本身：`docker compose up -d app`。
 - 用 Docker 打包，`docker-compose.yml` 有本機和伺服器兩種跑法，伺服器用 Caddy 處理 HTTPS。
 - 還沒有部署。目標網域是 `raphaelfang.com`（使用者已買）。這個 repo 是 private。
 
@@ -41,6 +42,7 @@
 | 5 | 來源 repo 的分支要合併 | 使用者同意後，2026-12-24 已推上去：`sdu-25-final-team-project` 的 `short-readme`、`hackathon_2026` 的 `finished-dashboard`。等使用者開 PR 合併 |
 | 6 | TextTrace 自己的 repo | 已推到 `RaphaFang/TextTrace` 的 main（commit `0dcc5f7`）。使用者同意改載入模型的方式，所以 `models/classifier.py` 改用 numpy，另外加了 `models/detector.npz` 和 `scripts/pack_detector.py`。隊友其他的程式和 README 都沒動，README 裡列的模型檔名還是舊的。網站的 Code 連結和 `docker-compose.yml` 都改用這個 fork。不用 FastAPI 重做 |
 | 7 | 論文要不要也放一張 Coming soon 卡片 | 目前只寫在 About 和 Education |
+| 8 | Kolding Pulse 是 2025 還是 2026？ | 使用者 2026-12-25 說是 2025。但 commit 是 2026-05-22 到 27，資料是 2026 年 2 月到 5 月，履歷也寫 05/2026，所以先保留 May 2026，等使用者確認 |
 
 ## 和報告不一致的地方
 
@@ -116,6 +118,12 @@
 
 | 日期 | 決定 | 原因 |
 | --- | --- | --- |
+| 2026-12-25 | Bitcoin 頁刪掉 Live price，警示放最上面，算法放在它下面 | 使用者決定。10 秒平均仍在伺服器上計算，再合成每分鐘的價格。瀏覽器現在每分鐘更新一次 |
+| 2026-12-25 | Diabetes 的結果先顯示 Yes 或 No，分數放在下面 | 使用者原本的輸出就是 Yes／No。50% 的界線在 `nb2_complete_process.ipynb` 測過（0.30 到 0.70，0.50 的正確率最高，0.7576） |
+| 2026-12-25 | Kolding 頁先說明專案，再說明使用者的部分，然後才是模擬 | 使用者要求。原本頁尾的「Who did what」併到這裡 |
+| 2026-12-25 | Life expectancy 改列在 2025（Dec 2025） | 使用者要求。主要的 commit 在 2025 年 12 月，最後的修改到 2026-01-08 |
+| 2026-12-25 | 兩個 Coming soon 的專案改列在 2027 | 使用者要求 |
+| 2026-12-25 | 日期移到標題右邊，月份用縮寫 | 使用者要求 |
 | 2026-12-23 | 首頁加上每個專案一頁 | 首頁可以快速看完，有興趣再點進去 |
 | 2026-12-23 | 放棄第一版（彩色插圖風格） | 使用者覺得太像 AI 做的，不專業 |
 | 2026-12-23 | 參考八個知名開發者與設計師的網站後，改成樸素版面 | 共同點是字少、欄位窄、灰字配深色連結 |
@@ -129,7 +137,7 @@
 | 2026-12-23 | 每個專案一個完整頁面，不再用首頁展開的卡片 | 互動內容需要空間，也有自己的網址 |
 | 2026-12-23 | 刪掉 Stock Insights；Vocabulary trainer 和 Danish electricity trading 改成 Coming soon | 使用者決定 |
 | 2026-12-23 | Bitcoin 用一個 Python 程式做簡化版，不跑 Kafka、Flink、ClickHouse、Grafana | 原架構太重。頁面上有說明原本的架構 |
-| 2026-12-24 | Bitcoin 刪掉「猜下一個價格」，改成異常波動提醒 | 使用者決定。10 秒平均保留給即時價格，提醒用一小時均線，理由見「Bitcoin 警示的設定」 |
+| 2026-12-24 | Bitcoin 刪掉「猜下一個價格」，改成異常波動提醒 | 使用者決定。提醒用一小時均線，理由見「Bitcoin 警示的設定」 |
 | 2026-12-24 | Diabetes 和 body fat 在 Try it 之前放上完整的計算 | 使用者要求。糖尿病模型是 200 棵樹相加，不是一條公式，所以顯示加總的過程，也能看每一棵樹問了什麼 |
 | 2026-12-24 | Life expectancy 預設丹麥，兩種分數改名為「Change in one year」和「10-year average」 | 使用者要求預設丹麥，也看不出原本兩個名稱的差別。兩種都在使用者原本的 `core_func.py` 裡 |
 | 2026-12-24 | TextTrace 和 Kolding 的標題改成「A glimpse」和「The real project」 | 使用者要求。拼字和標點依其他標題的寫法調整 |

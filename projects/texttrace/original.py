@@ -1,7 +1,7 @@
 """Sends visitors to the full TextTrace app.
 
 The app is made with Streamlit, which needs its own server, so it cannot run inside this one. On the server Caddy
-passes /apps/texttrace/ straight to it. This file answers on a computer without Caddy, and when the app is off.
+passes /apps/texttrace/ straight to it. Visitors see it inside page/full.html, which adds the way back. This file answers on a computer without Caddy, and when the app is off.
 """
 import os
 import urllib.request
@@ -22,5 +22,5 @@ def full_app(rest: str):
     except OSError:
         return HTMLResponse('<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>TextTrace</title>'
                             '<body style="font:17px/1.6 system-ui;max-width:560px;margin:18vh auto;padding:0 20px"><h1>The full app is not running right now</h1>'
-                            '<p>The short version on the project page works without it.</p><p><a href="/projects/texttrace/#try">Back to TextTrace</a></p>', 503)
+                            '<p>The short version on the project page works without it.</p><p><a href="/projects/texttrace/" target="_top">Back to TextTrace</a></p>', 503)
     return RedirectResponse(LOCAL)

@@ -86,14 +86,6 @@ def test_window_joined_halfway_is_ignored():
     assert [r.start for r in out] == [T + SIZE] and w.dropped == 0
 
 
-def test_current_is_the_filling_window():
-    w = Windower()
-    assert w.current() is None
-    trade(w, 9_000)
-    trade(w, 12_000, "50")
-    assert (w.current().start, w.current().vwap) == (T + SIZE, 50.0)
-
-
 def candle(at, qty, quote, n, close="1"):
     return [T + at, "0", "0", "0", close, qty, T + at + 999, quote, n, "0", "0", "0"]
 
