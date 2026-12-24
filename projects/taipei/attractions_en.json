@@ -1,0 +1,524 @@
+[
+  {
+    "id": 1,
+    "name": "Xinbeitou Hot Spring Area",
+    "category": "Hot springs",
+    "station": "Xinbeitou",
+    "address": "Along Zhongshan Rd. and Guangming Rd., Beitou District, Taipei City",
+    "directions": "Leave Xinbeitou Station and walk straight along Zhongshan Rd. Buses 216, 218, 223, 230, 266 and 602 also stop at the station.",
+    "description": "Beitou's hot springs have been well known since the Japanese era, when bath houses such as Takinoyu and Hoshinoyu were named after the qualities of the water. The spring is an acidic sulphate spring with a pH of about 3 to 4, a cloudy yellow-white colour and a temperature of about 50 to 90 °C.\n\nAbout 44 hotels and bath houses stand along Zhongshan Rd., Guangming Rd. and near the Thermal Valley. Beitou Park, the Hot Spring Museum and the Beitou Museum are close by."
+  },
+  {
+    "id": 2,
+    "name": "Dadaocheng Wharf",
+    "category": "River trips",
+    "station": "Shuanglian",
+    "address": "Section 1, Huanhe North Rd., Datong District, Taipei City",
+    "directions": "From Shuanglian Station take bus Red 33 to Dadaocheng Wharf. Or take a bus to Minsheng West Rd. and walk about 10 minutes to its end.",
+    "description": "Dadaocheng was first the home of the Pingpu people. After violent clashes in Wanhua, a group of Tong'an settlers moved here and began to build shops and houses beside the Tamsui River.\n\nOnce the port of Tamsui had opened, and under Liu Mingchuan's government, Dadaocheng became the busiest trading centre in the city, mainly for tea and cloth. Yanping North Rd. and Guide St. were the heart of that business."
+  },
+  {
+    "id": 3,
+    "name": "Shilin Official Residence",
+    "category": "Historic buildings",
+    "station": "Shilin",
+    "address": "No. 60, Fulin Rd., Shilin District, Taipei City",
+    "directions": "Take exit 2 of Shilin Station, turn left and walk about 10 minutes.",
+    "description": "This was the residence of President Chiang Kai-shek. The site was chosen because it is next to Zhongshan North Rd., with a direct route to the Presidential Office, and has the hill of Fushan behind it. The gardens first opened to the public in 1996.\n\nThe rose garden was Madame Chiang's favourite. The Western garden is popular for wedding photos, and the Chinese garden has an arched bridge, winding ponds and streams. An open-air music stage, added later, hosts arts and music events."
+  },
+  {
+    "id": 4,
+    "name": "National Palace Museum",
+    "category": "Museums and arts",
+    "station": "Shilin",
+    "address": "No. 221, Section 2, Zhishan Rd., Shilin District, Taipei City",
+    "directions": "From Shilin Station take bus Red 30 to the main entrance, or bus 255, 304, 815, Minibus 18 or 19 to the front plaza. From Dazhi Station take bus Brown 13.",
+    "description": "The museum opened in Waishuangxi in 1965, in a building in the style of a Chinese palace. Floors one to three hold the exhibitions, and the fourth floor has a tea room called San Xi Tang.\n\nThe collection of more than 650,000 objects was mostly inherited from the Song, Yuan, Ming and Qing courts. The museum offers guided tours in seven languages and runs courses, talks and touring exhibitions."
+  },
+  {
+    "id": 5,
+    "name": "Beitou Public Library",
+    "category": "Museums and arts",
+    "station": "Xinbeitou",
+    "address": "No. 251, Guangming Rd., Beitou District, Taipei City",
+    "directions": "Leave Xinbeitou Station and walk straight along Zhongshan Rd.",
+    "description": "Taiwan's first green library stands among the trees of Beitou Park, next to the Hot Spring Museum. It is built mainly of wood with some steel, and looks like a large tree house on stilts.\n\nTall windows bring in daylight, and vertical wooden slats on the balconies keep heat out. Solar panels on the roof generate electricity. The planted roof collects rainwater for the plants and the toilets."
+  },
+  {
+    "id": 6,
+    "name": "Yangmingshan Hot Spring Area",
+    "category": "Hot springs",
+    "station": "Jiantan",
+    "address": "No. 1-20, Zhuzihu Rd., Beitou District, Taipei City",
+    "directions": "From Jiantan Station take bus 260 or Red 5 to Yangmingshan.",
+    "description": "Yangmingshan was once called Grass Mountain. It was renamed in memory of the Ming dynasty scholar Wang Yangming. It lies just outside the city, in volcanic land, which is where the hot springs come from.\n\nThere are four main areas: around the national park, Lengshuikeng, Macao and Huogengziping. The minerals differ in each, so the temperature and type of water differ too. With its many hot spring hotels, the area suits a two-day trip of walking and bathing."
+  },
+  {
+    "id": 7,
+    "name": "Guandu, Golden Riverbank and Bali Left Bank Bikeway",
+    "category": "Cycling",
+    "station": "Qilian",
+    "address": "Guandu, Beitou District, Taipei City",
+    "directions": "From Qilian or Beitou Station ride along Zhongyang South Rd. and Daye Rd. towards Dadu Rd., about 15 minutes. Or start at Guandu Temple, by bus Small 23 from Guandu Station.",
+    "description": "Before the Keelung River joins the Tamsui River it bends around Shezi Island. On its north bank are rice fields that are rare in the city, next to the mangrove nature reserve at the river mouth.\n\nThe bikeway crosses the Guandu plain. It starts at Guandu Temple in the west, follows the dyke east to Baxian Fude Shrine, and then turns north across the fields to Zhongyang North Rd. Guandu Temple is the easier start if you have no bike, because it is close to the metro and has bike rental."
+  },
+  {
+    "id": 8,
+    "name": "Daan Forest Park",
+    "category": "Outdoors",
+    "station": "Daan Park",
+    "address": "East of Xinsheng South Rd. and south of Section 3, Xinyi Rd., Daan District, Taipei City",
+    "directions": "The park is beside Daan Park Station. There is an underground car park.",
+    "description": "This park of about 26 hectares opened on 29 March 1994. It is in the centre of the city but densely planted, and is known as the lungs of Taipei. There are flower beds, pavilions, a music stage and a jogging track.\n\nDifferent trees line each side of the park, from camphor trees on Heping East Rd. to banyans on Xinyi Rd. Daan Park Station, sometimes called the most beautiful metro station in Taipei, was designed around the park, with a sunlit hall and a sunken garden."
+  },
+  {
+    "id": 9,
+    "name": "Beitou Thermal Valley",
+    "category": "Hot springs",
+    "station": "Xinbeitou",
+    "address": "Zhongshan Rd., Beitou District, Taipei City",
+    "directions": "Leave Xinbeitou Station and walk straight along Zhongshan Rd.",
+    "description": "The Thermal Valley is one of the sources of the Beitou hot springs. Sulphur steam hangs over it all year, so it was also called Hell Valley or Ghost Lake. Its water is the hottest of the Datun volcanoes, about 80 to 100 °C, and is acidic and corrosive.\n\nHokutolite, a stone that contains radium, is found here. It is named after Beitou, and is known only from Beitou and from Tamagawa in Japan. Visitors used to boil eggs in the water, but this is now forbidden, to protect the spring and to prevent accidents."
+  },
+  {
+    "id": 10,
+    "name": "Xiangshan (Elephant Mountain) Trail",
+    "category": "Outdoors",
+    "station": "Xiangshan",
+    "address": "Lane 150, Section 5, Xinyi Rd., Xinyi District, Taipei City",
+    "directions": "From Xiangshan Station walk along Section 5, Xinyi Rd. towards Zhongqiang Park, about 15 minutes to the trailhead at Alley 22, Lane 150.",
+    "description": "Xiangshan is named after its shape, which looks like an elephant's head. It is made mostly of sandstone, and the trail passes steep yellow-brown cliffs and huge boulders. The hill is only 181 metres high, but it looks over almost the whole Taipei basin.\n\nThe Six Giant Rocks are a popular place to photograph Taipei 101, at sunrise or after dark. More than 70 kinds of fern grow here, including groves of flying spider-monkey tree fern. Signs along the way explain the plants and animals."
+  },
+  {
+    "id": 11,
+    "name": "Mengjia Longshan Temple",
+    "category": "Temples",
+    "station": "Longshan Temple",
+    "address": "No. 211, Guangzhou St., Wanhua District, Taipei City",
+    "directions": "Get off at Longshan Temple Station. Buses 0 West, 25, 38, 49, 65 and 310 also stop at the temple.",
+    "description": "This listed monument is one of the places foreign visitors to Taipei see most. The main deity is Guanyin. The temple follows the classical Chinese palace plan, with a front hall, a main hall, a rear hall and side wings around courtyards.\n\nThe walls are finely carved, with many scenes from Romance of the Three Kingdoms and Investiture of the Gods. Dragons, phoenixes and qilin in coloured cut porcelain decorate the roof. More than 100 Buddhist, Taoist and Confucian deities are worshipped here."
+  },
+  {
+    "id": 12,
+    "name": "Xingtian Temple",
+    "category": "Temples",
+    "station": "Xingtian Temple",
+    "address": "No. 109, Section 2, Minquan East Rd., Zhongshan District, Taipei City",
+    "directions": "Take exit 3 of Xingtian Temple Station.",
+    "description": "This is the most visited temple in northern Taiwan, with up to ten thousand people a day. It is dedicated to five Lords of Grace, led by Guan Yu, so many people call it the Temple of Lord Guan.\n\nThe temple has no donation box, does not accept meat offerings or gold medals, burns no paper money and allows no trade. It also runs a foundation, two libraries and a hospital in Sanxia."
+  },
+  {
+    "id": 13,
+    "name": "Plum Garden",
+    "category": "Museums and arts",
+    "station": "Xinbeitou",
+    "address": "No. 6, Zhongshan Rd., Beitou District, Taipei City",
+    "directions": "Leave Xinbeitou Station and walk straight along Zhongshan Rd. for about 7 minutes.",
+    "description": "This house was built in the late 1930s and was the summer home of the calligrapher Yu Youren. His own handwriting of the name is carved on the gate post.\n\nThe upper floor, level with Zhongshan Rd., is a Japanese timber house with a stone base, overlapping wall boards and black tiles. The lower floor is reinforced concrete and was made as an air-raid shelter. The back garden looks over the Beitou stream. The house now has a visitor centre and a permanent exhibition."
+  },
+  {
+    "id": 14,
+    "name": "Chiang Kai-shek Memorial Hall",
+    "category": "Museums and arts",
+    "station": "Chiang Kai-Shek Memorial Hall",
+    "address": "No. 21, Zhongshan South Rd., Zhongzheng District, Taipei City",
+    "directions": "Take exit 5 of Chiang Kai-Shek Memorial Hall Station.",
+    "description": "The 70-metre hall, with white walls and a blue roof, stands in the middle of a memorial park. It commemorates Chiang Kai-shek, who died in 1975. Work began the next year, to a design by Yang Cho-cheng, who also designed the Grand Hotel.\n\nThe site was once the army headquarters. Blue and white are the main colours of the national flag, and the statue faces west, towards the Presidential Office and mainland China. The plaza in front later became a gathering place for the democracy movement."
+  },
+  {
+    "id": 15,
+    "name": "Discovery Center of Taipei",
+    "category": "Museums and arts",
+    "station": "Taipei City Hall",
+    "address": "1F to 4F, No. 1, Shifu Rd., Xinyi District, Taipei City",
+    "directions": "Take exit 2 of Taipei City Hall Station, then walk along Keelung Rd. and Shifu Rd.",
+    "description": "The centre explains the city on four floors. The first floor gives a first impression in pictures and film, and the second is for special exhibitions. The third shows how streets such as Zhongshan North Rd., and areas such as Ximending and Xinyi, have changed.\n\nThe fourth floor covers the history of Mengjia, Dadaocheng, the walled city and the Tamsui River, with models and interactive displays. A theatre with a 360-degree screen shows four films about Taipei."
+  },
+  {
+    "id": 82,
+    "name": "Zhinan Temple and Maokong Trail",
+    "category": "Outdoors",
+    "station": "Taipei Zoo",
+    "address": "Lane 33, Section 3, Zhinan Rd., Wenshan District, Taipei City",
+    "directions": "From Taipei Zoo Station take a bus such as 236, 237, 282 or Brown 3 to National Chengchi University, then walk along Zhinan Rd. to Lane 33, Section 3. You can return on the Maokong Gondola.",
+    "description": "This family-friendly route links three trails around Zhinan Temple. The first climbs about 1,200 wide stone steps, built in the Japanese era and lined with stone lanterns, old trees and stone seats.\n\nThe Dacheng Hall trail is short and shaded by tung trees, which drop white flowers in April and May. The Tea Exhibition Centre trail passes streams, terraces and tea fields, down to potholes that the current has worn into the river bed. People said they looked like cat's paw marks, which is how Maokong got its name."
+  },
+  {
+    "id": 16,
+    "name": "Beitou Hot Spring Museum",
+    "category": "Museums and arts",
+    "station": "Xinbeitou",
+    "address": "No. 2, Zhongshan Rd., Beitou District, Taipei City",
+    "directions": "Leave Xinbeitou Station and walk straight along Zhongshan Rd.",
+    "description": "This public bath house was already famous in the Japanese era. It looks like an English country house in the Tudor style, with red brick walls and black tiles. On the first floor, Roman arches surround the bathing pool and light falls through stained glass. The second floor has Japanese rooms.\n\nLocal people campaigned to save the building, and it became a museum. It covers the Ketagalan people, Beitou's pottery, its years as Taiwan's Hollywood, hokutolite and the hot springs."
+  },
+  {
+    "id": 17,
+    "name": "Tittot Glass Art Museum (temporarily closed)",
+    "category": "Museums and arts",
+    "station": "Guandu",
+    "address": "No. 16, Lane 515, Section 4, Zhongyang North Rd., Beitou District, Taipei City",
+    "directions": "Take exit 1 of Guandu Station, turn left and follow the metro line to its end, then turn right. The walk takes 5 to 6 minutes.",
+    "description": "This was Taiwan's first museum of glass art. The source data says it closed temporarily on 1 November 2015.\n\nThe first floor held a glass-blowing workshop, a classroom and Tittot's own classic works. The second floor covered the history of Chinese and Western glass, glass techniques, lost-wax casting and an international collection. Visitors could watch glass being blown at 1,150 °C, or take a class and make a cup, an animal or a paperweight."
+  },
+  {
+    "id": 18,
+    "name": "Huashan 1914 Creative Park",
+    "category": "Museums and arts",
+    "station": "Zhongxiao Xinsheng",
+    "address": "No. 1, Section 1, Bade Rd., Zhongzheng District, Taipei City",
+    "directions": "Take exit 1 of Zhongxiao Xinsheng Station and walk 3 to 5 minutes.",
+    "description": "The park takes its name from Kabayama Sukenori, the first Japanese governor-general of Taiwan. Its buildings were a winery, founded in 1916 as a private company and later bought by the colonial government. The winery moved to Linkou in 1987, and artists campaigned to use the empty site.\n\nToday the old warehouses hold exhibitions, performances, design shops, restaurants and bars. Legacy, a live music venue, is in one of the former wine-making halls."
+  },
+  {
+    "id": 19,
+    "name": "Evergreen Maritime Museum",
+    "category": "Museums and arts",
+    "station": "NTU Hospital",
+    "address": "No. 11, Zhongshan South Rd., Zhongzheng District, Taipei City",
+    "directions": "Take exit 2 of NTU Hospital Station and walk about 7 minutes, or walk about 15 minutes from Chiang Kai-Shek Memorial Hall Station.",
+    "description": "The museum was a long-held wish of Chang Yung-fa, the head of the Evergreen Group, who wanted to share his love of the sea and support maritime education in Taiwan.\n\nIt has a large collection of model ships, from early dugout canoes to Western sailing ships, powered ships, Taiwanese bamboo rafts and the religious Wang Ye boats. There are also sea paintings from the 18th to the 20th century, and an area where visitors can try navigation instruments."
+  },
+  {
+    "id": 25,
+    "name": "Taipei 101",
+    "category": "Shopping and views",
+    "station": "Taipei 101/World Trade Center",
+    "address": "No. 7, Section 5, Xinyi Rd., Xinyi District, Taipei City",
+    "directions": "Take exit 4 of Taipei 101/World Trade Center Station, or walk about 10 minutes from exit 2 of Taipei City Hall Station.",
+    "description": "The Taipei 101 mall has five floors above ground and one below. It was Taiwan's first international luxury shopping centre and has many flagship stores.\n\nRestaurants serve European, Japanese, Thai and Chinese food, and the food court has more than a thousand seats. The plaza on the fourth floor is 40 metres high and lit by daylight. Footbridges connect the mall to the World Trade Center and ATT 4 FUN."
+  },
+  {
+    "id": 20,
+    "name": "Miniatures Museum of Taiwan",
+    "category": "Museums and arts",
+    "station": "Songjiang Nanjing",
+    "address": "B1, No. 96, Section 1, Jianguo North Rd., Zhongshan District, Taipei City",
+    "directions": "Get off at Songjiang Nanjing Station. From Nanjing Fuxing Station, walk along Nanjing East Rd. and turn left at Jianguo North Rd., about 10 minutes.",
+    "description": "\"You have not grown bigger. The world in here has grown smaller.\" The founders, a married couple, collected miniatures in many countries and brought them home to Taiwan.\n\nThe museum has more than 200 works, including pieces by European and American miniature artists. Look for the founders' first piece, a thatched English tea room and antique shop, the smallest work, a mine in a tree at a scale of 1 to 120, and the grandest, Buckingham Palace."
+  },
+  {
+    "id": 21,
+    "name": "Xindian, Dahan and Tamsui Rivers Bikeway",
+    "category": "Cycling",
+    "station": "Shuanglian",
+    "address": "Huazhong 2nd Evacuation Gate, Wanhua District, Taipei City",
+    "directions": "From Shuanglian Station take bus Red 33 to Minsheng Xining Intersection. Or walk towards the Xindian River from Jingmei, Gongguan or Guting Station.",
+    "description": "The bikeway starts at Dadaocheng Wharf and follows Yanping Riverside Park. Dihua Street, Xia-Hai City God Temple, the Confucius Temple and Baoan Temple are close to the route, and boats from the wharf carry bikes to Guandu, Tamsui and Bali.\n\nAfter Huajiang Bridge it follows the Xindian River, and bridges lead on to the Dahan River. The riverside parks run past Yingge, Tucheng, Banqiao, Zhonghe, Yonghe and Xindian. From October to March you can see wild geese, ducks and other migrating birds."
+  },
+  {
+    "id": 22,
+    "name": "Beitou Park",
+    "category": "Outdoors",
+    "station": "Xinbeitou",
+    "address": "No. 2, Zhongshan Rd., Beitou District, Taipei City",
+    "directions": "Leave Xinbeitou Station and walk straight along Zhongshan Rd.",
+    "description": "The park covers 61,129 square metres along the Beitou stream and is almost a hundred years old. At the entrance is a fountain, finished in 2009, that plays with music and lights at set times.\n\nThe path passes rare old trees, the green library and a fountain that has often been used in films. Further along Zhongshan Rd. are the open-air hot spring, Plum Garden and the Hot Spring Museum. The Thermal Valley is also near. Hokutolite came from this stream, though it can no longer be seen here."
+  },
+  {
+    "id": 23,
+    "name": "Taipei Xia-Hai City God Temple",
+    "category": "Temples",
+    "station": "Zhongshan",
+    "address": "No. 61, Section 1, Dihua St., Datong District, Taipei City",
+    "directions": "From Zhongshan Station walk along Nanjing West Rd. to its end and turn right into Dihua St. Or walk from Shuanglian Station along Minsheng West Rd. and turn left into Dihua St.",
+    "description": "The temple was built in 1856 and is small, about 46 ping (roughly 150 square metres), but it is closely tied to the history of Dadaocheng. Before 1994 it held more than six hundred statues, one of the densest collections in Taiwan. About 200 remain.\n\nMany visitors come for the Old Man Under the Moon, the god of marriage. More than 6,000 couples a year return with wedding cakes to thank him. It is also said that the City God protected Taipei when French troops attacked in 1884."
+  },
+  {
+    "id": 30,
+    "name": "Sun Yat-sen Memorial Hall",
+    "category": "Museums and arts",
+    "station": "Sun Yat-Sen Memorial Hall",
+    "address": "No. 505, Section 4, Ren'ai Rd., Xinyi District, Taipei City",
+    "directions": "Take exit 4 of Sun Yat-Sen Memorial Hall Station and walk about 3 minutes along Zhongxiao East Rd.",
+    "description": "The hall opened in 1972 in memory of Dr Sun Yat-sen and was designed by the architect Wang Da-hong. It stands in Zhongshan Park, among lawns and flowers.\n\nIt is also used for exhibitions, research and performances, and has hosted the Golden Horse and Golden Bell awards. In the morning older people practise tai chi and folk dance here, and kites fly overhead. At weekends families come to skate, walk and play frisbee."
+  },
+  {
+    "id": 26,
+    "name": "Yangmingshan National Park",
+    "category": "Outdoors",
+    "station": null,
+    "address": "No. 1-20, Zhuzihu Rd., Shilin District, Taipei City (park headquarters)",
+    "directions": "From Jiantan Station take bus Red 5 to the Yangmingshan terminus, then change to bus 108 for the sights in the park.",
+    "description": "This is the national park closest to a city in Taiwan. It has varied land and wildlife, and with luck you can see the Taiwan blue magpie, a bird found only in Taiwan.\n\nCherry trees flower in spring and draw large crowds. From about the middle of March you can pick calla lilies at Zhuzihu. The flower clock is the best known photo spot. Other places to see are Xiaoyoukeng, Yangming Villa, Lengshuikeng and Qingtiangang. Silver grass and maple leaves follow in autumn, and hot springs in winter."
+  },
+  {
+    "id": 27,
+    "name": "Taipei Zoo",
+    "category": "Family",
+    "station": "Taipei Zoo",
+    "address": "No. 30, Section 2, Xinguang Rd., Wenshan District, Taipei City",
+    "directions": "Get off at Taipei Zoo Station, the last stop on the Wenhu line.",
+    "description": "The zoo is the largest in Southeast Asia, according to the source text, with more than 400 kinds of animals. There are seven indoor halls. The Insectarium shows butterflies found only in Taiwan, and the koalas, penguins and two giant pandas are the most popular animals.\n\nThere are also eight outdoor areas, such as the Children's Zoo, the African area and the Formosan area, with sika deer, black bears and macaques. Lin Wang, an Asian elephant who lived to 86, is preserved in the Education Centre."
+  },
+  {
+    "id": 28,
+    "name": "Bihu Park",
+    "category": "Outdoors",
+    "station": "Wende",
+    "address": "No. 175, Section 2, Neihu Rd., Neihu District, Taipei City",
+    "directions": "Get off at Wende Station. Buses 222, 240, 256 and Blue 20 also stop near the park.",
+    "description": "The park covers about 13.1 hectares, of which about 7 are a lake that was once a reservoir for farming. It became a park in 1987.\n\nThere is a Chinese pavilion, a zigzag bridge and a path around the lake, with willows, bald cypress, golden shower trees and flame trees on the shore. Spring and summer are the best time for flowers. The park also has a small reading room, tennis courts, a swimming pool, places to fish and six hill paths."
+  },
+  {
+    "id": 29,
+    "name": "Keelung River Banks",
+    "category": "Cycling",
+    "station": "Yuanshan",
+    "address": "Left and right banks of the Keelung River, Shilin District, Taipei City",
+    "directions": "Left bank: from Yuanshan Station walk towards Minzu East Rd. and Xinsheng North Rd., go through the tunnel under the motorway and turn right. Right bank: from Dazhi Station walk towards Dazhi Bridge.",
+    "description": "On the left bank, signs along the bikeway tell the history of the river and how it was managed. Dajia Riverside Park is a wide area of grass on reclaimed land. Its landmark is the Fountain of Hope, a fan of water as high as a 25-storey building, lit in colour at night, with the red Grand Hotel behind it.\n\nOn the right bank, pictures on the flood wall near Meiti Gate also tell the story of the river. At night you can see the Ferris wheel and the lights of the Neihu Technology Park."
+  },
+  {
+    "id": 31,
+    "name": "Dahu Park",
+    "category": "Outdoors",
+    "station": "Dahu Park",
+    "address": "No. 31, Section 5, Chenggong Rd., Neihu District, Taipei City",
+    "directions": "Get off at Dahu Park Station. Buses 247, 284, 287, 617, 620 and 630 also stop there.",
+    "description": "The lake is also called Egret Lake, after the flocks of egrets. The park covers a little over 13 hectares beside Bailu Hill, and the lake takes up about 10 of them. It was laid out in 1979 like a Chinese garden, with an arched bridge and pavilions, and is most beautiful in misty weather.\n\nThe park was renovated in two stages. The first, finished in August 2011, added floating islands for birds, step-free paths and fishing decks. The second rebuilt the swimming pool as a green building with a viewing roof."
+  },
+  {
+    "id": 32,
+    "name": "National Revolutionary Martyrs' Shrine",
+    "category": "Historic buildings",
+    "station": "Dazhi",
+    "address": "No. 139, Bei'an Rd., Zhongshan District, Taipei City",
+    "directions": "From Dazhi Station take bus 902, 247, Red 2 or Red 3 to Martyrs' Shrine. From Yuanshan Station take bus 208, 247, 267, 287 or Red 2.",
+    "description": "The shrine was built in 1969, with green hills behind it and the Keelung River in front. The main building is modelled on the Hall of Supreme Harmony in Beijing.\n\nIt honours the revolutionaries who died before the founding of the Republic of China, and the soldiers who died in the war against Japan and in the civil war. Guards stand at the main gate. The changing of the guard, once an hour, is popular with visitors."
+  },
+  {
+    "id": 33,
+    "name": "Guandu Wharf (Gandoumen)",
+    "category": "River trips",
+    "station": "Guandu",
+    "address": "Guandu Wharf, Beitou District, Taipei City",
+    "directions": "From Guandu Station take bus Red 35 or Small 23 to Guandu Wharf. From the Guandu Temple stop it is about 5 minutes on foot through the waterside park.",
+    "description": "Guandu was once called Gandoumen. With Mount Guanyin and Mount Datun behind it and the Tamsui River in front, it was a port in a strong position. Early settlers landed here on their way into northern Taiwan. Later, silt filled the river mouths and shipping declined.\n\nGuandu has valuable river wetlands. Its mangroves, rare at this latitude, make the nature park popular to this day."
+  },
+  {
+    "id": 34,
+    "name": "Shezi Island and Erchong Floodway Bikeway",
+    "category": "Cycling",
+    "station": "Jiantan",
+    "address": "Section 7, Yanping North Rd., Shilin District, Taipei City",
+    "directions": "From Jiantan Station take bus Red 7 or Red 10 to Qiaomei and walk about 10 minutes. Bikes can be rented at Shezi Flower Plaza.",
+    "description": "Shezi Island is a sandbank where the Keelung and Tamsui rivers meet, with rice fields and vegetable gardens. The bikeway runs along the top of the dyke. At the tip of the island you can watch the two rivers join, and at sunset the water turns gold in front of Mount Datun and Mount Guanyin.\n\nTo the south it connects to the left bank path at Bailing Bridge, with its large sports fields. The Erchong Floodway loop is 24 kilometres long and passes many riverside parks."
+  },
+  {
+    "id": 35,
+    "name": "Tianmu Old Trail",
+    "category": "Outdoors",
+    "station": "Shipai",
+    "address": "Lane 232, Section 7, Zhongshan North Rd., Shilin District, Taipei City",
+    "directions": "From Shipai Station take bus Red 15, Red 19 or 224 to Tianmu. Buses 220, 267, 601 and 603 also stop there. Then walk to Section 7, Zhongshan North Rd.",
+    "description": "This is the last part of the old Fish Road, once the main link between Jinshan and Tianmu. It fell out of use when Yangde Boulevard opened, and is now a popular walk. It lies between about 120 and 300 metres above sea level.\n\nThe climb starts with more than a thousand stone steps, next to a large black water pipe laid in the Japanese era to bring spring water to Tianmu and Shilin. After that the path is flat and shaded. More than 300 kinds of plants grow here, and you may see macaques. Please do not feed them."
+  },
+  {
+    "id": 50,
+    "name": "Museum of Contemporary Art Taipei",
+    "category": "Museums and arts",
+    "station": "Zhongshan",
+    "address": "No. 39, Chang'an West Rd., Datong District, Taipei City",
+    "directions": "From Zhongshan Station walk about 5 minutes along the metro mall towards Taipei Main Station, and take the lift at exit R4.",
+    "description": "The museum is in a listed red brick building with a wooden roof frame, tall windows and black tiles. It was an elementary school in the Japanese era, and the Taipei City Government worked here until 1994.\n\nThe front building became the museum, which took its present name in 2000. The two wings were used by Jiancheng Junior High School. The museum shows contemporary art and offers free audio guides, group tours, talks and workshops."
+  },
+  {
+    "id": 36,
+    "name": "SPOT Taipei Film House",
+    "category": "Museums and arts",
+    "station": "Zhongshan",
+    "address": "No. 18, Section 2, Zhongshan North Rd., Zhongshan District, Taipei City",
+    "directions": "Take exit 3 of Zhongshan Station and walk about 3 minutes.",
+    "description": "This white two-storey house, with its Greek columns, looks like a mansion in the American South. It was the home of the United States ambassadors until relations ended in 1979, and then stood empty.\n\nIt was listed as a monument in 1997. The city then asked the Taiwan Film and Culture Association to run it as a house for film. It has a cinema with 88 seats, a film salon, a gallery, an arts hall, a café beside the old garden trees, and a bookshop on film and the city."
+  },
+  {
+    "id": 37,
+    "name": "Taipei Fine Arts Museum",
+    "category": "Museums and arts",
+    "station": "Yuanshan",
+    "address": "No. 181, Section 3, Zhongshan North Rd., Zhongshan District, Taipei City",
+    "directions": "Take exit 1 of Yuanshan Station, walk through Expo Park and turn left onto Zhongshan North Rd.",
+    "description": "Opened in 1983, this was Taiwan's first museum of modern art. The building was designed by the architect Kao Er-pan, with three floors above ground and one below.\n\nThe ground floor, with walls six metres high, is for large exhibitions. The second floor shows the collection, the third is for themed shows, and the basement is for young artists and groups. On Saturday evenings the building and the sculptures on the plaza, by Ju Ming and Lee Tsai-chien, are lit."
+  },
+  {
+    "id": 38,
+    "name": "Xingtian Temple, Beitou Branch (Zhongyi Temple)",
+    "category": "Temples",
+    "station": "Zhongyi",
+    "address": "No. 50, Lane 18, Section 4, Zhongyang North Rd., Beitou District, Taipei City",
+    "directions": "Walk about 10 minutes from Zhongyi or Fuxinggang Station.",
+    "description": "This branch of Xingtian Temple is older than the main temple in the city. It is dedicated to Guan Yu, and Zhongyi Station is named after it. The temple first stood in today's Zhongshan District. It had to move to make way for a school, a site was found here in 1956, and the new temple was completed in 1965.\n\nThe grounds cover about 8 hectares, with a library, gardens, a palm avenue and the start of the Zhongyi Hill trail. At the top of 800 steps you can see the Guandu plain and the Tamsui River."
+  },
+  {
+    "id": 39,
+    "name": "Jingmei River Bikeway",
+    "category": "Cycling",
+    "station": "Taipei Zoo",
+    "address": "Muzha Rd., Wenshan District, Taipei City",
+    "directions": "The bikeway starts at Taipei Zoo Station. Bikes can be rented under the metro bridge in front of the station.",
+    "description": "The bikeway follows both banks of the Jingmei River, past the zoo, Zoo Mall, the sports field of National Chengchi University and long stretches of grass. The water is clear and you can often see fish, so it is a good route for a family.\n\nDaonan Riverside Park has basketball and badminton courts and a skating rink. In the evening many people come here to walk, ride and play sports."
+  },
+  {
+    "id": 40,
+    "name": "National Museum of History",
+    "category": "Museums and arts",
+    "station": "Chiang Kai-Shek Memorial Hall",
+    "address": "No. 49, Nanhai Rd., Zhongzheng District, Taipei City",
+    "directions": "Take exit 1 or 2 of Chiang Kai-Shek Memorial Hall Station and walk about 10 minutes along Nanhai Rd.",
+    "description": "The museum stands in the Botanical Garden, in a two-storey building in the style of a Chinese palace with green eaves, a small bridge and water outside. It is more than 50 years old.\n\nIts first collection came from the Henan Museum and has grown since then, partly through gifts from private collectors. It includes early cord-marked pottery, green-glazed Han pottery, Tang tricolour ware, oracle bones, bronzes, jade and porcelain. The focus is on Chinese, Fujianese and Taiwanese objects."
+  },
+  {
+    "id": 41,
+    "name": "Lengshuikeng Hot Spring Area",
+    "category": "Hot springs",
+    "station": "Guandu",
+    "address": "No. 170, Lane 101, Jingshan Rd., Shilin District, Taipei City",
+    "directions": "From Jiantan Station take minibus 15 towards Qingtiangang. Park bus 108 also stops at Lengshuikeng.",
+    "description": "Lengshuikeng lies in a valley east of Mount Qixing, in what was once a volcanic explosion crater. The name means cold water pit, because the spring is only about 40 °C, much cooler than the others.\n\nIt has Taiwan's only deposit of settled sulphur, which turns the water white, so it is also called Milk Lake. Juansi Waterfall and the Menghuan Lake reserve are nearby. You may meet frogs, toads, snakes and lizards. Please leave them in peace."
+  },
+  {
+    "id": 42,
+    "name": "The Red House",
+    "category": "Historic buildings",
+    "station": "Ximen",
+    "address": "No. 10, Chengdu Rd., Wanhua District, Taipei City",
+    "directions": "Take exit 1 of Ximen Station and walk about 1 minute.",
+    "description": "Built in 1908 by the Japanese architect Kondo Juro, this was the first public market built by the government in Taiwan, and is the oldest and most complete one left. The entrance is an octagon, after the eight trigrams, and the hall behind it is shaped like a cross.\n\nThe Taipei Culture Foundation has run it since November 2007. It now has a theatre, a tea house, exhibition space, 16 creative studios, a live music venue, a weekend market and open-air cafés, and won a city design award in 2008."
+  },
+  {
+    "id": 43,
+    "name": "Songshan Ciyou Temple",
+    "category": "Temples",
+    "station": "Songshan",
+    "address": "No. 761, Section 4, Bade Rd., Songshan District, Taipei City",
+    "directions": "Get off at Songshan Station. From Yongchun Station it is a walk of about 15 to 20 minutes to the north.",
+    "description": "The temple was built in 1753 and is dedicated to the black-faced Mazu, the goddess who saves ships in danger. The building has six floors, and the gods of fortune, wealth and long life stand on the roof between two dragons.\n\nIts treasures are two stone lions from 1803. They were once thrown away during repairs and later found again. Each spring, on the birthday of Mazu, processions pass through the whole Songshan area. Raohe Street Night Market is next door."
+  },
+  {
+    "id": 44,
+    "name": "Guandu Temple",
+    "category": "Temples",
+    "station": "Guandu",
+    "address": "No. 360, Zhixing Rd., Beitou District, Taipei City",
+    "directions": "From Guandu Station walk along Lane 301, Section 3, Dadu Rd. Buses 302, 550, Small 23 and Red 35 stop at the temple.",
+    "description": "This is the oldest Mazu temple in northern Taiwan. Its history goes back more than 340 years, to a monk called Shixing who brought a statue of the goddess from Fujian. It was moved to its present place during the fifth rebuilding.\n\nStone walls, pillars and lions are covered in carved stories. The grounds include halls for Mazu, Guanyin and Wenchang, an old Buddha cave, and drum and bell towers. At the Lantern Festival, lanterns fill the area from the temple to the garden on the hill."
+  },
+  {
+    "id": 51,
+    "name": "Beitou Museum",
+    "category": "Museums and arts",
+    "station": "Beitou",
+    "address": "No. 32, Youya Rd., Beitou District, Taipei City",
+    "directions": "From Beitou Station take bus Red 25 or 230 to Beitou Museum. From Xinbeitou, bus 230 leaves from the Guangming police station.",
+    "description": "This wooden two-storey Japanese house, with a garden in the hills, was built in 1921 as the Kazan Hotel, the finest hot spring hotel in Beitou. It became a private museum in the 1980s.\n\nThe collection has almost 5,000 pieces of Taiwanese folk art, mostly from the late Qing dynasty to the 1970s, with more than 1,000 indigenous objects. A restaurant serves kaiseki meals and afternoon tea, with a view of Mount Guanyin. The museum also runs tea ceremonies and other workshops."
+  },
+  {
+    "id": 45,
+    "name": "Neigou Creek Ecological Trail",
+    "category": "Outdoors",
+    "station": "Huzhou",
+    "address": "Kangle St., Neihu District, Taipei City",
+    "directions": "The nearest metro station is Huzhou. Buses 53, 278, 630, 46, 903 and Small 1 go to the trail.",
+    "description": "Neigou Creek rises on Neihukengtou Hill at 450 metres and flows southeast, then into the Keelung River about 500 metres above Nanhu Bridge. It is 6,817 metres long and drains about 422 hectares.\n\nIt is one of the wilder corners of the city. The banks are built from stacked stones, and the gaps between them give water animals a place to live and people an easier way to reach the water."
+  },
+  {
+    "id": 46,
+    "name": "228 Peace Memorial Park",
+    "category": "Outdoors",
+    "station": "NTU Hospital",
+    "address": "Between Huaining St., Xiangyang Rd., Gongyuan Rd. and Ketagalan Blvd., Zhongzheng District, Taipei City",
+    "directions": "From NTU Hospital Station walk along Ketagalan Blvd.",
+    "description": "This classical city park has a Japanese-style pond, arched bridges, paths and an open-air music stage. It also holds the Taipei 228 Memorial Museum and the 228 monument.\n\nIn 1995 President Lee Teng-hui, for the government, apologised here to the families of the victims. In the same year Mayor Chen Shui-bian changed the name from Taipei New Park. The text on the monument was unveiled in 1997, 50 years after the 228 incident, and the museum opened to show the public what happened."
+  },
+  {
+    "id": 47,
+    "name": "National Taiwan Science Education Center",
+    "category": "Museums and arts",
+    "station": "Jiantan",
+    "address": "No. 189, Shishang Rd., Shilin District, Taipei City",
+    "directions": "From Jiantan Station take bus Red 30 or 41 to the centre. From Shilin Station take bus Red 30, Red 12 or 620.",
+    "description": "A science museum for children and adults, with hands-on displays. The basement has a discovery area for children and an underground world. Floors 3 and 4 cover life and natural science, floors 5 and 6 cover physics, chemistry, mathematics and earth science, and floors 7 and 8 hold special exhibitions.\n\nThere is also a 3D cinema with moving seats, and a virtual reality theatre."
+  },
+  {
+    "id": 48,
+    "name": "Zhinan Temple",
+    "category": "Temples",
+    "station": "Muzha",
+    "address": "No. 115, Wanshou Rd., Wenshan District, Taipei City",
+    "directions": "From Muzha Station take bus Brown 5 to Zhinan Temple and climb the steps for about 5 minutes. Or take the Maokong Gondola from Taipei Zoo Station to Zhinan Temple Station.",
+    "description": "The temple was founded in 1890 on Mount Zhinan, first as a thatched hut. The main deity is Lü Dongbin, one of the Eight Immortals, said to have been a Tang dynasty official who vowed to help all people.\n\nThere are four main halls, built against the hillside in hard stone, some with copper roof tiles. A long covered walk joins two of them. Old trees shade the grounds, and the view reaches across Taipei."
+  },
+  {
+    "id": 49,
+    "name": "Taipei Brewery (formerly Jianguo Brewery)",
+    "category": "Historic buildings",
+    "station": "Zhongxiao Xinsheng",
+    "address": "No. 85, Section 2, Bade Rd., Zhongshan District, Taipei City",
+    "directions": "Take exit 4 of Zhongxiao Xinsheng Station, pass the Guanghua shopping area to Bade Rd. and turn right. After Civic Blvd. it is about 5 to 8 minutes on foot.",
+    "description": "This is a home of Taiwan Beer. The brewery was founded in 1919 as the Takasago Beer Company and was the only one in Taiwan in the Japanese era. After the war it passed to the government monopoly and was renamed several times, becoming the Jianguo Brewery in 1975.\n\nThe old equipment and buildings are a living record of brewing in Taiwan. In 2007 it was named the Taipei Beer Cultural Park, with a plan to combine brewing with food, culture and tourism."
+  },
+  {
+    "id": 52,
+    "name": "Songshan Cultural and Creative Park",
+    "category": "Historic buildings",
+    "station": "Taipei City Hall",
+    "address": "No. 133, Guangfu South Rd., Xinyi District, Taipei City",
+    "directions": "Take exit 1 of Taipei City Hall Station and walk about 400 metres, or exit 5 of Sun Yat-Sen Memorial Hall Station and walk about 500 metres.",
+    "description": "The park covers 6.6 hectares. It was built in 1937 as a tobacco factory, the first in Taiwan made for cigarettes, in a simple early modern Japanese style with fine tiles and copper nails. Production stopped in 1998, and the city listed it as a monument in 2001.\n\nThe offices, warehouses, factory and boiler room remain, with a baroque garden, a pond and the old bath house. It now hosts exhibitions, performances and design events, and the Taiwan Design Museum."
+  },
+  {
+    "id": 53,
+    "name": "Dalongdong Baoan Temple",
+    "category": "Temples",
+    "station": "Yuanshan",
+    "address": "No. 61, Hami St., Datong District, Taipei City",
+    "directions": "Take exit 2 of Yuanshan Station, walk along Kulun St. and turn right into Dalong St. It takes about 15 minutes and is close to the Confucius Temple.",
+    "description": "The temple dates from 1742 and was rebuilt in 1805. The main deity is Baosheng Dadi. Around his birthday in spring, the Baosheng Cultural Festival brings two months of ceremonies, folk arts, opera, processions and fire walking.\n\nTwo master craftsmen, Guo Ta and Chen Yingbin, each decorated one half of the building, so you can compare left with right. Seven murals around the main hall are by Pan Lishui. The temple paid for its own restoration, which began in 1995 and won a UNESCO Asia-Pacific heritage award in 2003."
+  },
+  {
+    "id": 54,
+    "name": "Shuangxi Riverside",
+    "category": "Cycling",
+    "station": "Zhishan",
+    "address": "Shilin Bridge, Shilin District, Taipei City",
+    "directions": "From Zhishan or Shilin Station go towards Shilin Bridge. The entrance to the bikeway is close by.",
+    "description": "The Shuangxi stream rises in Yangmingshan National Park and flows past Soochow University. From there a green riverside park begins, with bike paths on both banks. It is short, well kept and the closest of the city's river paths to people's homes.\n\nIt connects to the right bank path at Bailing Bridge, where rugby and football teams play. Near Chengde Bridge is Sanjiaodu, the last sampan wharf in Taipei."
+  },
+  {
+    "id": 55,
+    "name": "Zhongshan Hall, Yangmingshan",
+    "category": "Historic buildings",
+    "station": "Jiantan",
+    "address": "No. 15, Section 2, Yangming Rd., Beitou District, Taipei City",
+    "directions": "From Jiantan Station take bus Red 5 or 260 to the Teachers' Training Centre or the Zhongshan Hall stop.",
+    "description": "Zhongshan Hall was built in 1965, while Chiang Kai-shek was president, for the 100th anniversary of Sun Yat-sen's birth. The architect was Hsiu Tse-lan. It stands among green hills in the national park, with a classical Chinese exterior and an elegant interior.\n\nThe National Assembly met here, and presidents received foreign guests and held state banquets. It is now a listed monument, open for guided tours and for hire."
+  },
+  {
+    "id": 56,
+    "name": "Bopiliao Historic Block",
+    "category": "Historic buildings",
+    "station": "Longshan Temple",
+    "address": "No. 101, Guangzhou St., Wanhua District, Taipei City",
+    "directions": "From Longshan Temple Station walk 8 to 10 minutes.",
+    "description": "This old street in Wanhua still looks as it did in the Qing dynasty more than a hundred years ago, with red brick walls, arched arcades and carved window frames. It lies next to Longshan Temple, between Kangding Rd., Guangzhou St. and Kunming St., and shows how Mengjia grew.\n\nThe Heritage and Culture Education Center of Taipei is here. It links schools with the local community through exhibitions on the street and its history, and through teaching events."
+  },
+  {
+    "id": 57,
+    "name": "Taipei Water Museum",
+    "category": "Museums and arts",
+    "station": "Gongguan",
+    "address": "No. 1, Siyuan St., Zhongzheng District, Taipei City",
+    "directions": "Take exit 4 of Gongguan Station, turn left and walk about 5 minutes towards Siyuan St. and Tingzhou Rd.",
+    "description": "Taipei's tap water began here, in a pump room built in 1908 beside the Xindian River. The building is in a baroque style with neoclassical features. The pumps inside show how the water supply developed.\n\nIt opened as a museum in 2000. Because of the European-looking front, it is one of the most popular places in the city for wedding photos, as well as for school visits and advertising."
+  },
+  {
+    "id": 58,
+    "name": "Huazhong Riverside Park",
+    "category": "Outdoors",
+    "station": "Longshan Temple",
+    "address": "Beside Huazhong Bridge, at the end of Wanda Rd., Wanhua District, Taipei City",
+    "directions": "Take bus Blue 28, Blue 29, 12, 49, 62, 204, 260, 601, 630 or 673 to Huazhong Riverside Park.",
+    "description": "This campsite beside Huazhong Bridge opened in July 2009. It covers 12 hectares, has room for 800 people in tents, and is the largest riverside campsite in Taiwan, according to the source text.\n\nIt has car camping with water and electricity, showers, toilets and drains for camper vans. It faces the Xindian River, with the riverside bikeway around it. Nearby are bike rental, a five-a-side football pitch, beach volleyball, basketball and tennis courts."
+  }
+]

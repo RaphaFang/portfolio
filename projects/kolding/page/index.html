@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kolding Pulse</title><link rel="stylesheet" href="/shared/base.css">
+<style>
+.pick{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.pick input{width:auto;flex:1 1 150px;max-width:220px}.pick .step{width:44px;padding:0}
+.plot{touch-action:pan-y;cursor:crosshair;border-radius:12px}.plot .band{fill:var(--c1);opacity:.16}.plot .dash{stroke:var(--soft);stroke-width:1.5;stroke-dasharray:4 4;fill:none}.plot .now{stroke:var(--ink);stroke-width:1}.plot .ring{stroke:var(--card);stroke-width:2}
+.plot .s0{opacity:.12}.plot .s1{opacity:.35}.plot .s2{opacity:.65}
+@media(max-width:560px){.read{min-height:4.5em}}.read b{font-weight:600}
+.key .range::before{opacity:.3}.key .usual::before{height:0;border-top:2px dashed var(--soft);border-radius:0;background:none;width:16px}
+.park{display:grid;grid-template-columns:1fr auto;gap:2px 14px;align-items:baseline}.park>:nth-child(even){text-align:right}.park .bar{grid-column:1/-1;margin:6px 0 2px}
+.thumb .panel{gap:12px}.thumb .panel{padding-block:18px}
+</style></head>
+<body data-project="kolding"><main>
+<header id="head"></header>
+<section class="demo"><h2>Pick a day</h2>
+ <div class="panel">
+  <div class="pick"><button class="btn quiet step" id="prev" type="button" aria-label="Day before"><svg class="i"><path d="M15 5l-7 7 7 7"/></svg></button><input type="date" id="date" aria-label="Day"><button class="btn quiet step" id="next" type="button" aria-label="Day after"><svg class="i"><path d="M9 5l7 7-7 7"/></svg></button><button class="btn quiet no-thumb" id="odd" type="button">Next unusual day</button></div>
+  <p class="soft" id="kind">&nbsp;</p>
+  <div><h3>Simulated share of parking spaces in use</h3><p class="read num" id="read" aria-live="off">&nbsp;</p></div>
+  <div class="plot" id="plot" tabindex="0" role="slider" aria-label="Hour of the day" aria-valuemin="0" aria-valuemax="23" aria-valuenow="0"></div>
+  <div class="key"><span>This day</span><span class="usual">Usual</span><span class="range">Normal range</span><span style="--k:var(--c2)">Unusual hour</span></div>
+  <div class="stats" id="stats"></div>
+  <details class="no-thumb"><summary>Show the numbers</summary><div class="tbl" id="table"></div></details>
+  <p class="note no-thumb">The hourly numbers are a simulation based on street traffic. Nobody counted the cars in the car parks hour by hour. The original also had an AI chat that ran on a local model. It is not part of this online version.</p>
+ </div></section>
+<section><h2>What was really counted</h2><div class="panel"><div><h3>Cars and vans passing in at five sensor gates</h3><p class="soft num" id="carsay">&nbsp;</p></div><div id="cars"></div><p class="foot">These are measured counts for the same day. A gate can count the same car more than once, and passing a gate does not mean parking.</p></div></section>
+<section><h2>Every car park</h2><p class="foot" id="snap">&nbsp;</p>
+ <div class="seg" role="group" aria-label="Order"><button type="button" data-sort="near" aria-pressed="true">Closest</button><button type="button" data-sort="full" aria-pressed="false">Fullest</button><button type="button" data-sort="big" aria-pressed="false">Largest</button></div>
+ <ul class="group" id="parks"></ul><button class="btn quiet" id="more" type="button" style="background:var(--card);justify-self:start" hidden></button></section>
+<section><h2>What counts as normal</h2><div class="panel">
+ <p>A Saturday in the school holidays should not be compared with a plain Tuesday. So I split the days into four kinds and gave each kind its own normal day.</p>
+ <div class="tbl" id="groups"></div>
+ <ul class="points">
+  <li>For every hour I take the average of all days of that kind. The normal range is that average plus or minus two standard deviations.</li>
+  <li>An hour outside the range is marked as unusual. The original chart showed the range. The marks are new in this version.</li>
+  <li>The strip under the chart shows stress. It has four steps, split at the levels that 50%, 75% and 90% of all hours stay below.</li></ul></div></section>
+<section><h2>Who did what</h2><div class="cols"><div class="panel"><h3>My part</h3><p>I worked mainly on parking: the simulation, the normal range for each kind of day and the stress levels.</p></div><div class="panel"><h3>The team</h3><p>The full dashboard was made at a hackathon for the municipality of Kolding. It also covered movement in the city, how long people stay, events, opening hours and a forecast of arrivals.</p></div></div></section>
+<section><h2>Limits</h2><div class="panel"><ul class="points">
+ <li>The simulation follows a simple rule. Every day starts 15% full. Then 40% of the estimated vehicles from the last few hours count as parked, for 2 to 6 hours depending on the kind of day.</li>
+ <li>I estimated the vehicles from one sensor zone. For cars, vans and light vehicles I divided the total time spent in the zone by the shortest visit in that hour. One very short visit makes the estimate too high. It averages about 170 an hour, while the gates counted about 22 cars and vans.</li>
+ <li>The 15%, the 40% and the hours of stay are assumptions. I did not fit them to real parking data.</li>
+ <li>I trust the night hours least. Each day starts again at 15%, and on 10 of the 89 days the simulation is fullest before 06:00, which is hard to believe.</li>
+ <li id="check"></li>
+ <li>Some gate data looks wrong. On 18 April one gate counted about 100 cars an hour at night and almost none during the day. The chart marks nine hours of that day, so an unusual hour can also be a sensor fault.</li>
+ <li>The normal range includes the day you are looking at, and special weekends have only nine days to compare with.</li>
+ <li>The data runs from 9 February to 8 May 2026. It is not live.</li></ul></div></section>
+</main>
+<script src="/projects.js"></script><script src="/shared/glass.js"></script><script src="/shared/page.js"></script><script src="page.js"></script>
+</body></html>

@@ -1,0 +1,7 @@
+# Caddy gets and renews the HTTPS certificate by itself once the domain points to the server.
+raphaelfang.com {
+	reverse_proxy app:8000
+}
+www.raphaelfang.com {
+	redir https://raphaelfang.com{uri} permanent
+}

@@ -1,0 +1,40 @@
+/* Only what /shared/base.css does not have. */
+.seg a{flex:1;min-height:38px;padding:0 12px;border-radius:19px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:15px;font-weight:500;color:var(--ink)}
+.seg a[aria-current]{background:light-dark(#fff,#636366);box-shadow:0 1px 4px rgb(0 0 0/.14)}
+#view,.view{display:grid;gap:18px}
+#view h3:focus{outline:none}
+.title{font-size:28px;line-height:1.15;letter-spacing:-.02em;font-weight:700}
+.say:empty{display:none}
+
+/* Search, chips and the grid */
+.find{display:grid;gap:10px;grid-template-columns:1fr minmax(120px,210px)}
+.find input,.find select{background-color:var(--card)}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding:4px 16px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:44px;padding:0 16px;border-radius:22px;background:var(--card);font-size:15px;font-weight:500;white-space:nowrap}
+.chip small{font-size:inherit;color:var(--soft);font-variant-numeric:tabular-nums}
+.chip[aria-pressed=true]{background:var(--tint);color:var(--on-tint)}.chip[aria-pressed=true] small{color:inherit}
+.sights{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr))}
+.sight{background:var(--card);border-radius:22px;overflow:hidden;display:grid;grid-template-rows:1fr auto}
+.sight>a{color:inherit;text-decoration:none;display:grid;align-content:start}
+.sight>a>span{display:grid;gap:2px;padding:12px 16px 8px}
+.sight a:focus-visible{outline-offset:-3px;border-radius:22px}
+.credit{font-size:13px;line-height:1.4;color:var(--soft)}.credit a{color:inherit}
+.sight .credit{padding:0 16px 14px}
+.photo{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:var(--well)}
+span.photo{display:grid;place-items:center;padding:16px;font-size:15px;color:var(--soft);text-align:center}
+.one .photo{aspect-ratio:3/2;border-radius:28px}.one .credit{padding-inline:4px}.one .facts{align-content:start}
+
+/* One sight, cart and orders */
+.back{justify-self:start;min-height:44px;display:inline-flex;align-items:center;gap:4px;padding-inline:4px}
+.stack{display:grid;gap:10px;align-content:start}
+.stack.text{gap:14px;padding-inline:4px}
+.sum{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.sum b{font-size:28px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.trip{display:grid;grid-template-columns:96px 1fr;gap:4px 14px;align-items:start}
+.trip .photo{border-radius:14px;grid-row:span 2}.trip span.photo{font-size:13px;padding:4px}
+.trip .row{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px}
+.remove{min-height:44px;min-width:44px;color:var(--bad);font-weight:500;text-align:end}
+.group>.trip{gap:4px 14px}.trip .credit{grid-column:1/-1}
+.group>.sum{display:flex}.sum>:last-child{flex:none}
+@media(max-width:480px){.find{grid-template-columns:1fr}}
+@media(min-width:820px){.one>*{grid-column:1}.one>form{grid-column:2;align-self:start}.one>.facts{grid-column:2;grid-row:2}.one>:is(.stack:first-child,form){grid-row:1}.chips{margin-inline:-4px;padding-inline:4px}}

@@ -1,57 +1,72 @@
 # 交接入口：開新對話先讀這一頁
 
-**最後更新：2026-12-23**
+**最後更新：2026-12-24**
 
-這一頁記錄：現在做到哪、決定了什麼、還有什麼沒決定。檔案說明看 [`README.md`](README.md)。
+這一頁記錄：現在做到哪、決定了什麼、還有什麼沒決定。怎麼跑、檔案在哪看 [`README.md`](README.md)，專案資料夾的規則看 [`projects/README.md`](projects/README.md)。
 
 ## 現在的狀態
 
-- 網站第一版完成，用的是真實專案內容，版面是「plain split」（左邊固定名字與選單，右邊捲動）。
-- 還沒有部署到公開網址。這個 repo 是 private。
-- 私人預覽頁：https://claude.ai/artifact/9zsn2HxNgpamJZxt9ubVN7
+- 網站是一個 FastAPI 服務，加上純 HTML、CSS、JavaScript 的頁面。每個專案一個資料夾 `projects/<id>/`，有自己的頁面、API 和 DuckDB 檔。Taipei 因為要寫入訂單，另外用 SQLite。
+- 列出 10 個專案：8 個可以點進去操作，2 個是灰色的 Coming soon（Danish electricity trading、Vocabulary trainer）。
+- 首頁可以切換「依主題」或「依技術」排列。內容依使用者的履歷（2026-07-02 版）。
+- 用 Docker 打包，`docker-compose.yml` 有本機和伺服器兩種跑法，伺服器用 Caddy 處理 HTTPS。
+- 還沒有部署。目標網域是 `raphaelfang.com`（使用者已買）。這個 repo 是 private。
 
 ## 規矩（使用者定的）
 
 1. **不要改動任何來源 repo。** 一律另外下載一份，只讀，在這個 repo 裡工作。
-2. 風格要樸素、專業，像真正的工程師網站。不要行銷口號、卡通插圖、大色塊。
-3. 沒有前端的專案，用真實數據畫圖或畫流程圖，不要做假的畫面。
-4. 網站上的數字都要能在來源 repo 找到，不能編造。
+2. 風格要樸素、專業，像真正的工程師網站，按鈕和版面用蘋果風格。不要行銷口號、卡通插圖、大色塊。
+3. 網站上的數字都要能在來源找到，不能編造。示範是簡化版或模擬資料時，頁面上要寫明。
+4. 完全不能互動的專案，把 PDF 的重點做成頁面。
+5. 不設 Other work，每個專案都要能單獨展示。
 
 ## 等使用者決定
 
 | # | 問題 | 目前的做法 |
 | --- | --- | --- |
-| 1 | 使用者選的六個 repo 是哪些？ | 雲端環境裡存了六個，但對話看不到名稱。現在的專案是 Claude 自己挑的 |
-| 2 | 顯示名字用 Si-Yu 還是 Raphael？ | 先用 Si-Yu Fang |
-| 3 | 學位名稱與開始時間 | 先寫 Data Science, 2025 to now，從 repo 推測的 |
-| 4 | 聯絡 email、工作經歷 | 網站上還沒有 |
-| 5 | 設計選 plain 還是 glass？ | 先用 plain split。Claude 的建議：資料或後端職缺用 plain，前端或設計職缺用 glass |
-| 6 | 網站語言：英文、中文或雙語？ | 先用英文 |
+| 1 | 德國雲端是哪一家、什麼規格？ | 沒有寫死任何一家。2026-12-24 在本機的 Docker 裡用約 370 MB 記憶體，映像檔 724 MB。還沒在伺服器上試過 |
+| 2 | 要不要放 email？ | 網站只放 LinkedIn 和 GitHub。履歷上的 email 和電話都沒有放 |
+| 3 | 報告裡隊友的名字能不能公開？ | 網頁版 PDF 已移除隊友姓名與所有 email，原檔沒動 |
+| 4 | Kaggle 第一名的證明 | 依使用者口述。來源資料夾沒有排行榜或比賽連結 |
+| 5 | Genes 專案裡使用者做了哪一部分？ | 只寫 Team of three |
+
+## 和報告不一致的地方
+
+使用者面試前要知道。Genes 的兩點網頁上只簡單帶過，其他都寫在網頁上。
+
+- **Genes，PI3K 的 p 值**：報告表 2 寫 0.0380（顯著），但一萬次排列的存檔是 0.0586（不顯著）。存檔在 `sdu-ds-2026-spring` 的 commit `485c440`，`all_pathways_results_10000.csv`。0.038 和 `main.R` 註解裡的舊結果相同。
+- **Genes，T² 為什麼顯著**：報告說是基因太多造成的假象。但 p 值已經把基因數算進去了；打亂分組後只有 4% 的隨機基因組顯著。這個檢查是為網頁另外做的，不在報告裡。使用者決定網頁上只寫一個列點：報告的原因，加上「兩群病人很多基因都不同」是另一個可能原因。
+- **年報，時間**：報告的 2.1 小時沒有算進搜尋段落的 43 分鐘（notebook 05）。
+- **年報，引文**：94 到 97% 只適用一般報告，長報告是 62 到 75%（notebook 12）。
+- **Kolding，停車佔用率是模擬的**：每天從 15% 開始，加上估計車輛的 40%，停 2 到 6 小時。這些是假設，沒有用真實停車資料校正。算法在使用者本機的 `Kolding Hackathon 2026/all_ipy/packup.ipynb` 和 `street.ipynb`，不在 repo 裡。
+- **Life expectancy**：分數是和同一年的其他國家比，不是和自己的歷史比。
 
 ## 內容與數字的來源
 
-來源 repo 都在 `github.com/RaphaFang/`。
+來源 repo 都在 `github.com/RaphaFang/`。每個專案的 `build_data.py` 寫明怎麼從來源重建資料。
 
-| 網站上的專案 | 來源 repo | 數字與圖的出處 |
+| 專案 | 來源 repo | 出處 |
 | --- | --- | --- |
-| Danish electricity trading | `energy_trading_environment` | `FINDINGS_2026-08-28.md` §1.7、§2.5、§2.6、§2.9、§2.10；`HANDOVER.md` |
-| Reading Danish annual reports | `News-and-Market-Sentiment-Analytics` | `report/tables/` 的準確率與時間表；notebook 01、11 |
-| Stock Insights | `Stock-Insights--DONE` | README 與 `stock-spark/spark_file/` |
-| Vocabulary trainer | `lang_db` | 圖是直接執行 `widget_srs/fsrs.py` 得到的 |
-| Taipei Day Trip | `Taipei-Day-Trip--DONE` | 真實前端的截圖，只截上半部 |
-| Other work | `Crypto-Insights`、`sdu-ds-2026-spring`、`sdu-25-final-team-project` | 各 repo 的 README、報告與程式 |
-
-## 需要使用者檢查
-
-- **「為什麼做這個專案」的文字**是 Claude 依照筆記寫的，不一定是使用者的原意。
-- **`hackathon_2026` 沒有放進網站**：使用者在裡面只有一次初始設定的 commit。如果有其他貢獻，再補上。
+| 首頁、Experience、Education | 無 | 使用者的履歷 PDF 與 `certification` 資料夾 |
+| `reports` | `News-and-Market-Sentiment-Analytics` | 報告表 2 到 5；notebook 05、07、09 到 12 |
+| `diabetes` | `sdu-ds-2026-fall`，`AML/kaggle/` | `nb3_final_gb.ipynb` 的參數重新訓練；`nb2_complete_process.ipynb`（模型比較）；`test_inspect.ipynb`（792／2,221 組） |
+| `bodyfat` | `sdu-ds-2026-spring`，`817_statistic_modeling/project` | 用原始資料重算公式，和報告表 12 的測試案例一致 |
+| `genes` | `sdu-ds-2026-spring`，`805_multivariate_statistical_analysis/team_project` | 報告表 2；重算的排序與分數；commit `485c440` |
+| `kolding` | `hackathon_2026` | `koldi_Hack/`。使用者 2026-12-23 確認資料可以公開。使用者的部分是停車 |
+| `lifeexpectancy` | `sdu-25-final-team-project` | 算法來自 `modules/siyu_analysis/core_func.py`。資料是 Gapminder v14，CC BY 4.0 |
+| `bitcoin` | `Crypto-Insights` | 視窗計算規則來自 Flink 的 Java 程式。價格即時來自 Binance |
+| `taipei` | `Taipei-Day-Trip--DONE` | `raw_data/taipei-attractions.json` 翻成英文。照片連到 Wikimedia Commons，不存在這裡 |
 
 ## 已知的問題
 
-- Taipei Day Trip 的景點照片來自 `travel.taipei`，該網站擋自動下載，所以截圖沒有照片。需要使用者自己截一張完整的圖。
-- 2026-12-23 從雲端連不到 `raphaelfang.com`，所以網站沒有放 live demo 連結。
-- `drafts/` 裡的人名、專案和數字都是範例，不是真的。
-- 這個 repo 或網站公開之前，先決定 `drafts/`、`HANDOVER.md`、`CLAUDE.md` 要不要一起公開。
+- Taipei 有 8 個景點的照片只是附近、部分或替代的地方，頁面上都有註明。只有 Tittot Glass Art Museum 用了完全不同的地方（新竹的玻璃博物館）。
+- Taipei 的首頁縮圖是網頁截圖，裡面有三張 Wikimedia Commons 的照片，作者和授權也在圖上。
+- 電腦和手機尺寸只在 Chrome 測過。Safari、Firefox、真的手機和螢幕閱讀器都還沒測。
+- 還沒確認德國的伺服器連得到 Binance。連不到時頁面會說明，圖停在最後的價格。
+- 只能跑一個 uvicorn worker，因為 DuckDB 檔一次只能有一個程式寫入。
+- 玻璃邊緣的折射效果只有 Chromium 瀏覽器有，其他瀏覽器只有模糊和亮邊。
+- `drafts/`、`media/`、`scripts/make_charts.py` 是舊版留下的，網站沒有用到。`drafts/` 裡的人名、專案和數字都是範例，不是真的。
+- 這個 repo 公開之前，先決定 `drafts/`、`HANDOVER.md`、`CLAUDE.md` 要不要一起公開。
 
 ## 做過的決定
 
@@ -60,8 +75,18 @@
 | 2026-12-23 | 首頁加上每個專案一頁 | 首頁可以快速看完，有興趣再點進去 |
 | 2026-12-23 | 放棄第一版（彩色插圖風格） | 使用者覺得太像 AI 做的，不專業 |
 | 2026-12-23 | 參考八個知名開發者與設計師的網站後，改成樸素版面 | 共同點是字少、欄位窄、灰字配深色連結 |
-| 2026-12-23 | 另外做一個 iOS glass 版本，放在 `drafts/glass/` | 使用者想看，尚未決定要不要用 |
+| 2026-12-23 | 另外做一個 iOS glass 版本，放在 `drafts/glass/` | 使用者想看 |
+| 2026-12-23 | 首頁改用 glass 版本 | 使用者選的。卡片不用草稿的彩色底，因為規矩第 2 條不要大色塊 |
+| 2026-12-23 | 加入 Kaggle 糖尿病預測比賽 | 使用者要求，拿過第一名 |
+| 2026-12-23 | 導覽列在所有螢幕尺寸都放最下方 | 使用者要求 |
 | 2026-12-23 | 不用框架，也沒有 build step | 直接開檔案就能看，之後容易改 |
+| 2026-12-23 | 改用 FastAPI、每個專案一個 DuckDB 檔、Docker | 使用者要專案能實際操作，取代「不用框架」的決定 |
+| 2026-12-23 | 依主題和依技術兩種排列，不做時間軸 | 年份已經寫在卡片上 |
+| 2026-12-23 | 每個專案一個完整頁面，不再用首頁展開的卡片 | 互動內容需要空間，也有自己的網址 |
+| 2026-12-23 | 刪掉 Stock Insights；Vocabulary trainer 和 Danish electricity trading 改成 Coming soon | 使用者決定 |
+| 2026-12-23 | Bitcoin 用一個 Python 程式做簡化版，不跑 Kafka、Flink、ClickHouse、Grafana | 原架構太重。頁面上有說明原本的架構 |
+| 2026-12-24 | Genes 頁不放「更正報告」的段落，只用一個列點說明 | 使用者要簡單。p 值照報告表 2 顯示，並註明出自報告 |
+| 2026-12-23 | Taipei 改成示範模式：沒有帳號、不收款、不收個人資料 | 公開網站不該收這些資料 |
 
 設計草稿的預覽頁：
 [兩種 plain 版面](https://claude.ai/artifact/3LwUbu5j1VxNdSUMdE1V6Y)、
@@ -69,7 +94,6 @@
 
 ## 下一步
 
-1. 拿到第 1 題的答案，換上正確的專案。
-2. 補上名字、學位、email 和工作經歷。
-3. 選定設計。
-4. 部署到公開網址。
+1. 使用者看過每一頁，確認文字和角色描述。
+2. 回答上面的問題，特別是第 1、4 題。
+3. 租好伺服器後，照 `README.md` 的步驟部署到 `raphaelfang.com`。

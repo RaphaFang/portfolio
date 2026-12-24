@@ -1,29 +1,56 @@
 # portfolio
 
-Personal portfolio site. Plain HTML, CSS and JavaScript, with no build step.
+Personal portfolio site with projects people can try in the browser. One FastAPI service, plain HTML, CSS and JavaScript, no build step. Target address: raphaelfang.com.
 
-## View it
-
-Open `index.html` in a browser.
-
-## Change it
-
-| File | What it holds |
-| --- | --- |
-| `projects.js` | All project text. Edit this for most changes. |
-| `index.html` | Name, introduction, education, layout and styles. |
-| `media/` | One picture per project, named after the project's `id`. |
-| `scripts/` | Redraws the charts and holds the pipeline diagram. |
-| `drafts/` | Earlier design demos with sample content. Not part of the site. |
-
-To add a project, add an entry to `projects` in `projects.js` and save its picture as `media/<id>.png`.
-
-## Redraw the charts
+## Run it
 
 ```bash
-pip install matplotlib
-python scripts/make_charts.py path/to/lang_db
+docker compose up --build
 ```
+
+Then open http://localhost:8000. Without Docker:
+
+```bash
+pip install -r requirements.txt
+python -m uvicorn app.main:app --reload --port 4173
+```
+
+## Where things are
+
+| Path | What it holds |
+| --- | --- |
+| `site/projects.js` | The list of projects: name, text, topic, technology, status. Edit this for most changes. |
+| `site/index.html`, `site/home.js` | Home page |
+| `site/shared/` | Look and controls shared by every page |
+| `site/media/` | Home page pictures, made by `scripts/make_thumbs.py` |
+| `projects/<id>/` | One folder per project: page, API and data. See [`projects/README.md`](projects/README.md). |
+| `app/main.py` | Finds the project folders and serves everything |
+| `tests/` | Checks for the whole site. Each project folder has its own tests as well. |
+| `drafts/`, `media/`, `scripts/make_charts.py` | Earlier versions. Not part of the site. |
+
+`status` in `site/projects.js` is empty, `new` (small label) or `soon` (grey card without a link).
+
+## Test it
+
+```bash
+pip install -r requirements.txt -r requirements-dev.txt
+python -m pytest
+```
+
+## Remake the home page pictures
+
+Start the site, then run this. It needs Google Chrome.
+
+```bash
+python scripts/make_thumbs.py
+```
+
+## Put it online
+
+1. Point the DNS records of `raphaelfang.com` and `www.raphaelfang.com` to the server, and open ports 80 and 443.
+2. On the server, run `docker compose --profile web up -d --build`. Caddy gets the HTTPS certificate by itself.
+
+Bitcoin prices and demo orders are kept in the `data` volume and are deleted after 24 hours. Everything else is read-only. Run one copy of the app only, because a DuckDB file allows one writing process.
 
 ## Status and open questions
 
