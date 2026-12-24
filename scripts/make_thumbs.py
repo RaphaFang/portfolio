@@ -21,7 +21,8 @@ async def shoot(socket, project, mode):
                 pass
             return reply["result"]
 
-        await call("Emulation.setDeviceMetricsOverride", width=800, height=500, deviceScaleFactor=2, mobile=False)
+        width = 700 if project == "reports" else 640  # its three switches need more room
+        await call("Emulation.setDeviceMetricsOverride", width=width, height=width * 5 // 8, deviceScaleFactor=1600 / width, mobile=False)
         await call("Emulation.setEmulatedMedia", features=[{"name": "prefers-color-scheme", "value": mode}])
         await call("Page.navigate", url=f"{base}/projects/{project}/?thumb")
         await asyncio.sleep(12 if project == "bitcoin" else 4)  # Bitcoin waits for a live window

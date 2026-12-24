@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Bitcoin Insights</title><link rel="stylesheet" href="/shared/base.css">
+<title>Bitcoin Insights</title><script src="/shared/shell.js"></script><link rel="stylesheet" href="/shared/base.css">
 <style>
 .stats.small b{font-size:22px}
 .lead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px 24px}.lead>div{display:grid;gap:8px}
@@ -8,14 +8,14 @@
 .empty :is(.stats,.chart,.key,#read,details,.big,#when){display:none}
 #status.off{color:var(--warn)}
 #chart{touch-action:pan-y;cursor:crosshair;border-radius:8px}
-#chart .dot1{fill:var(--c1);stroke:var(--card);stroke-width:2}#chart .dot2{fill:var(--c2);stroke:var(--card);stroke-width:2}#chart .hair{stroke:var(--soft);stroke-width:1}
+#chart .dot1{fill:var(--c1);stroke:var(--card);stroke-width:2}#chart .hair{stroke:var(--soft);stroke-width:1}
 #read{min-height:4.41em}
 @media(max-width:480px){.demo table{font-size:14px}.demo :is(th,td):not(:first-child){padding-left:8px}}
 .flow{list-style:none;display:grid;gap:26px}
-.flow li{background:var(--well);border-radius:16px;padding:12px 14px;position:relative;font-size:15px;line-height:1.4}.flow b{display:block;font-size:17px;font-weight:600}
+.flow li{background:var(--card);border:1px solid var(--edge);border-radius:16px;padding:12px 14px;position:relative;font-size:15px;line-height:1.4}.flow b{display:block;font-size:17px;font-weight:600}
 .flow li+li::before{content:"";position:absolute;left:24px;top:-22px;height:16px;border-left:2px solid var(--soft)}
 .flow li+li::after{content:"";position:absolute;left:21px;top:-14px;width:6px;height:6px;border:solid var(--soft);border-width:0 2px 2px 0;transform:rotate(45deg)}
-@media(min-width:820px){#read{min-height:1.47em}.flow{grid-auto-flow:column;grid-auto-columns:1fr}
+@container(min-width:740px){#read{min-height:1.47em}.flow{grid-auto-flow:column;grid-auto-columns:1fr}
 .flow li+li::before{left:-22px;top:50%;height:0;width:16px;border-left:0;border-top:2px solid var(--soft)}
 .flow li+li::after{left:-14px;top:calc(50% - 3px);transform:rotate(-45deg)}}
 </style></head>
@@ -28,27 +28,30 @@
 <div class="lead"><div><p class="big" id="price">&nbsp;</p><p class="foot" id="when">Average price of 10 seconds</p></div><p class="foot no-thumb" id="status" role="status">Connecting</p></div>
 <div class="stats small no-thumb"><div><b id="last">–</b><span>Last trade</span></div><div><b id="n">–</b><span>Trades in the 10 seconds</span></div><div><b id="qty">–</b><span>Bitcoin traded</span></div><div><b id="lat">–</b><span>Delay after the last trade</span></div></div>
 <p class="note" id="error" hidden></p>
-<svg class="chart" id="chart" role="img" tabindex="0" aria-label="Bitcoin price over time with the model's guesses. Use the arrow keys to read values."></svg>
-<div class="key"><span>Average price</span><span style="--k:var(--c2)">Guess made before it</span></div>
+<svg class="chart" id="chart" role="img" tabindex="0" aria-label="Bitcoin price over time. Use the arrow keys to read values."></svg>
 <p class="foot num no-thumb" id="read">&nbsp;</p>
-<details class="no-thumb"><summary>Show the latest numbers as a table</summary><div class="tbl"><table><thead><tr><th>Start</th><th>Average</th><th>Guess</th><th>Trades</th></tr></thead><tbody id="rows"></tbody></table></div></details>
+<details class="no-thumb"><summary>Show the latest numbers as a table</summary><div class="tbl"><table><thead><tr><th>Start</th><th>Average</th><th>Trades</th></tr></thead><tbody id="rows"></tbody></table></div></details>
 </div></section>
 
 <section><h2>Can a simple model guess the next price?</h2>
 <div class="panel"><p id="verdict">Waiting for enough prices.</p>
-<div class="stats"><div><b id="e-model">–</b><span>Model</span></div><div><b id="e-same">–</b><span>No change from the last average</span></div><div><b id="e-last">–</b><span>Last trade price, kept as it is</span></div></div>
-<p class="foot">Average error in dollars, <span id="e-n">over the same windows</span>. Every guess uses only prices from before the 10 seconds it is about.</p></div>
-<p>The model looks at the last two changes and fits two weights on the past hour. An average always runs a little behind the price, so its next value tends to lean the way the price has already moved. That is a side effect of averaging, not knowledge of the future. This is a demonstration and no help for trading.</p>
+<h3>Change from one average to the next, last 15 minutes</h3><svg class="chart" id="moves" role="img" aria-label="The real change of the average price every 10 seconds, and the smaller change the model guessed."></svg>
+<div class="key"><span>Real change</span><span style="--k:var(--c2)">Change the model guessed</span></div>
+<h3>Average error</h3><div class="stats"><div><b id="e-model">–</b><span>Model</span></div><div><b id="e-same">–</b><span>No change from the last average</span></div><div><b id="e-last">–</b><span>Last trade price, kept as it is</span></div></div>
+<p class="foot">In dollars, <span id="e-n">over the same windows</span>. Every guess uses only prices from before the 10 seconds it is about.</p></div>
+<p>The errors look small because the price itself hardly moves in 10 seconds, so any guess near the last price looks good. The fair test is the change, and there the model sees very little.</p>
+<p>It looks at the last two changes and fits two weights on the past hour. An average always runs a little behind the price, so its next value tends to lean the way the price has already moved. That is a side effect of averaging, not knowledge of the future. This is a demonstration and no help for trading.</p>
 </section>
 
 <section><h2>The original system</h2>
-<div class="panel"><ol class="flow"><li><b>Binance</b>Sends every Bitcoin trade</li><li><b>Kafka</b>Queues the raw trades</li><li><b>Flink</b>Works out the averages</li><li><b>Kafka</b>Queues the results</li><li><b>ClickHouse</b>Stores the results</li><li><b>Grafana</b>Draws the dashboard</li></ol></div>
-<p>I built this to practise real-time data engineering. Each trade counts by its size, so a large trade moves the average more than a small one. Results came out 2 to 5 seconds after the trades.</p>
+<ol class="flow"><li><b>Binance</b>Sends every Bitcoin trade</li><li><b>Kafka</b>Queues the raw trades</li><li><b>Flink</b>Works out the averages</li><li><b>Kafka</b>Queues the results</li><li><b>ClickHouse</b>Stores the results</li><li><b>Grafana</b>Draws the dashboard</li></ol>
+<p>I built this to practise real-time data engineering. Flink did not predict anything. It worked out averages. Each trade counts by its size, so a large trade moves the average more than a small one. Results came out 2 to 5 seconds after the trades.</p>
 </section>
 
 <section><h2>What runs on this page</h2>
-<div class="panel"><ol class="flow"><li><b>Binance</b>The same live trades</li><li><b>One Python process</b>Works out the averages and the guess</li><li><b>DuckDB</b>Keeps the last 24 hours</li><li><b>Your browser</b>Gets each result as it is ready</li></ol></div>
-<p>This is a lighter version, because Kafka, Flink, ClickHouse and Grafana together are too heavy for one small page. The sums follow the same rules as my Flink job, including the 2 second wait for trades that arrive out of order. One thing differs: Flink gave a new 10-second average every second, and this page gives one every 10 seconds.</p>
+<ol class="flow"><li><b>Binance</b>The same live trades</li><li><b>One Python process</b>Works out the averages and the guess</li><li><b>DuckDB</b>Keeps the last 24 hours</li><li><b>Your browser</b>Gets each result as it is ready</li></ol>
+<p>One Python process does the work of Kafka, Flink, ClickHouse and Grafana, which together would be too heavy for one small page. For every 10 seconds it adds up price times amount for each trade, and divides by the total amount. That is a simple sum, so it is quick.</p>
+<p>The rules are the same as in my Flink job, including a 2 second wait for trades that arrive late. The one difference is that Flink gave a new average every second, and this page gives one every 10 seconds. The guess is an addition for this page.</p>
 </section>
 
 <section><h2>Limits</h2>

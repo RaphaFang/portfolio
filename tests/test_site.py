@@ -50,6 +50,16 @@ def test_coming_soon_has_no_page(client, p):
     assert client.get(f"/projects/{p['id']}/").status_code == 404
 
 
+def test_every_page_has_theme_and_list(client):
+    for url in ["/"] + [f"/projects/{p['id']}/" for p in OPEN]:
+        assert '<script src="/shared/shell.js"></script>' in client.get(url).text.split("</head>")[0], url
+
+
+def test_every_topic_is_listed():
+    topics = re.search(r"const topics=\[(.*?)\]", (ROOT / "site/projects.js").read_text())[1]
+    assert {p["topic"] for p in PROJECTS} == set(re.findall(r"'([^']+)'", topics))
+
+
 def test_no_private_files_are_served(client):
     for url in ("/projects/diabetes/data.duckdb", "/projects/diabetes/router.py", "/projects/taipei/data.duckdb", "/app/main.py", "/projects/diabetes/..%2frouter.py"):
         assert client.get(url).status_code == 404, url

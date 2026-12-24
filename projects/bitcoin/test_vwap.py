@@ -159,5 +159,5 @@ def test_score_uses_the_same_windows_for_every_guess():
     h[2].pred = 128.0
     h[3].pred = 100.0
     h[3].start += SIZE  # after a gap: not scored
-    assert score(h) == {"n": 1, "model": 2.0, "same": 20.0, "last": 5.0}
+    assert score(h) == {"n": 1, "model": 2.0, "same": 20.0, "last": 5.0, "right": 1.0}
     assert score(h[:1]) is None

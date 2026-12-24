@@ -2,7 +2,6 @@
    A page needs: <body data-project="id">, <header id="head">, and one <section class="demo">. */
 {
 const P=projects.find(p=>p.id==document.body.dataset.project),open=projects.filter(p=>p.status!='soon'),next=open[(open.indexOf(P)+1)%open.length];
-if(new URLSearchParams(location.search).has('thumb'))document.documentElement.classList.add('thumb');
 document.title=P.name+' · Si-Yu Fang';
 const H=document.getElementById('head');H.className='hero';
 H.innerHTML=`${P.status=='new'?'<p class="eyebrow">New</p>':''}<h1>${P.name}</h1><p class="soft">${P.line}</p><p class="foot">${P.date}. ${P.role.replace(/\.$/,'')}. ${P.tech.join(', ')}</p>`;

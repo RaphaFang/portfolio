@@ -3,19 +3,21 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Si-Yu Fang · Data science and backend</title>
 <meta name="description" content="Si-Yu Fang, MSc Data Science student in Denmark. Data pipelines, backend systems and machine learning, with projects you can try in the browser.">
-<link rel="stylesheet" href="/shared/base.css">
+<script src="/shared/shell.js"></script><link rel="stylesheet" href="/shared/base.css">
 <style>
 h3.sub{font-size:20px;padding:10px 4px 0}
 .cards{display:grid;gap:18px}
-.card{display:flex;flex-direction:column;background:var(--card);color:var(--ink);border-radius:28px;padding:10px;transition:transform .25s}a.card:active{transform:scale(.98)}
-.shot{display:block;aspect-ratio:16/10;border-radius:18px;overflow:hidden;background:var(--bg);position:relative}.shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:0 0}
-.card>div{padding:14px 10px 10px;display:grid;gap:4px}.card h4,.row h4{margin:0;font-size:20px;line-height:1.3;font-weight:600;letter-spacing:-.01em}
-.soon-card{background:light-dark(#e6e6eb,#161618);color:var(--soft)}.soon-card h4{color:var(--soft)}
-.rows{background:var(--card);border-radius:28px;padding-inline:14px}.row{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center;padding:14px 0;color:var(--ink);border-bottom:1px solid var(--line)}.row:last-child{border:0}.row .shot{border-radius:12px;box-shadow:inset 0 0 0 1px var(--line)}.row h4{font-size:17px}.row.off,.row.off h4{color:var(--soft)}
-.when{display:grid;gap:2px}.cert{display:grid;gap:14px;align-items:center}.cert img{width:112px;height:auto}
+.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--edge);color:var(--ink);border-radius:28px;overflow:hidden;transition:transform .25s}a.card:active{transform:scale(.98)}
+.shot{display:block;aspect-ratio:16/10;overflow:hidden}.card .shot{-webkit-mask:linear-gradient(#000 84%,transparent);mask:linear-gradient(#000 84%,transparent)}.shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:0 0}
+.card>div{padding:12px 20px 22px;display:grid;gap:4px}.card h4,.row h4{margin:0;font-size:20px;line-height:1.3;font-weight:600;letter-spacing:-.01em}
+.soon-card{background:light-dark(#e8e5dc,#161618);color:var(--soft)}.soon-card h4{color:var(--soft)}
+.rows{background:var(--card);border:1px solid var(--edge);border-radius:28px;padding-inline:14px}.row{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center;padding:14px 0;color:var(--ink);border-bottom:1px solid var(--line)}.row:last-child{border:0}.row .shot{border-radius:12px;box-shadow:inset 0 0 0 1px var(--line)}.row h4{font-size:17px}.row.off,.row.off h4{color:var(--soft)}
+.when{display:grid;gap:2px}.cert{display:grid;gap:14px;align-items:center}.group>.cert{gap:14px 20px}.cert img{width:112px;height:auto;border-radius:14px}[data-theme=light] .cert img{mix-blend-mode:multiply}
 .lens{position:absolute;top:4px;left:0;height:54px;border-radius:27px;pointer-events:none}.lens i{position:absolute;inset:0;border-radius:27px;background:var(--pick);transition:transform var(--bounce-t) var(--bounce),background .2s}.lift .lens i{transform:scale(1.08,1.18);background:light-dark(rgb(255 255 255/.6),rgb(255 255 255/.16));box-shadow:0 6px 18px var(--shade),inset 0 1.5px 1px var(--rim),inset 0 -1.5px 1px var(--rim)}
 .tabs{touch-action:none;user-select:none;-webkit-user-select:none}.tabs button{touch-action:none}.tabs svg{pointer-events:none}
-@media(min-width:820px){.cards{grid-template-columns:1fr 1fr}.soon-card{grid-column:1/-1}.card.wide{grid-column:1/-1;display:grid;grid-template-columns:1.4fr 1fr;gap:18px;align-items:center}.row{grid-template-columns:128px 1fr;gap:18px}.rows{padding-inline:20px}.when{grid-template-columns:230px 1fr;gap:20px}.cert{grid-template-columns:112px 1fr}}
+.soon-card>div{padding-block:24px}
+@container(min-width:560px){a.card{display:grid;grid-template-columns:1.3fr 1fr;align-items:center}a.card>div{padding:24px 28px 24px 8px}}
+@container(min-width:640px){.row{grid-template-columns:128px 1fr;gap:18px}.rows{padding-inline:20px}.when{grid-template-columns:230px 1fr;gap:20px}.cert{grid-template-columns:112px 1fr}}
 </style></head><body>
 <main id="main">
  <header class="hero" id="home"><h1>Si-Yu Fang</h1><p class="soft">MSc Data Science student. Data engineering and backend.</p>

@@ -34,13 +34,13 @@ section>p{max-width:42em}
 .span{height:8px;border-radius:4px;background:var(--well);position:relative}.span i{position:absolute;top:0;bottom:0;min-width:8px;border-radius:4px;background:var(--c1)}
 .more{padding:2px 0 18px;display:grid;gap:10px}
 
-@media(min-width:600px){
+@container(min-width:560px){
  .row{grid-template-columns:9.2em 1fr 5em;gap:12px}.row .bar{grid-area:auto}
  .ctl{grid-template-columns:repeat(3,1fr);gap:18px}.pair{grid-template-columns:1fr 1fr;gap:36px}
  .ex div{grid-template-columns:140px 1fr;gap:16px}
  #timeRows .row{grid-template-columns:9.2em 1fr 6em}
 }
-@media(min-width:820px){
+@container(min-width:740px){
  .demo .panel{gap:26px}
  .say{font-size:28px;line-height:1.22}.wide-gap{gap:24px}main{gap:88px!important}
  .big{font-size:72px}.pair .big{font-size:64px}
@@ -54,4 +54,4 @@ section>p{max-width:42em}
  .find,.wide-gap>.panel,.steps li,.wide-gap>.say{animation:settle linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
  @keyframes settle{from{opacity:.25;transform:translateY(22px)}}
 }}
-.thumb .panel{gap:28px;padding-block:28px}
+.thumb .panel{gap:28px}

@@ -9,6 +9,9 @@
 - 網站是一個 FastAPI 服務，加上純 HTML、CSS、JavaScript 的頁面。每個專案一個資料夾 `projects/<id>/`，有自己的頁面、API 和 DuckDB 檔。Taipei 因為要寫入訂單，另外用 SQLite。
 - 列出 10 個專案：8 個可以點進去操作，2 個是灰色的 Coming soon（Danish electricity trading、Vocabulary trainer）。
 - 首頁可以切換「依主題」或「依技術」排列。內容依使用者的履歷（2026-07-02 版）。
+- 主題有五類：LLM、Machine learning、Data engineering、Web applications、Statistics。在 `site/projects.js` 的 `topics`。
+- 視窗寬 960px 以上，左邊有固定的目錄。手機沒有。每一頁右上角可以切換亮暗，會記住選擇，沒選過就跟系統。兩者都在 `site/shared/shell.js`。
+- 首頁依主題排列時，一排一張寬卡片，圖在左、文字在右。
 - 用 Docker 打包，`docker-compose.yml` 有本機和伺服器兩種跑法，伺服器用 Caddy 處理 HTTPS。
 - 還沒有部署。目標網域是 `raphaelfang.com`（使用者已買）。這個 repo 是 private。
 
@@ -85,6 +88,12 @@
 | 2026-12-23 | 每個專案一個完整頁面，不再用首頁展開的卡片 | 互動內容需要空間，也有自己的網址 |
 | 2026-12-23 | 刪掉 Stock Insights；Vocabulary trainer 和 Danish electricity trading 改成 Coming soon | 使用者決定 |
 | 2026-12-23 | Bitcoin 用一個 Python 程式做簡化版，不跑 Kafka、Flink、ClickHouse、Grafana | 原架構太重。頁面上有說明原本的架構 |
+| 2026-12-24 | 首頁一排一張寬卡片 | 使用者看過一排兩個和一排一個後選的 |
+| 2026-12-24 | 亮色改成米白色（底 `#eeebe3`、卡片 `#f6f5ee`） | 使用者給的截圖 |
+| 2026-12-24 | 加左側目錄，手機不顯示 | 使用者要求 |
+| 2026-12-24 | 首頁卡片不再有框中框，圖片直接接在卡片上 | 使用者覺得框太多 |
+| 2026-12-24 | 年報改放 LLM，Bitcoin 改放 Data engineering。Data platforms 拆成 Data engineering 和 Web applications | 前兩個是使用者要求，拆分是跟著調整的 |
+| 2026-12-24 | Bitcoin 的主圖不再畫預測，改在下面比較「實際變化」和「猜的變化」 | 兩條價格線疊在一起，看起來準得不合理。六小時的實測：模型平均差 6.56 美元，猜「不變」差 6.70，沿用最後成交價差 4.02，方向猜對約 57%。沒有用到未來資料 |
 | 2026-12-24 | Genes 頁不放「更正報告」的段落，只用一個列點說明 | 使用者要簡單。p 值照報告表 2 顯示，並註明出自報告 |
 | 2026-12-23 | Taipei 改成示範模式：沒有帳號、不收款、不收個人資料 | 公開網站不該收這些資料 |
 

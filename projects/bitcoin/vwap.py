@@ -165,13 +165,16 @@ def extend(history: list[Window], batch: list[Window]) -> list[Window]:
 
 
 def score(windows: list[Window]) -> dict | None:
-    """Mean absolute error of three guesses over the same windows."""
+    """Mean absolute error of three guesses over the same windows, and how often the model got the direction right."""
     model = same = last = 0.0
-    n = 0
+    n = moved = right = 0
     for a, b in zip(windows, windows[1:]):
         if _follows(a, b) and b.pred is not None:
             n += 1
             model += abs(b.vwap - b.pred)
             same += abs(b.vwap - a.vwap)
             last += abs(b.vwap - a.last)
-    return {"n": n, "model": round(model / n, 4), "same": round(same / n, 4), "last": round(last / n, 4)} if n else None
+            if b.vwap != a.vwap:
+                moved += 1
+                right += (b.pred - a.vwap) * (b.vwap - a.vwap) > 0
+    return {"n": n, "model": round(model / n, 4), "same": round(same / n, 4), "last": round(last / n, 4), "right": round(right / moved, 4) if moved else None} if n else None
