@@ -7,9 +7,8 @@ const short=id=>id.replace('HALLMARK_','');
 const name=id=>{const s=short(id).split('_').map(w=>swap[w]||(keep.includes(w)?w:w.toLowerCase())).join(' ');return s[0].toUpperCase()+s.slice(1)};
 const p4=p=>p<.0001?'p below 0.0001':'p = '+p.toFixed(4),yes=p=>p<.05,comma=n=>n.toLocaleString('en-US');
 let D,C,F,Z,G,id='HALLMARK_ESTROGEN_RESPONSE_EARLY',run=0,at=null;
-const thumb=document.documentElement.classList.contains('thumb');
 
-const draw=()=>{const svg=$('plot'),w=Math.max(260,svg.clientWidth),h=thumb?176:innerWidth<620?270:320,L=34,R=8,T=8,B=58,n=C.ranked_genes;
+const draw=()=>{const svg=$('plot'),w=Math.max(260,svg.clientWidth),h=innerWidth<620?270:320,L=34,R=8,T=8,B=58,n=C.ranked_genes;
  svg.setAttribute('viewBox',`0 0 ${w} ${h}`);
  const x=r=>L+r/n*(w-L-R),v=e=>T+(.7-e)/1.4*(h-T-B);F={w,h,L,R,T,B,x,v,near:q=>Math.max(1,Math.min(n,Math.round((q-L)/(w-L-R)*n)))};
  const small=w<480;

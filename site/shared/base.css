@@ -62,20 +62,20 @@ svg.chart{display:block;width:100%;height:auto;overflow:visible;font-size:13px;f
 
 /* List of every page on the left, and the light or dark button */
 .side{display:none}
-.theme{position:absolute;z-index:6;top:16px;right:16px;width:44px;height:44px;border-radius:22px;display:grid;place-items:center;view-transition-name:theme}.theme svg{width:21px;height:21px}
+.theme{position:absolute;z-index:6;top:16px;right:16px;width:44px;height:44px;border-radius:22px;display:grid;place-items:center;view-transition-name:theme}.theme svg{width:24px;height:24px;display:block;overflow:visible}
+.theme .orb{fill:currentColor;transform-origin:12px 12px;transition:transform .5s var(--bounce,ease)}.theme .bite{transition:transform .5s var(--smooth,ease)}
+.theme .rays{stroke:currentColor;stroke-width:2;stroke-linecap:round;transform-origin:12px 12px;transition:transform .5s var(--bounce,ease),opacity .25s}
+[data-theme=light] .theme .orb{transform:translate(1px,-1px)}[data-theme=light] .theme .rays{transform:rotate(-90deg) scale(.4);opacity:0}[data-theme=dark] .theme .orb{transform:scale(.56)}[data-theme=dark] .theme .bite{transform:translate(14px,-14px)}
+/* The new colours open as a circle from the button (shell.js) */
+.swap :is(.dock,.side,.theme){view-transition-name:none}.swap::view-transition-old(root),.swap::view-transition-new(root){animation:none;mix-blend-mode:normal}
 .hero{padding-right:56px}
 @media(min-width:960px){body{padding-left:248px}.dock{left:248px}.theme{position:fixed;top:20px;right:20px}
 .side{display:block;position:fixed;z-index:4;inset:0 auto 0 0;width:248px;padding:20px 12px 32px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;background:var(--side);border-right:1px solid var(--line);font-size:15px;line-height:1.35;view-transition-name:side}
-.side a,.side .off{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:36px;padding:6px 12px;border-radius:10px;color:var(--ink);text-decoration:none}.side a:hover{background:var(--pick)}.side a[aria-current]{background:var(--pick);font-weight:600}.side .off,.side p{color:var(--soft)}.side small{font-size:13px}
-.side .me{font-size:17px;font-weight:700;letter-spacing:-.01em;margin-bottom:10px}.side p{font-size:13px;font-weight:600;padding:20px 12px 4px}}
-.thumb body{padding-left:0}
+.side a,.side .off{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:34px;padding:6px 12px;border-radius:10px;color:var(--ink);text-decoration:none}.side a:hover{background:var(--pick)}.side a[aria-current]{background:var(--pick);font-weight:600}.side .off,.side p{color:var(--soft)}.side small{font-size:13px}
+.side .me{font-size:17px;font-weight:700;letter-spacing:-.01em;margin-bottom:10px}.side p{font-size:13px;font-weight:600;padding:32px 12px 6px}.side p+ul :is(a,.off){padding-left:26px}}
 
 @media(min-width:820px){main{padding:64px 32px 150px;gap:56px}h1{font-size:44px}}
 /* These follow the width of the page itself, because the list on the left takes some of the window */
 @container(min-width:740px){.cols{grid-template-columns:1fr 1fr}.cols.wide{grid-template-columns:1.25fr 1fr}.panel{padding:26px}.stick{position:sticky;top:32px;align-self:start}}
 @media(prefers-reduced-transparency:reduce),(prefers-contrast:more){.glass{background:var(--card)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border:1px solid var(--soft)}}
 @media(prefers-reduced-motion:reduce){*,::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){transition-duration:.01s!important;animation-duration:.01s!important}}
-
-/* ?thumb shows only the demo, for the pictures on the home page */
-.thumb .dock,.thumb main>:not(.demo),.thumb .demo>h2,.thumb .no-thumb{display:none!important}.thumb main{padding:30px;max-width:none}
-.thumb{--bg:var(--card)}.thumb .panel{background:none;border:0;border-radius:0;padding:0}.thumb .cols{gap:36px}

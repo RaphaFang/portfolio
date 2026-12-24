@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Diabetes prediction</title><script src="/shared/shell.js"></script><link rel="stylesheet" href="/shared/base.css">
-<style>#moves li,#cv li{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:8px 0}#cv .bar{grid-column:1/-1}.two{display:grid;gap:0 28px}@media(min-width:560px){.two{grid-template-columns:1fr 1fr}}form.panel{gap:14px}.thumb .cols{grid-template-columns:1fr 1fr}.thumb .two{grid-template-columns:1fr}.thumb details,.thumb label[for=Age]~*,.thumb .field:has(#Age){display:none}</style></head>
+<style>#moves li,#cv li{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:8px 0}#cv .bar{grid-column:1/-1}.two{display:grid;gap:0 28px}@media(min-width:560px){.two{grid-template-columns:1fr 1fr}}form.panel{gap:14px}</style></head>
 <body data-project="diabetes"><main>
 <header id="head"></header>
 <section class="demo"><h2>Try it</h2>
@@ -19,7 +19,7 @@
     <div class="field"><label for="Income">Household income, US dollars</label><select id="Income"><option value="1">Under 10,000</option><option value="2">10,000 to 15,000</option><option value="3">15,000 to 20,000</option><option value="4">20,000 to 25,000</option><option value="5">25,000 to 35,000</option><option value="6">35,000 to 50,000</option><option value="7" selected>50,000 to 75,000</option><option value="8">75,000 or more</option></select></div></div></details>
   </form>
   <div class="panel stick" aria-live="polite"><p class="soft">The model’s score for diabetes</p><p class="big" id="score">&nbsp;</p><div class="bar" aria-hidden="true"><i id="fill" style="width:0"></i></div>
-   <p id="say"></p><div class="no-thumb"><h3>What moved it most</h3><ul id="moves"></ul></div><p class="foot">This shows how a model works. It is not medical advice. Your answers are not stored.</p></div>
+   <p id="say"></p><div><h3>What moved it most</h3><ul id="moves"></ul></div><p class="foot">This shows how a model works. It is not medical advice. Your answers are not stored.</p></div>
  </div></section>
 <section><h2>How often is it right?</h2><div class="panel"><div class="stats" id="stats"></div><p>I kept 5,302 people out of the training and tested on them. Half of the people in this data had diabetes, far more than in a normal population. So the score is only fair for this data, and is too high for people in general.</p>
  <h3>Does a score of 70% mean 70%?</h3><p class="soft">Each dot is a group of people with a similar score. On the line, the score matches what really happened.</p><svg class="chart" id="calib" viewBox="0 -26 640 386" role="img" aria-label="Score against the share of people who really had diabetes. All ten groups lie close to the line."></svg></div></section>

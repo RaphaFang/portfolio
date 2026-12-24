@@ -25,7 +25,7 @@ One folder per project. The folder name is the project `id` in `site/projects.js
 </body></html>
 ```
 
-`page.js` fills the header and the bottom bar. `?thumb` shows only `.demo`; it is used for the home page pictures, so `.demo` should look good at 800 by 500.
+`page.js` fills the header and the bottom bar. The home page picture comes from `scripts/make_covers.py`: add a function there for a new project.
 
 ## Rules
 

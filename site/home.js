@@ -2,12 +2,11 @@
 const $=i=>document.getElementById(i),R=document.documentElement,{S,spring,bend,calm}=Glass;
 /* Project list, sorted two ways */
 const badge=p=>p.status=='new'?'<p class="eyebrow">New</p>':p.status=='soon'?'<p class="eyebrow soon">Coming soon</p>':'';
-const shot=p=>`<span class="shot"><img src="media/${p.id}-${R.dataset.theme}.webp" data-shot="${p.id}" alt="" width="1600" height="1000" loading="lazy"></span>`;
-document.addEventListener('theme',()=>document.querySelectorAll('[data-shot]').forEach(i=>i.src=`media/${i.dataset.shot}-${R.dataset.theme}.webp`));
+const cover=p=>`<figure class="cover">${covers[p.id][0]}<figcaption>${covers[p.id][1]}</figcaption></figure>`;
 const text=p=>`<div>${badge(p)}<h4>${p.name}</h4><p>${p.line}</p><p class="foot">${p.year}. ${p.tech.join(', ')}</p></div>`;
-const card=p=>p.status=='soon'?`<div class="card soon-card">${text(p)}</div>`:`<a class="card" href="/projects/${p.id}/">${shot(p)}${text(p)}</a>`;
+const card=p=>p.status=='soon'?`<div class="card soon-card">${text(p)}</div>`:`<a class="card" href="/projects/${p.id}/">${text(p)}${cover(p)}</a>`;
 const cards=()=>topics.map(t=>`<h3 class="sub">${t}</h3><div class="cards">${projects.filter(p=>p.topic==t).map(card).join('')}</div>`).join('');
-const row=p=>p.status=='soon'?`<div class="row off"><span></span>${text(p)}</div>`:`<a class="row" href="/projects/${p.id}/">${shot(p)}${text(p)}</a>`;
+const row=p=>p.status=='soon'?`<div class="row off"><span></span>${text(p)}</div>`:`<a class="row" href="/projects/${p.id}/">${cover(p)}${text(p)}</a>`;
 const techs=[['Python',['Python','pandas','scikit-learn','LightGBM']],['Backend and web',['FastAPI','JavaScript']],['Databases',['DuckDB','SQL','ClickHouse','Vector search']],['Streaming',['Kafka','Flink']],['Language models',['Language models']],['R and statistics',['R','Regression','Multivariate statistics']]];
 const show=by=>{document.querySelectorAll('[data-by]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.by==by));
  $('list').innerHTML=by=='topic'?cards():techs.map(([t,has])=>`<h3 class="sub">${t}</h3><div class="rows">${projects.filter(p=>p.tech.some(x=>has.includes(x))).map(row).join('')}</div>`).join('');

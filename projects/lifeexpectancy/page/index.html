@@ -12,7 +12,6 @@
 .rank button[aria-current=true] span:first-child{font-weight:600;color:var(--tint)}.rank .bar{grid-column:1/-1;height:6px}.rank .bar i{background:var(--c2)}
 .scroll{max-height:430px;overflow-y:auto;overscroll-behavior:contain;margin-inline:-4px;padding-inline:4px}
 @container(min-width:580px){.top{grid-template-columns:1fr 1.15fr}}
-.thumb .head h3{font-size:20px}
 </style></head>
 <body data-project="lifeexpectancy"><main>
 <header id="head"></header>
@@ -24,8 +23,8 @@
   <svg class="chart plot" id="plot" tabindex="0" role="slider" aria-label="Year on the chart"></svg>
   <p class="read num" id="read">&nbsp;</p>
   <div class="field"><label for="limit">Mark a year when its score is above<output id="o-limit"></output></label><input type="range" id="limit" min="2" max="10" step="0.5" value="3"><p class="foot" id="hint"></p></div>
-  <label class="switch no-thumb"><span>Include UN estimates and forecasts, 2020 to 2100</span><input type="checkbox" id="late"></label>
-  <details class="no-thumb"><summary>List the unusual years</summary><p id="list" class="num"></p></details>
+  <label class="switch"><span>Include UN estimates and forecasts, 2020 to 2100</span><input type="checkbox" id="late"></label>
+  <details><summary>List the unusual years</summary><p id="list" class="num"></p></details>
  </div></section>
 <section><h2>All countries</h2><p class="soft" id="sum">&nbsp;</p>
  <div class="cols"><div class="panel"><h3>Most unusual years</h3><p class="foot">Pick a country to see it in the chart.</p><ul class="rank scroll" id="rank" tabindex="-1"></ul></div>

@@ -1,6 +1,6 @@
 /* Taipei Day Trip. The part after # in the address picks the view, so the back button works. */
 {
-const API='/api/taipei/',$=id=>document.getElementById(id),view=$('view'),thumb=document.documentElement.classList.contains('thumb');
+const API='/api/taipei/',$=id=>document.getElementById(id),view=$('view');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const ntd=n=>'NT$'+Number(n).toLocaleString('en');
 const day=s=>new Date(s+'T00:00:00Z').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
@@ -49,7 +49,7 @@ async function list(my){
   if(my!=turn)return;
   view.innerHTML=`<div class="find"><input type="search" id="q" maxlength="60" placeholder="Search sights or stations" aria-label="Search sights or stations" value="${esc(find.keyword)}"><select id="cat" aria-label="Category"><option value="">All categories</option>${categories.map(c=>`<option${c.name==find.category?' selected':''}>${esc(c.name)}</option>`).join('')}</select></div>
 <div class="chips" role="group" aria-label="Metro station">${[{name:''},...stations].map(s=>`<button type="button" class="chip" data-s="${esc(s.name)}" aria-pressed="${s.name==find.station}">${esc(s.name||'All stations')}${s.sights?` <small>${s.sights}</small>`:''}</button>`).join('')}</div>
-<p class="foot no-thumb" id="found" role="status" style="padding-inline:4px"></p><ul class="sights" id="grid"></ul><button type="button" class="btn quiet no-thumb" id="more" style="justify-self:center;background:var(--card)" hidden>Show more</button>`;
+<p class="foot" id="found" role="status" style="padding-inline:4px"></p><ul class="sights" id="grid"></ul><button type="button" class="btn quiet" id="more" style="justify-self:center;background:var(--card)" hidden>Show more</button>`;
   let wait;
   $('q').oninput=e=>{find.keyword=e.target.value;clearTimeout(wait);wait=setTimeout(results,200)};
   $('cat').onchange=e=>{find.category=e.target.value;results()};
@@ -131,5 +131,5 @@ async function go(){
   first=false;
 }
 addEventListener('hashchange',go);go();
-if(!thumb)api('cart').then(count,()=>{});
+api('cart').then(count,()=>{});
 }

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Estimating body fat</title><script src="/shared/shell.js"></script><link rel="stylesheet" href="/shared/base.css">
-<style>.range{position:relative;height:38px}.range i{position:absolute;top:0;height:12px;border-radius:6px}.range .all{left:0;right:0;background:var(--well)}.range .span{background:color-mix(in srgb,var(--c1) 35%,transparent);transition:left .3s,width .3s}.range .dot{width:12px;margin-left:-6px;background:var(--c1);transition:left .3s}.range span{position:absolute;top:18px;font-size:13px;color:var(--soft)}.thumb .cols{grid-template-columns:1fr 1fr}</style></head>
+<style>.range{position:relative;height:38px}.range i{position:absolute;top:0;height:12px;border-radius:6px}.range .all{left:0;right:0;background:var(--well)}.range .span{background:color-mix(in srgb,var(--c1) 35%,transparent);transition:left .3s,width .3s}.range .dot{width:12px;margin-left:-6px;background:var(--c1);transition:left .3s}.range span{position:absolute;top:18px;font-size:13px;color:var(--soft)}</style></head>
 <body data-project="bodyfat"><main>
 <header id="head"></header>
 <section class="demo"><h2>Try it</h2>
@@ -11,7 +11,7 @@
    <div class="range" aria-hidden="true"><i class="all"></i><i class="span" id="span"></i><i class="dot" id="dot"></i><span style="left:0">0%</span><span style="right:0">60%</span></div>
    <p id="say"></p><p class="note" id="warn" hidden></p></div>
  </div></section>
-<section><h2>The formula</h2><div class="panel"><p class="soft no-thumb">This is the calculation with your numbers in it.</p><div class="tbl" id="sum"></div></div></section>
+<section><h2>The formula</h2><div class="panel"><p class="soft">This is the calculation with your numbers in it.</p><div class="tbl" id="sum"></div></div></section>
 <section><h2>How I built it</h2><div class="panel"><ul class="points">
  <li>I started with 436 people, 252 men and 184 women. A principal component plot and a t-test both showed that men and women needed separate formulas.</li>
  <li>The assignment allowed at most three tape measurements. I narrowed them down with variance inflation factors, lasso and stepwise regression.</li>

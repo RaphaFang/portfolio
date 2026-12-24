@@ -11,7 +11,8 @@
 - 首頁可以切換「依主題」或「依技術」排列。內容依使用者的履歷（2026-07-02 版）。
 - 主題有五類：LLM、Machine learning、Data engineering、Web applications、Statistics。在 `site/projects.js` 的 `topics`。
 - 視窗寬 960px 以上，左邊有固定的目錄。手機沒有。每一頁右上角可以切換亮暗，會記住選擇，沒選過就跟系統。兩者都在 `site/shared/shell.js`。
-- 首頁依主題排列時，一排一張寬卡片，圖在左、文字在右。
+- 首頁依主題排列時，一排一張寬卡片，文字在左、圖在右。
+- 卡片的圖在 `site/covers.js`，由 `scripts/make_covers.py` 用各專案的真實資料畫出來，一張圖只說一件事。
 - 用 Docker 打包，`docker-compose.yml` 有本機和伺服器兩種跑法，伺服器用 Caddy 處理 HTTPS。
 - 還沒有部署。目標網域是 `raphaelfang.com`（使用者已買）。這個 repo 是 private。
 
@@ -63,7 +64,8 @@
 ## 已知的問題
 
 - Taipei 有 8 個景點的照片只是附近、部分或替代的地方，頁面上都有註明。只有 Tittot Glass Art Museum 用了完全不同的地方（新竹的玻璃博物館）。
-- Taipei 的首頁縮圖是網頁截圖，裡面有三張 Wikimedia Commons 的照片，作者和授權也在圖上。
+- Taipei 的首頁圖片直接連到 Wikimedia Commons，作者和授權寫在圖下方。
+- Bitcoin 的首頁圖是 2026-12-24 的 15 分鐘價格，不是即時的。圖下方有寫日期。
 - 電腦和手機尺寸只在 Chrome 測過。Safari、Firefox、真的手機和螢幕閱讀器都還沒測。
 - 還沒確認德國的伺服器連得到 Binance。連不到時頁面會說明，圖停在最後的價格。
 - 只能跑一個 uvicorn worker，因為 DuckDB 檔一次只能有一個程式寫入。
@@ -88,6 +90,7 @@
 | 2026-12-23 | 每個專案一個完整頁面，不再用首頁展開的卡片 | 互動內容需要空間，也有自己的網址 |
 | 2026-12-23 | 刪掉 Stock Insights；Vocabulary trainer 和 Danish electricity trading 改成 Coming soon | 使用者決定 |
 | 2026-12-23 | Bitcoin 用一個 Python 程式做簡化版，不跑 Kafka、Flink、ClickHouse、Grafana | 原架構太重。頁面上有說明原本的架構 |
+| 2026-12-24 | 卡片不再用網頁截圖，改用一張圖只說一件事的簡圖；專案名稱放到最大，類別標題縮小 | 使用者覺得名稱不突出，截圖資訊太多 |
 | 2026-12-24 | 首頁一排一張寬卡片 | 使用者看過一排兩個和一排一個後選的 |
 | 2026-12-24 | 亮色改成米白色（底 `#eeebe3`、卡片 `#f6f5ee`） | 使用者給的截圖 |
 | 2026-12-24 | 加左側目錄，手機不顯示 | 使用者要求 |

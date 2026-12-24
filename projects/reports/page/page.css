@@ -54,4 +54,3 @@ section>p{max-width:42em}
  .find,.wide-gap>.panel,.steps li,.wide-gap>.say{animation:settle linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
  @keyframes settle{from{opacity:.25;transform:translateY(22px)}}
 }}
-.thumb .panel{gap:28px}

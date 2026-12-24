@@ -8,18 +8,17 @@
 .names{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:12px}.names button{min-height:44px;padding:0 14px;border-radius:14px;background:var(--well);font-size:15px}
 summary span{margin-left:auto;color:var(--ink);font-variant-numeric:tabular-nums}
 @media(max-width:480px){#table :is(th,td):nth-child(2){display:none}#table :is(th,td){padding-left:10px}#table :is(th,td):first-child{padding-left:0}.tests b{font-size:17px}}
-.thumb .panel{gap:14px}
 </style></head>
 <body data-project="genes"><main>
 <header id="head"></header>
 <section><h2>The question</h2><div class="panel"><p>A course data set holds gene activity from 286 people with breast cancer. In 69 of them the cancer later came back in the bones. In the other 217 it did not.</p><p>Genes work in groups. A gene set is a list of genes that do one job together, such as repairing DNA. We asked whether a whole set behaves differently in the two groups, and put the same question to two statistical tests.</p></div></section>
 <section class="demo"><h2>Try it</h2>
  <div class="panel">
-  <div class="pick"><select id="set" aria-label="Gene set"></select><p class="foot no-thumb" id="what"></p></div>
+  <div class="pick"><select id="set" aria-label="Gene set"></select><p class="foot" id="what"></p></div>
   <svg class="chart plot" id="plot" tabindex="0" role="slider" aria-label="Position in the ranked gene list"></svg>
-  <p class="read num foot no-thumb" id="read">&nbsp;</p>
+  <p class="read num foot" id="read">&nbsp;</p>
   <div class="tests" aria-live="polite"><div class="note"><span class="soft">Enrichment test (GSEA)</span><b id="g">&nbsp;</b><span class="num" id="gp"></span></div><div class="note"><span class="soft">Hotelling's T²</span><b id="t">&nbsp;</b><span class="num" id="tp"></span></div></div>
-  <p id="say">&nbsp;</p><p class="foot no-thumb" id="src"></p>
+  <p id="say">&nbsp;</p><p class="foot" id="src"></p>
  </div></section>
 <section><h2>How to read the chart</h2><div class="panel"><ul class="points">
  <li>All 12,643 genes stand in one line. Genes that were more active in the relapse group are on the left. Genes that were more active in the other group are on the right.</li>

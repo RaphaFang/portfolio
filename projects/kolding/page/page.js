@@ -1,5 +1,5 @@
 {
-const $=i=>document.getElementById(i),pc=(v,d=0)=>(v*100).toFixed(d)+'%',hh=h=>String(h).padStart(2,'0')+':00',thumb=document.documentElement.classList.contains('thumb');
+const $=i=>document.getElementById(i),pc=(v,d=0)=>(v*100).toFixed(d)+'%',hh=h=>String(h).padStart(2,'0')+':00';
 const kinds={weekday_regular:'Regular weekday',weekday_special:'Special weekday',weekend_regular:'Regular weekend',weekend_special:'Special weekend'},levels=['quieter half of all hours','busier than 50% of all hours','busier than 75% of all hours','busier than 90% of all hours'];
 const long=d=>new Date(d+'T12:00').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'}),down='The data is not available right now. Please try again in a moment.';
 const get=async u=>{const r=await fetch('/api/kolding/'+u);if(!r.ok)throw r.status;return r.json()};
@@ -10,7 +10,7 @@ const frame=(el,H,top,max,step,fmt)=>{const W=Math.max(260,el.clientWidth),L=36,
  for(let v=0;v<=max+1e-9;v+=step)s+=`<line class="grid" x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end">${fmt(v)}</text>`;
  for(let h=0;h<24;h+=W<520?6:3)s+=`<text x="${x(h)}" y="${H.h-2}" text-anchor="middle">${hh(h)}</text>`;return {W,L,R,x,y,s}};
 const path=(p,g)=>{let d='',on=false;p.forEach((v,h)=>{if(v==null){on=false;return}d+=(on?'L':'M')+g.x(h).toFixed(1)+' '+g.y(v).toFixed(1);on=true});return d};
-const draw=()=>{if(!day)return;const h=day.hours,el=$('plot'),tall=thumb?160:260,g=geo=frame(el,{h:tall,b:tall-42},8,.6,.2,v=>pc(v)),w=(g.W-g.L-g.R)/24;
+const draw=()=>{if(!day)return;const h=day.hours,el=$('plot'),tall=260,g=geo=frame(el,{h:tall,b:tall-42},8,.6,.2,v=>pc(v)),w=(g.W-g.L-g.R)/24;
  const band='M'+h.map(o=>g.x(o.hour)+' '+g.y(o.upper)).join('L')+'L'+[...h].reverse().map(o=>g.x(o.hour)+' '+g.y(o.lower)).join('L')+'Z';
  el.innerHTML=`<svg class="chart" viewBox="0 0 ${g.W} ${tall}" height="${tall}" aria-hidden="true">${g.s}<path class="band" d="${band}"/><path class="dash" d="${path(h.map(o=>o.mean),g)}"/><path class="l1" d="${path(h.map(o=>o.occupancy),g)}"/>${h.map(o=>o.stress==null?'':`<rect class="f1 s${o.stress}" x="${g.x(o.hour)-w/2+1}" y="${tall-34}" width="${w-2}" height="10" rx="3"/>`).join('')}<line class="now" y1="8" y2="${tall-42}"/>${h.filter(o=>o.unusual).map(o=>`<circle class="f2 ring" cx="${g.x(o.hour)}" cy="${g.y(o.occupancy)}" r="5.500"/>`).join('')}<circle class="f1 ring" id="dot" r="5.500"/></svg>`;
  mark(at);

@@ -7,7 +7,6 @@
 .say:empty{display:none}
 
 /* Search, chips and the grid */
-.thumb :is(.find input,.find select,.chip:not([aria-pressed=true])){background-color:var(--well)}
 .find{display:grid;gap:10px;grid-template-columns:1fr minmax(120px,210px)}
 .find input,.find select{background-color:var(--card)}
 .chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding:4px 16px}

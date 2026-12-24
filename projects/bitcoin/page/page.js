@@ -1,5 +1,5 @@
 {
-const $=id=>document.getElementById(id),SIZE=1e4,API='/api/bitcoin/',thumb=document.documentElement.classList.contains('thumb');
+const $=id=>document.getElementById(id),SIZE=1e4,API='/api/bitcoin/';
 const usd=(v,d=2)=>v==null?'–':'$'+v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
 const clock=(t,s=1)=>new Date(t).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',...(s?{second:'2-digit'}:{})});
 let minutes=15,rows=[],score=null,now={},picked=null,geo=null;
@@ -41,7 +41,7 @@ function read(){
 /* Chart */
 function ticks(a,b,n){const raw=(b-a)/n,p=10**Math.floor(Math.log10(raw)),s=[1,2,5,10].find(k=>k*p>=raw)*p,out=[];for(let v=Math.ceil(a/s)*s;v<=b;v+=s)out.push(v);return[out,s]}
 function draw(){
-  const svg=$('chart'),W=svg.clientWidth||svg.parentNode.clientWidth-40,H=thumb?250:W<500?240:300,L=60,R=10,T=8,B=26;
+  const svg=$('chart'),W=svg.clientWidth||svg.parentNode.clientWidth-40,H=W<500?240:300,L=60,R=10,T=8,B=26;
   svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
   if(!rows.length){svg.replaceChildren();geo=null;return}
   const t1=rows.at(-1)[0]+SIZE,t0=t1-minutes*6e4,vals=rows.map(r=>r[1]).filter(v=>v!=null);
@@ -57,7 +57,7 @@ function draw(){
 }
 /* How much the average really changed, next to the change the model guessed */
 function moves(){
-  const svg=$('moves'),W=svg.clientWidth,H=W<500?180:200,L=60,R=10,T=8,B=26;if(!W||thumb)return;
+  const svg=$('moves'),W=svg.clientWidth,H=W<500?180:200,L=60,R=10,T=8,B=26;if(!W)return;
   svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
   const r=rows.slice(-91),pts=[];
   for(let i=1;i<r.length;i++)if(r[i][0]==r[i-1][0]+SIZE&&r[i][1]!=null&&r[i-1][1]!=null&&r[i][2]!=null)pts.push([r[i][0],r[i][1]-r[i-1][1],r[i][2]-r[i-1][1]]);
@@ -125,8 +125,6 @@ document.querySelectorAll('#range button').forEach(b=>b.onclick=()=>{
 });
 new ResizeObserver(()=>{draw();moves()}).observe($('chart').parentNode);
 load();
-if(!thumb){
-  connect();
-  document.addEventListener('visibilitychange',()=>{if(document.hidden){clearTimeout(again);es?.close()}else connect()});
-}
+connect();
+document.addEventListener('visibilitychange',()=>{if(document.hidden){clearTimeout(again);es?.close()}else connect()});
 }

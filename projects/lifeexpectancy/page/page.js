@@ -18,8 +18,8 @@ const frame=(svg,h,years,top,ticks)=>{const w=Math.max(260,svg.clientWidth),L=26
  return{w,h,L,R,T,B,x,v,g,near:px=>Math.max(a,Math.min(b,Math.round(a+(px-L)/(w-L-R)*(b-a))))}};
 
 let F,G;
-const drawLine=()=>{const svg=$('plot'),thumb=document.documentElement.classList.contains('thumb');
- F=frame(svg,thumb?235:innerWidth<620?260:320,S.years,90,[0,20,40,60,80]);
+const drawLine=()=>{const svg=$('plot');
+ F=frame(svg,innerWidth<620?260:320,S.years,90,[0,20,40,60,80]);
  const at=i=>`${F.x(S.years[i]).toFixed(1)} ${F.v(S.values[i]).toFixed(1)}`,cut=S.years.indexOf(observed),n=S.years.length;
  const path=(a,b)=>'M'+Array.from({length:b-a+1},(_,i)=>at(a+i)).join('L');
  const r=S.unusual.length>60||F.w<480?3:4;

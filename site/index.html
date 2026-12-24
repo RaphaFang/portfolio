@@ -5,18 +5,20 @@
 <meta name="description" content="Si-Yu Fang, MSc Data Science student in Denmark. Data pipelines, backend systems and machine learning, with projects you can try in the browser.">
 <script src="/shared/shell.js"></script><link rel="stylesheet" href="/shared/base.css">
 <style>
-h3.sub{font-size:20px;padding:10px 4px 0}
+/* One order of importance: section, then the name of the project, then the rest */
+section>h2{font-size:32px;letter-spacing:-.022em}h3.sub{font-size:15px;color:var(--soft);padding:26px 4px 0}
 .cards{display:grid;gap:18px}
 .card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--edge);color:var(--ink);border-radius:28px;overflow:hidden;transition:transform .25s}a.card:active{transform:scale(.98)}
-.shot{display:block;aspect-ratio:16/10;overflow:hidden}.card .shot{-webkit-mask:linear-gradient(#000 84%,transparent);mask:linear-gradient(#000 84%,transparent)}.shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:0 0}
-.card>div{padding:12px 20px 22px;display:grid;gap:4px}.card h4,.row h4{margin:0;font-size:20px;line-height:1.3;font-weight:600;letter-spacing:-.01em}
-.soon-card{background:light-dark(#e8e5dc,#161618);color:var(--soft)}.soon-card h4{color:var(--soft)}
-.rows{background:var(--card);border:1px solid var(--edge);border-radius:28px;padding-inline:14px}.row{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center;padding:14px 0;color:var(--ink);border-bottom:1px solid var(--line)}.row:last-child{border:0}.row .shot{border-radius:12px;box-shadow:inset 0 0 0 1px var(--line)}.row h4{font-size:17px}.row.off,.row.off h4{color:var(--soft)}
+.card>div{padding:26px 24px 20px;display:grid;gap:10px;align-content:center}.card h4,.row h4{margin:0;font-size:28px;line-height:1.14;font-weight:700;letter-spacing:-.022em;text-wrap:balance}.card p:not(.eyebrow){color:var(--soft)}
+.cover{padding:0 24px 24px;display:grid;gap:14px;align-content:center}.cover figcaption{font-size:13px;line-height:1.4;color:var(--soft)}.cover svg{display:block;width:100%;height:auto;overflow:visible}.cover img{display:block;width:100%;height:auto;aspect-ratio:480/290;object-fit:cover;border-radius:16px}
+.cover .line{fill:none;stroke:var(--c1);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}.cover .area{fill:var(--c1);opacity:.14}.cover .mark{fill:var(--c2)}.cover .full,.cover .hot{fill:var(--c1)}.cover .grey{fill:light-dark(#d5d2c7,#434347)}.cover .thin{fill:none;stroke:var(--soft);stroke-width:1.5}.cover .ticks{stroke:var(--c2);stroke-width:1.2;opacity:.8}.cover .sheet{fill:light-dark(#fffefa,#2a2a2d);stroke:var(--line)}.cover .say{font-size:19px;fill:var(--soft)}.cover .big{font-size:40px;font-weight:700;letter-spacing:-.02em;fill:var(--ink)}
+.soon-card{background:light-dark(#e8e5dc,#161618);color:var(--soft)}.soon-card h4{color:var(--soft);font-size:22px}
+.rows{background:var(--card);border:1px solid var(--edge);border-radius:28px;padding-inline:14px}.row{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center;padding:14px 0;color:var(--ink);border-bottom:1px solid var(--line)}.row:last-child{border:0}.row .cover{padding:0}.row .cover figcaption{display:none}.row .cover img{border-radius:8px}.row .line{stroke-width:8}.row .mark{r:11px}.row h4{font-size:19px;letter-spacing:-.01em}.row p:not(.eyebrow){color:var(--soft);font-size:15px}.row.off,.row.off h4{color:var(--soft)}
 .when{display:grid;gap:2px}.cert{display:grid;gap:14px;align-items:center}.group>.cert{gap:14px 20px}.cert img{width:112px;height:auto;border-radius:14px}[data-theme=light] .cert img{mix-blend-mode:multiply}
 .lens{position:absolute;top:4px;left:0;height:54px;border-radius:27px;pointer-events:none}.lens i{position:absolute;inset:0;border-radius:27px;background:var(--pick);transition:transform var(--bounce-t) var(--bounce),background .2s}.lift .lens i{transform:scale(1.08,1.18);background:light-dark(rgb(255 255 255/.6),rgb(255 255 255/.16));box-shadow:0 6px 18px var(--shade),inset 0 1.5px 1px var(--rim),inset 0 -1.5px 1px var(--rim)}
 .tabs{touch-action:none;user-select:none;-webkit-user-select:none}.tabs button{touch-action:none}.tabs svg{pointer-events:none}
-.soon-card>div{padding-block:24px}
-@container(min-width:560px){a.card{display:grid;grid-template-columns:1.3fr 1fr;align-items:center}a.card>div{padding:24px 28px 24px 8px}}
+.soon-card>div{padding-block:24px}@container(min-width:560px){.soon-card>div{padding-inline:32px}}
+@container(min-width:560px){a.card{display:grid;grid-template-columns:1fr 1.15fr;min-height:300px}a.card>div{padding:28px 12px 28px 32px}.card .cover{padding:28px 32px 24px 20px}}
 @container(min-width:640px){.row{grid-template-columns:128px 1fr;gap:18px}.rows{padding-inline:20px}.when{grid-template-columns:230px 1fr;gap:20px}.cert{grid-template-columns:112px 1fr}}
 </style></head><body>
 <main id="main">
@@ -41,5 +43,5 @@ h3.sub{font-size:20px;padding:10px 4px 0}
  <button data-t="projects"><svg class="i"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M6.500 5h11M9 2h6"/></svg>Projects</button>
  <button data-t="experience"><svg class="i"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/></svg>Experience</button>
  <button data-t="education"><svg class="i"><path d="M2.500 9.500L12 5l9.500 4.500L12 14zM6.500 11.500V16c1.500 1.600 3.400 2.300 5.500 2.300s4-.7 5.500-2.300v-4.500M21.500 9.500V15"/></svg>Education</button></nav></div>
-<script src="projects.js"></script><script src="shared/glass.js"></script><script src="home.js"></script>
+<script src="projects.js"></script><script src="covers.js"></script><script src="shared/glass.js"></script><script src="home.js"></script>
 </body></html>

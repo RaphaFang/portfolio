@@ -8,20 +8,19 @@
 @media(max-width:560px){.read{min-height:4.5em}}.read b{font-weight:600}
 .key .range::before{opacity:.3}.key .usual::before{height:0;border-top:2px dashed var(--soft);border-radius:0;background:none;width:16px}
 .park{display:grid;grid-template-columns:1fr auto;gap:2px 14px;align-items:baseline}.park>:nth-child(even){text-align:right}.park .bar{grid-column:1/-1;margin:6px 0 2px}
-.thumb .panel{gap:12px}
 </style></head>
 <body data-project="kolding"><main>
 <header id="head"></header>
 <section class="demo"><h2>Pick a day</h2>
  <div class="panel">
-  <div class="pick"><button class="btn quiet step" id="prev" type="button" aria-label="Day before"><svg class="i"><path d="M15 5l-7 7 7 7"/></svg></button><input type="date" id="date" aria-label="Day"><button class="btn quiet step" id="next" type="button" aria-label="Day after"><svg class="i"><path d="M9 5l7 7-7 7"/></svg></button><button class="btn quiet no-thumb" id="odd" type="button">Next unusual day</button></div>
+  <div class="pick"><button class="btn quiet step" id="prev" type="button" aria-label="Day before"><svg class="i"><path d="M15 5l-7 7 7 7"/></svg></button><input type="date" id="date" aria-label="Day"><button class="btn quiet step" id="next" type="button" aria-label="Day after"><svg class="i"><path d="M9 5l7 7-7 7"/></svg></button><button class="btn quiet" id="odd" type="button">Next unusual day</button></div>
   <p class="soft" id="kind">&nbsp;</p>
   <div><h3>Simulated share of parking spaces in use</h3><p class="read num" id="read" aria-live="off">&nbsp;</p></div>
   <div class="plot" id="plot" tabindex="0" role="slider" aria-label="Hour of the day" aria-valuemin="0" aria-valuemax="23" aria-valuenow="0"></div>
   <div class="key"><span>This day</span><span class="usual">Usual</span><span class="range">Normal range</span><span style="--k:var(--c2)">Unusual hour</span></div>
   <div class="stats" id="stats"></div>
-  <details class="no-thumb"><summary>Show the numbers</summary><div class="tbl" id="table"></div></details>
-  <p class="note no-thumb">The hourly numbers are a simulation based on street traffic. Nobody counted the cars in the car parks hour by hour. The original also had an AI chat that ran on a local model. It is not part of this online version.</p>
+  <details><summary>Show the numbers</summary><div class="tbl" id="table"></div></details>
+  <p class="note">The hourly numbers are a simulation based on street traffic. Nobody counted the cars in the car parks hour by hour. The original also had an AI chat that ran on a local model. It is not part of this online version.</p>
  </div></section>
 <section><h2>What was really counted</h2><div class="panel"><div><h3>Cars and vans passing in at five sensor gates</h3><p class="soft num" id="carsay">&nbsp;</p></div><div id="cars"></div><p class="foot">These are measured counts for the same day. A gate can count the same car more than once, and passing a gate does not mean parking.</p></div></section>
 <section><h2>Every car park</h2><p class="foot" id="snap">&nbsp;</p>

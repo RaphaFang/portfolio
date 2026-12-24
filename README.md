@@ -22,7 +22,7 @@ python -m uvicorn app.main:app --reload --port 4173
 | `site/projects.js` | The list of projects: name, text, topic, technology, status. Edit this for most changes. |
 | `site/index.html`, `site/home.js` | Home page |
 | `site/shared/` | Look and controls shared by every page |
-| `site/media/` | Home page pictures, made by `scripts/make_thumbs.py` |
+| `site/covers.js` | Home page pictures, made by `scripts/make_covers.py` from the projects' own data |
 | `projects/<id>/` | One folder per project: page, API and data. See [`projects/README.md`](projects/README.md). |
 | `app/main.py` | Finds the project folders and serves everything |
 | `tests/` | Checks for the whole site. Each project folder has its own tests as well. |
@@ -39,10 +39,10 @@ python -m pytest
 
 ## Remake the home page pictures
 
-Start the site, then run this. It needs Google Chrome.
+Start the site, then run this. It draws them from the projects' own data.
 
 ```bash
-python scripts/make_thumbs.py
+python scripts/make_covers.py
 ```
 
 ## Put it online

@@ -38,8 +38,7 @@ def test_project_is_complete(client, p):
     for f in re.findall(r'(?:src|href)="([^"#:]+)"', page.text):
         url = f if f.startswith("/") else f"/projects/{p['id']}/{f}"
         assert client.get(url).status_code == 200, url
-    for mode in ("light", "dark"):
-        assert client.get(f"/media/{p['id']}-{mode}.webp").status_code == 200, mode
+    assert f'"{p["id"]}": [' in client.get("/covers.js").text
     if p.get("report"):
         r = client.get(f"/projects/{p['id']}/report.pdf")
         assert r.status_code == 200 and r.content[:4] == b"%PDF"
