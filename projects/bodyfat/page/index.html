@@ -4,6 +4,7 @@
 <style>.range{position:relative;height:38px}.range i{position:absolute;top:0;height:12px;border-radius:6px}.range .all{left:0;right:0;background:var(--well)}.range .span{background:color-mix(in srgb,var(--c1) 35%,transparent);transition:left .3s,width .3s}.range .dot{width:12px;margin-left:-6px;background:var(--c1);transition:left .3s}.range span{position:absolute;top:18px;font-size:13px;color:var(--soft)}</style></head>
 <body data-project="bodyfat"><main>
 <header id="head"></header>
+<section><h2>The full formula</h2><div class="panel"><div><h3>Men</h3><p class="formula" id="f-M">&nbsp;</p></div><div><h3>Women</h3><p class="formula" id="f-F">&nbsp;</p></div><p class="foot">The result is a percentage. Lengths are in centimetres and age is in years. This is all there is to the model.</p></div></section>
 <section class="demo"><h2>Try it</h2>
  <div class="cols wide">
   <form class="panel" id="form"><div class="seg" role="group" aria-label="Formula"><button type="button" data-sex="M" aria-pressed="true">Man</button><button type="button" data-sex="F" aria-pressed="false">Woman</button></div><div id="fields" style="display:grid;gap:14px"></div></form>
@@ -11,7 +12,7 @@
    <div class="range" aria-hidden="true"><i class="all"></i><i class="span" id="span"></i><i class="dot" id="dot"></i><span style="left:0">0%</span><span style="right:0">60%</span></div>
    <p id="say"></p><p class="note" id="warn" hidden></p></div>
  </div></section>
-<section><h2>The formula</h2><div class="panel"><p class="soft">This is the calculation with your numbers in it.</p><div class="tbl" id="sum"></div></div></section>
+<section><h2>Your numbers in the formula</h2><div class="panel"><p class="soft">This is the calculation with your numbers in it.</p><div class="tbl" id="sum"></div></div></section>
 <section><h2>How I built it</h2><div class="panel"><ul class="points">
  <li>The course provided the data: 436 people, 252 men and 184 women. A principal component plot and a t-test both showed that men and women needed separate formulas.</li>
  <li>The assignment allowed at most three tape measurements. I narrowed them down with variance inflation factors, lasso and stepwise regression.</li>

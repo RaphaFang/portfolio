@@ -8,7 +8,7 @@ Personal portfolio site with projects people can try in the browser. One FastAPI
 docker compose up --build
 ```
 
-Then open http://localhost:8000. This also starts the full TextTrace app, which is made with Streamlit and is a second, larger image (815 MB). To run only the site: `docker compose up -d app`. Without Docker:
+Then open http://localhost:8000. This also starts the full TextTrace app, which is made with Streamlit and is a second, larger image (573 MB). To run only the site: `docker compose up -d app`. Without Docker:
 
 ```bash
 pip install -r requirements.txt
@@ -54,7 +54,7 @@ python scripts/make_covers.py
 1. Point the DNS records of `raphaelfang.com` and `www.raphaelfang.com` to the server, and open ports 80 and 443.
 2. On the server, run `docker compose --profile web up -d --build`. Caddy gets the HTTPS certificate by itself.
 
-Bitcoin prices and demo orders are kept in the `data` volume and are deleted after 24 hours. Everything else is read-only. Run one copy of the app only, because a DuckDB file allows one writing process.
+Demo orders are kept in the `data` volume for 24 hours, and Bitcoin prices for about two weeks. Everything else is read-only. Run one copy of the app only, because a DuckDB file allows one writing process.
 
 ## Status and open questions
 

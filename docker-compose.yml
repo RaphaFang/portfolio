@@ -12,10 +12,10 @@ services:
     cap_drop: ["ALL"]
     security_opt: ["no-new-privileges:true"]
   # The full TextTrace app. It is made with Streamlit, which needs its own server, so it runs next to the site.
-  # To save about 400 MB of memory, start only the site with: docker compose up -d app
+  # To save about 250 MB of memory, start only the site with: docker compose up -d app
   texttrace:
     # My fork of the team's repo at one fixed commit. Its Dockerfile leaves out packages the app never loads.
-    build: https://github.com/RaphaFang/TextTrace.git#882fcc1e0736c7536ad50db27b3d849abc270635
+    build: https://github.com/RaphaFang/TextTrace.git#0dcc5f7b58cea446880f2154867fc7c5bc8cdb08
     command: ["streamlit", "run", "app.py", "--server.address=0.0.0.0", "--server.port=8501", "--server.headless=true", "--server.baseUrlPath=apps/texttrace", "--server.fileWatcherType=none", "--browser.gatherUsageStats=false", "--client.toolbarMode=viewer"]
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8501/apps/texttrace/_stcore/health', timeout=4)"]

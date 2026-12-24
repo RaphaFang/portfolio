@@ -4,6 +4,13 @@
 <style>#moves li,#cv li{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:8px 0}#cv .bar{grid-column:1/-1}.two{display:grid;gap:0 28px}@media(min-width:560px){.two{grid-template-columns:1fr 1fr}}form.panel{gap:14px}</style></head>
 <body data-project="diabetes"><main>
 <header id="head"></header>
+<section><h2>The full calculation</h2><div class="panel">
+ <p class="formula"><b>score</b> = 1 / (1 + e<sup>−s</sup>)<br><b>s</b> = start + tree<sub>1</sub>(answers) + tree<sub>2</sub>(answers) + … + tree<sub>200</sub>(answers)</p>
+ <p>This model is not one line with 21 weights. It is a sum of 200 small decision trees (gradient boosting). Each tree asks up to five questions and adds a small number. Every new tree was trained on the mistakes that were left, and only 5% of its correction is used. That 5% is already in the numbers here.</p>
+ <div><h3>With the answers in “Try it” below</h3><p class="formula num" id="sum">&nbsp;</p></div>
+ <svg class="chart" id="path" role="img" aria-label="The score after each of the 200 trees"></svg>
+ <div class="field"><label for="tree">Look inside one tree<output id="o-tree"></output></label><input type="range" id="tree" min="1" max="200" value="1"></div>
+ <ol class="points" id="asks" style="list-style:decimal;min-height:12.5em"></ol></div></section>
 <section class="demo"><h2>Try it</h2>
  <div class="cols wide">
   <form class="panel" id="form">

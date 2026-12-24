@@ -1,5 +1,5 @@
 /* Every project on the site. id = its folder in projects/.
-   status: '' | 'new' | 'soon'. course = the class at the University of Southern Denmark it was made for. topic and tech decide the two ways of listing them. */
+   status: '' | 'new' | 'soon'. course = the class at the University of Southern Denmark it was made for. topic and tech and year decide the three ways of listing them. */
 const topics=['LLM','Machine learning','Data engineering','Web applications','Statistics'];
 const projects=[
 {id:'reports',name:'Reading Danish annual reports',status:'new',date:'December 2026',year:'2026',role:'Solo project',topic:'LLM',tech:['Python','Language models','Vector search'],repo:'News-and-Market-Sentiment-Analytics',report:true,course:'News and Market Sentiment Analytics',
@@ -9,7 +9,7 @@ const projects=[
 {id:'diabetes',name:'Diabetes prediction',status:'',date:'October 2026',year:'2026',role:'Team of three. I did the modelling.',topic:'Machine learning',tech:['Python','scikit-learn'],repo:'sdu-ds-2026-fall/tree/main/AML/kaggle',course:'Applied Machine Learning',
  line:'First place in a small Kaggle competition. Answer the survey and see what the model says.'},
 {id:'bitcoin',name:'Bitcoin Insights',status:'',date:'August to October 2025',year:'2025',role:'Solo project',topic:'Data engineering',tech:['Kafka','Flink','ClickHouse','Python','FastAPI','DuckDB'],repo:'Crypto-Insights',
- line:'Live Bitcoin trades, combined into one average price every 10 seconds.'},
+ line:'Live Bitcoin prices, with an alert when a move is unusual.'},
 {id:'kolding',name:'Kolding Pulse',status:'',date:'May 2026',year:'2026',role:'Hackathon team. I worked on parking.',topic:'Data engineering',tech:['Python','FastAPI','DuckDB'],repo:'hackathon_2026',
  line:'What does a normal day of parking look like in Kolding, and which hours stand out? Built on simulated occupancy.'},
 {id:'taipei',name:'Taipei Day Trip',status:'',date:'June to July 2024',year:'2024',role:'Solo project, front end and back end',topic:'Web applications',tech:['Python','FastAPI','SQL','JavaScript'],repo:'Taipei-Day-Trip--DONE',
@@ -24,3 +24,12 @@ const projects=[
  line:'Forecasting prices and bidding in the Danish electricity market.'},
 {id:'vocabulary',name:'Vocabulary trainer',status:'soon',date:'In progress',year:'2026',role:'Personal tool',topic:'Web applications',tech:['Python','SQL','Vector search'],
  line:'Stores the words I am learning and decides when I should see each one again.'}];
+
+/* The three ways of listing: by topic, by technology and by year. The choice is shared by the home page and the list on the left. */
+const techs=[['Python',['Python','pandas','scikit-learn','LightGBM']],['Backend and web',['FastAPI','JavaScript']],['Databases',['DuckDB','SQL','ClickHouse','Vector search']],['Streaming',['Kafka','Flink']],['Language models',['Language models']],['R and statistics',['R','Regression','Multivariate statistics']]];
+const newest=p=>p.status=='soon'?0:Date.parse('1 '+p.date.split(' to ').at(-1));
+const groups=by=>by=='tech'?techs.map(([t,has])=>[t,projects.filter(p=>p.tech.some(x=>has.includes(x)))]):
+ by=='year'?[...new Set(projects.map(p=>p.year))].sort().reverse().map(y=>[y,projects.filter(p=>p.year==y).sort((a,b)=>newest(b)-newest(a))]):
+ topics.map(t=>[t,projects.filter(p=>p.topic==t)]);
+const order=()=>{try{const by=sessionStorage.by;return['tech','year'].includes(by)?by:'topic'}catch{return'topic'}};
+const setOrder=by=>{try{sessionStorage.by=by}catch{}document.dispatchEvent(new CustomEvent('order',{detail:by}))};

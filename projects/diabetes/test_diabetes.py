@@ -40,3 +40,16 @@ def test_bad_input(bad):
 
 def test_missing_answer():
     assert client.post("/predict", json={n: typical[n] for n in NAMES[1:]}).status_code == 422
+
+
+def test_the_shown_steps_add_up_to_the_score():
+    import math
+    from projects.diabetes.router import TREES
+    ill = typical | dict(HighBP=1, BMI=38, GenHlth=5)
+    for number in (1, 87, 200):
+        r = client.post("/predict", params={"tree": number}, json=ill).json()
+        s = r["steps"]
+        assert len(s["adds"]) == 200 and s["start"] + sum(s["adds"]) == pytest.approx(s["sum"], abs=.01)
+        assert 1 / (1 + math.exp(-s["sum"])) == pytest.approx(r["probability"], abs=1e-9)
+        assert 1 <= len(s["tree"]) <= TREES["depth"] and all((ill[q["name"]] > q["split"]) == q["above"] for q in s["tree"])
+    assert client.post("/predict", params={"tree": 201}, json=ill).status_code == 422
