@@ -32,7 +32,7 @@ One folder per project. The folder name is the project `id` in `site/projects.js
 ## Rules
 
 - Use the classes in `site/shared/base.css` (`panel`, `group`, `cols`, `stats`, `big`, `seg`, `field`, `switch`, `btn`, `note`, `tbl`, `svg.chart`, `key`). Add page CSS only for what is missing. No other CSS or JS libraries, no web fonts, no CDN.
-- Glass is only for the floating bar. No gradients, glows, emoji, coloured blocks or decorative icons. Colour means something: blue is interactive or the main series, orange the second series.
+- Glass is only for the floating bar. No gradients, glows, emoji, coloured blocks or decorative icons. Colour means something: white (black in the light theme) is interactive or the main series, red the second series.
 - Works at 375 px wide, in light and dark, with a keyboard, and with reduced motion. No sideways page scroll.
 - Plain, short English in the first person. Say what the thing does and what its limits are. No slogans and no em dashes.
 - Every figure comes from the source repository or report. Never invent a result, a role or a quote. If a demo is a lighter version of the original, say so on the page.

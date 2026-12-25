@@ -25,9 +25,9 @@ CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 OUT = ROOT / "site/share"
 
 # Runs in the home page, which has the pictures, the styles and the dots
-HOME = """(() => { document.documentElement.dataset.theme = 'light';
+HOME = """(() => { document.documentElement.dataset.theme = 'dark';
 document.head.insertAdjacentHTML('beforeend', `<style>body{padding:0!important;overflow:hidden}.side,.dock,.theme,.said,.shown,main>section{display:none!important}
-main{max-width:none;padding:56px 72px 0}.top{min-height:574px;height:574px;grid-template:'name' auto 'role' auto 'dots' minmax(0,1fr)/1fr}.top h1{font-size:124px}.top>.soft{font-size:30px}</style>`) })()"""
+main{max-width:none;padding:44px 72px 0}.top{min-height:566px;height:566px;grid-template:'name' auto 'role' auto 'dots' minmax(0,1fr)/1fr}.top h1{font-size:140px}.top>.soft{font-size:30px}.field-of-dots{width:760px}</style>`) })()"""
 CARD = """((p, picture) => { document.body.className = ''; document.body.innerHTML = `<style>body{padding:0!important;overflow:hidden}
 .it{width:1200px;height:630px;padding:0 72px;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}.it h1{font-size:62px;line-height:1.06;text-wrap:balance}
 .it p{font-size:27px;line-height:1.35;color:var(--soft);margin-top:22px}.it b{display:block;font-size:24px;margin-top:40px}.cover{padding:0}</style>
@@ -63,7 +63,7 @@ async def main():
                 (OUT / f"{name}.png").write_bytes(base64.b64decode(shot["data"]))
 
             await call("Emulation.setDeviceMetricsOverride", width=1200, height=630, deviceScaleFactor=1, mobile=False)
-            await call("Emulation.setEmulatedMedia", features=[{"name": "prefers-color-scheme", "value": "light"}])
+            await call("Emulation.setEmulatedMedia", features=[{"name": "prefers-color-scheme", "value": "dark"}])
             await call("Page.navigate", url=LOCAL + "/")
             await asyncio.sleep(1.5)
             projects = json.loads(await js("JSON.stringify(projects.filter(p => p.status != 'soon'))"))

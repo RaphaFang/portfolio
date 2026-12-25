@@ -192,9 +192,9 @@ covers = {
     "reports": [reports(), "A question, the answer, and the passage it came from."],
     "texttrace": [
         coloured,
-        "The start of a text by AI. Orange words sound like AI, blue words sound human.",
+        "The start of a text by AI. Red words sound like AI, grey words sound human.",
         rows_of_words,
-        "Each group of dots is a word in a text by AI. Orange sounds like AI, blue sounds human.",
+        "Each group of dots is a word in a text by AI. Red sounds like AI, the other thick groups sound human.",
     ],
     "diabetes": [
         diabetes(),
@@ -206,7 +206,7 @@ covers = {
     ],
     "kolding": [
         kolding(),
-        "Simulated parking on 10 April 2026. The band is a normal day, the orange dots are unusual hours.",
+        "Simulated parking on 10 April 2026. The band is a normal day, the red dots are unusual hours.",
     ],
     "taipei": [
         f'<img src="{photo["photo"]}" alt="" width="960" height="600" loading="lazy">',
@@ -224,7 +224,7 @@ covers = {
     ],
     "lifeexpectancy": [
         lifeexpectancy(),
-        "Finland since 1800. The orange dots are unusual years.",
+        "Finland since 1800. The red dots are unusual years.",
     ],
 }
 text = (
