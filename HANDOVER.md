@@ -111,13 +111,13 @@
 - 還沒確認德國的伺服器連得到 Binance。連不到時頁面會說明，圖停在最後的價格。
 - 只能跑一個 uvicorn worker，因為 DuckDB 檔一次只能有一個程式寫入。
 - 玻璃邊緣的折射效果只有 Chromium 瀏覽器有，其他瀏覽器只有模糊和亮邊。
-- `drafts/`、`media/`、`scripts/make_charts.py` 是舊版留下的，網站沒有用到。`drafts/` 裡的人名、專案和數字都是範例，不是真的。
-- 這個 repo 公開之前，先決定 `drafts/`、`HANDOVER.md`、`CLAUDE.md` 要不要一起公開。
+- 這個 repo 公開之前，先決定 `HANDOVER.md`、`CLAUDE.md` 要不要一起公開。舊的 `drafts/` 已刪除，但 git 歷史裡還在，裡面的人名和數字都是範例。
 
 ## 做過的決定
 
 | 日期 | 決定 | 原因 |
 | --- | --- | --- |
+| 2026-12-25 | 刪掉 `drafts/`、最外層的 `media/`、`scripts/make_charts.py`、`scripts/stock-diagram.html`，和四條已合併的分支（`interactive-site`、`finished-dashboard`、`short-readme`、`main-0svo46`） | 使用者同意。網站沒有用到。要找舊檔案，看 commit `8102956` |
 | 2026-12-25 | 加上自己的 404 頁 | 使用者同意。原本只顯示一行程式碼，`/projects/diabetes` 這種少了結尾 `/` 的網址也會打不開 |
 | 2026-12-25 | 全站改用 Inter，字型檔放在 repo 裡 | 使用者要好閱讀、能打包上雲端的字型。原本用系統字型，每台電腦看起來不一樣。實際頁面比過 Atkinson Hyperlegible Next（數字 0 有斜線，數字多的頁面看起來亂）、Source Sans 3（同樣字級看起來偏小）和 Inter |
 | 2026-12-25 | 第一屏的句子改成直列的清單，放在點的左邊，名字放大 | 使用者喜歡動畫，但覺得文字排列太簡單。比過三種：清單在左、清單在圖下面分三欄、名字佔滿整個寬度。清單在左時，滑鼠往下移就能連續看完每個圖 |
@@ -179,5 +179,5 @@
 ## 下一步
 
 1. 使用者看過每一頁，確認文字和角色描述。
-2. 回答上面的問題，特別是第 1、4、6 題。
+2. 回答上面的問題，特別是第 1 題。
 3. 租好伺服器後，照 `README.md` 的步驟部署到 `raphaelfang.com`。

@@ -31,7 +31,6 @@ python -m uvicorn app.main:app --reload --port 4173
 | `app/main.py` | Finds the project folders and serves everything |
 | `app/not_found.html` | The page people see at a wrong address |
 | `tests/` | Checks for the whole site. Each project folder has its own tests as well. |
-| `drafts/`, `media/`, `scripts/make_charts.py` | Earlier versions. Not part of the site. |
 
 `status` in `site/projects.js` is empty, `new` (small label) or `soon` (grey card without a link).
 
