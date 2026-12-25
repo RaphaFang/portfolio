@@ -1,3 +1,7 @@
+import json
+import pathlib
+import re
+
 import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
@@ -66,3 +70,32 @@ def test_bad_dates(params, status):
 
 def test_read_only():
     assert client.post("/day", params={"date": "2026-02-14"}).status_code == 405
+
+
+def test_full_dashboard_copy():
+    """The static copy of the original holds the same parking numbers as this page and loads nothing from other sites but photos."""
+    here = pathlib.Path(__file__).parent / "page/original"
+    days = json.loads((here / "data/days.json").read_text())
+    assert len(days) == 89
+    for date in ("2026-02-14", "2026-04-10"):
+        shown = next(t for t in days[date]["parking"]["data"] if t.get("name") == "Observed")["y"]
+        ours = [h["occupancy"] for h in day(date)["hours"]]
+        assert shown == pytest.approx(ours, abs=1e-3)
+    for f in here.glob("*.html"):
+        text = f.read_text()
+        assert not re.search(r'<(?:script|link|iframe)[^>]+(?:src|href)="https?:', text), f.name
+        for name in re.findall(r'(?:src|href)="((?!https?:|/|#|data:)[^"]+)"', text):
+            assert (here / name).exists(), (f.name, name)
+        assert "chat-toggle" not in text and "not an official site" in text
+
+
+def test_worked_example_on_the_page():
+    """Friday 10 April, 12:00: cars from the night plus 40% of the street vehicles of the last two hours."""
+    from projects.kolding.router import DB
+    with DB.cursor() as cur:
+        now, before = [cur.execute("select vehicles, occupancy from hours where date = '2026-04-10' and hour = ?", [h]).fetchone() for h in (12, 11)]
+    night, parked = int(.15 * 2723), .4 * (now[0] + before[0])
+    assert (night, round(now[0] + before[0]), round(parked), round(night + parked)) == (408, 1113, 445, 853)
+    assert (night + parked) / 2723 == pytest.approx(now[1]) and round(now[1] * 100) == 31
+    page = (pathlib.Path(__file__).parent / "page/index.html").read_text()
+    assert all(x in page for x in ("408 cars", "1,113 vehicles", "them, 445,", "853 cars in 2,723", "31%"))

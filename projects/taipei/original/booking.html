@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Taipei Day Trip</title>
+    <link rel="icon" href="/tdt/v1/static/css_js_folder/pic/favicon.ico" type="image/x-icon" />
+
+
+    <link rel="stylesheet" href="/tdt/v1/static/css_js_folder/css/attraction_style.css" />
+    <link rel="stylesheet" href="/tdt/v1/static/css_js_folder/css/signin_signout_section.css" />
+    <link rel="stylesheet" href="/tdt/v1/static/css_js_folder/css/booking_style.css" />
+
+    <script src="/tdt/v1/static/css_js_folder/js/pre_job.js" defer></script>
+    
+    <script src="/tdt/v1/static/css_js_folder/js/signin_signout_section_TESTING.js" defer></script>
+    <script src="/tdt/v1/static/css_js_folder/js/before_booking.js" defer></script>
+    <script src="/tdt/v1/static/css_js_folder/js/booking_after.js" defer></script>
+    <script src="/tdt/v1/static/css_js_folder/js/booking_payment.js" defer></script>
+    <script src="/tdt/v1/static/css_js_folder/js/history_order_before.js" defer></script>
+
+    
+  <link rel="stylesheet" href="/shared/fonts.css"><style>.copy-note{position:relative;z-index:30;background:#448899;color:#fff;font:500 14px/1.45 Inter,system-ui,sans-serif;padding:10px 20px;text-align:center}.copy-note a{color:#fff;text-decoration:underline;white-space:nowrap}
+.nav-bar{position:sticky!important;top:0;z-index:20}.without-nav-bar{margin-top:0!important;padding-top:0!important}.demo-text{font:400 15px/1.5 Inter,system-ui,sans-serif;color:#666;margin:4px 0 14px}
+.photo-by{font:400 13px/1.5 Inter,system-ui,sans-serif;color:#666;margin:14px 0}.photo-by a,.foot a{color:inherit;text-decoration:underline}.copy-note a,.photo-by a,.foot a{font-size:inherit!important;font-weight:inherit}.photo-by{padding:0 10px}.tpfield{color:#666;font-size:15px;line-height:38px;background:#f5f5f5}</style></head>
+  <body><div class="copy-note">The original interface from 2024, in English and with new photos. Demo only: nothing is booked or paid. <a href="/projects/taipei/">Back to the project page</a></div>
+    <div class="content">
+      <div id="overlay" hidden onclick="cancelFormDisplay()"></div><div hidden class="signin-form-div" id="signin-form-div" style="min-height:0;padding-bottom:22px">
+ <p class="form-text">User Sign-in</p>
+ <button class="log-img-button" id="log-in-img-button" onclick="cancelFormDisplay()"><img src="/tdt/v1/static/css_js_folder/pic/X.png" alt="Close" /></button>
+ <form id="signin-form" action="javascript:void(0);" onsubmit="submitSigninForm()">
+  <p class="demo-text">The original had accounts with email and Google sign-in. Here one button signs you in as a demo visitor, so you do not enter any personal data.</p>
+  <div class="form-group-last"><button type="submit">Continue as demo visitor</button></div>
+  <div hidden class="error-catcher" id="error-catcher"></div>
+ </form>
+</div>
+
+      <div class="nav-bar">
+        <div class="second-nav-bar">
+          <p class="title" id="title">Taipei Day Trip</p>
+          <div class="btn-container">
+            <div class="firstbtn">
+              <a class="first-bar-btn" id="bookingGet" onclick="stateCheckBeforeBooking()">Booking</a>
+            </div>
+            <div class="firstbtn">
+              <a class="first-bar-btn" id="bookingGetAll" onclick="redirectBookingHistory()">Orders</a>
+            </div>
+            <div class="secondbtn" id="secondbtn">
+              <a class="second-bar-btn" id="login-btn" onclick=" displaySignIn()"></a>
+              <a class="second-bar-btn" id="logout-btn" onclick="userSignOut()" hidden></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="without-nav-bar">
+        
+        <div class="discribe-block-div">
+          <div class="describe-block describe-block-c1" id="describe-block">
+            <div class="wel-booking">
+              <p class="wel-booking-p" id="wel-booking-p">Hello, &nbsp;&nbsp;&nbsp;&nbsp, the itinerary to be booked is as follows:</p>
+            </div>
+            <div hidden id="prevent-null">
+              <p class="prevent-null-p" id="prevent-null-p"></p>
+            </div>
+            <div hidden class="first-block" id="first-block">
+              <div class="book-pic-div" id="book-info-div-pic"></div>
+              <div class="book-info" id="book-info-div">
+                <p class="book-info-title">Taipei Day Trip</p>
+                <p class="book-info-text"><span class="custom-bold">Date:</span></p>
+                <p class="book-info-text"><span class="custom-bold">Time:</span></p>
+                <p class="book-info-text"><span class="custom-bold">Cost:</span></p>
+                <p class="book-info-text"><span class="custom-bold">Location:</span></p>
+              </div>
+              <div class="delete-pic-div">
+                <img class="delete-pic" src="/tdt/v1/static/css_js_folder/pic/delete.png" alt="delete-pic" onclick="bookingDelete()" />
+              </div>
+            </div>
+          </div>
+        </div>
+        <div id="type-1-footer"></div>
+
+        <div hidden id="detect-display">
+          <div class="divider-div">
+            <div class="divider"></div>
+          </div>
+          
+          <div class="discribe-block-div">
+            <div class="describe-block describe-block-c1" id="describe-block">
+              <div class="second-block-input-div">
+                <p class="second-block-input-title">Your contact information</p>
+                <div class="info-div-for-booking">
+                  <label class="book-personal-label">Name:</label>
+                  <input class="book-personal-info-place" id="book-personal-info-place-name" type="text" value="Demo visitor" readonly />
+                </div>
+                <div class="info-div-for-booking">
+                  <label class="book-personal-label">Email:</label>
+                  <input class="book-personal-info-place" id="book-personal-info-place-email" type="email" value="demo@example.com" readonly />
+                </div>
+                <div class="info-div-for-booking">
+                  <label class="book-personal-label">Phone:</label>
+                  <input class="book-personal-info-place" id="book-personal-info-place-tel" type="tel" value="0900 000 000" readonly />
+                </div>
+                <div class="second-last-text">
+                  <p class="second-last-text-p">
+                    Please keep your mobile phone accessible and arrive on time.<br />The tour guide will contact you by mobile phone, so please make
+                    sure to provide the correct contact information.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="divider-div">
+            <div class="divider"></div>
+          </div>
+          
+
+          <div class="discribe-block-div">
+            <div class="describe-block describe-block-c1" id="describe-block">
+              <form id="card-form">
+                <div class="third-block-input-div">
+                  <p class="second-block-input-title">Credit card payment</p>
+                  <style>
+                    .tpfield {
+                      height: 38px;
+                      width: 220px;
+                      border: 1px solid rgba(204, 204, 204, 1);
+                      border-radius: 5px;
+                      margin: 5px 0;
+                      padding-left: 15px;
+                    }
+                  </style>
+                  <div class="info-div-for-booking">
+                    <label class="book-personal-label">Number :</label>
+                    <div class="tpfield" id="card-number">Test card, already filled in</div>
+                  </div>
+                  <div class="info-div-for-booking">
+                    <label class="book-personal-label">Expire :</label>
+                    <div class="tpfield" id="card-expiration-date">12 / 34</div>
+                  </div>
+                  <div class="info-div-for-booking">
+                    <label class="book-personal-label">CCV :</label>
+                    <div class="tpfield" id="card-ccv">123</div>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <div class="divider-div">
+            <div class="divider"></div>
+          </div>
+          <div class="discribe-block-div">
+            <div class="final-div">
+              <p id="finalPrice">Total price : &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; NTD</p>
+              <button id="submit-button" type="button">Confirm and pay</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div id="type-2-footer"></div>
+  </body>
+</html>

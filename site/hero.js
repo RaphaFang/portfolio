@@ -35,7 +35,7 @@
       out = [];
     c.width = VW;
     c.height = VH;
-    q.font = "700 104px -apple-system,system-ui,sans-serif";
+    q.font = "700 98px Inter,system-ui,sans-serif";
     q.fillText(text, 282, 182);
     const px = q.getImageData(0, 0, VW, VH).data;
     for(let y=0;y<VH;y+=5)
@@ -290,7 +290,10 @@
   paint();
   show(now);
   let size = "";
-  new ResizeObserver(() => {
+  // One picture has a word in it, so its letters must be there before the dots are measured
+  const letters = document.fonts.load("700 98px Inter", "Yes").catch(() => {});
+  new ResizeObserver(async () => {
+    await letters;
     const s = canvas.clientWidth + "x" + canvas.clientHeight;
     if (s != size) {
       size = s;

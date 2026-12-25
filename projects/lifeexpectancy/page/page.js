@@ -1,6 +1,6 @@
 {
 const $=i=>document.getElementById(i),api='/api/lifeexpectancy/',sorry='The data is not available right now. Please try again in a moment.';
-const state={country:'fin',kind:'short',limit:3,late:false,year:null};
+const state={country:'dnk',kind:'short',limit:3,late:false,year:null};
 let S,Y,observed=2019,run=0,wait;
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
 const get=async u=>{const r=await fetch(api+u);if(!r.ok)throw new Error(r.status);return r.json()};
@@ -60,11 +60,11 @@ const loadAll=async()=>{const me=++runAll;try{const [rank,years]=await Promise.a
   current();drawYears()}catch{if(me==runAll)$('sum').textContent=sorry}};
 const load=()=>{loadCountry();loadAll()};
 
-const hint=()=>{$('o-limit').textContent=state.limit;$('limit').setAttribute('aria-valuetext',state.limit);$('hint').textContent=state.limit==3?'3 is the limit used in the report.':state.limit<3?'Below 3, more ordinary years are marked too.':'Above 3, only the most extreme years are left.'};
+const hint=()=>{$('kind').textContent=state.kind=='short'?'Compares each year with the year before. It finds sudden jumps and drops.':'Compares each year with the moving average of the last ten years. It finds a country that has left its own trend.';$('o-limit').textContent=state.limit;$('limit').setAttribute('aria-valuetext',state.limit);$('hint').textContent=state.limit==3?'3 is the limit used in the report.':state.limit<3?'Below 3, more ordinary years are marked too.':'Above 3, only the most extreme years are left.'};
 const pick=id=>{state.country=id;state.year=null;$('country').value=id;loadCountry()};
 $('country').onchange=e=>pick(e.target.value);
 $('rank').onclick=e=>{const b=e.target.closest('button');if(!b)return;pick(b.dataset.id);$('plot').closest('section').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
-document.querySelectorAll('[data-kind]').forEach(b=>b.onclick=()=>{state.kind=b.dataset.kind;state.year=null;document.querySelectorAll('[data-kind]').forEach(x=>x.setAttribute('aria-pressed',x==b));load()});
+document.querySelectorAll('[data-kind]').forEach(b=>b.onclick=()=>{state.kind=b.dataset.kind;state.year=null;document.querySelectorAll('[data-kind]').forEach(x=>x.setAttribute('aria-pressed',x==b));hint();load()});
 $('limit').oninput=e=>{state.limit=+e.target.value;hint();clearTimeout(wait);wait=setTimeout(load,90)};
 $('late').onchange=e=>{state.late=e.target.checked;load()};
 const px=(e,svg,f)=>f.near((e.clientX-svg.getBoundingClientRect().left)*f.w/svg.getBoundingClientRect().width);

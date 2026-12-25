@@ -1,24 +1,20 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Taipei Day Trip</title><!-- share --><meta name="description" content="Browse sights in Taipei by metro station, book a trip and check out."><meta property="og:type" content="website"><meta property="og:url" content="https://raphaelfang.com/projects/taipei/"><meta property="og:title" content="Taipei Day Trip · Si-Yu Fang"><meta property="og:description" content="Browse sights in Taipei by metro station, book a trip and check out."><meta property="og:image" content="https://raphaelfang.com/share/taipei.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><!-- /share --><script src="/shared/shell.js"></script><link rel="stylesheet" href="/shared/base.css"><link rel="stylesheet" href="page.css"></head>
+<title>Taipei Day Trip</title><!-- share --><meta name="description" content="Browse sights in Taipei by metro station, book a trip and check out."><meta property="og:type" content="website"><meta property="og:url" content="https://raphaelfang.com/projects/taipei/"><meta property="og:title" content="Taipei Day Trip · Si-Yu Fang"><meta property="og:description" content="Browse sights in Taipei by metro station, book a trip and check out."><meta property="og:image" content="https://raphaelfang.com/share/taipei.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><!-- /share --><script src="/shared/shell.js"></script><link rel="stylesheet" href="/shared/base.css"></head>
 <body data-project="taipei"><main>
 <header id="head"></header>
-<section class="demo" id="app"><h2>Try it</h2>
-<nav class="seg on-bg" aria-label="Taipei Day Trip" id="nav"><a href="#/">Sights</a><a href="#/cart">Cart<span id="count"></span></a><a href="#/orders">Orders</a></nav>
-<div id="view"><p class="soft">Loading sights…</p></div>
-<p id="say" class="say" role="status"></p>
-<noscript><p>This demo needs JavaScript.</p></noscript>
-</section>
-<section><h2>The original project</h2>
+<section class="demo"><h2>Try the site</h2>
+<a class="leave" href="/tdt/v1/"><img src="full.webp" width="1600" height="1000" alt="The home page of Taipei Day Trip"><span><b>Open Taipei Day Trip</b><span class="foot">Find a sight, sign in with one click, book a trip and check out</span></span><svg class="i"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></section>
+<section><h2>What I built</h2>
 <div class="panel"><p>I built Taipei Day Trip alone between June and July 2024. Visitors browsed sights along the metro lines, signed in, filled a cart and paid by card. I wrote the front end and the back end, and ran it on AWS.</p>
 <ul class="points"><li>FastAPI with asynchronous MySQL, using connection pools</li><li>Redis for the cart, with items that expire on their own</li><li>Email sign-in with a JSON Web Token in a cookie, and Google sign-in</li><li>Card payment through TapPay</li><li>Plain JavaScript, HTML and CSS, without a framework</li><li>Docker, and GitHub Actions to deploy each change</li></ul></div></section>
-<section><h2>What is different here</h2>
+<section><h2>What is different in this version</h2>
 <ul class="group">
-<li><h3>Demo mode</h3><p class="soft">There is no sign-in and no payment, and it asks for no personal data. A random cookie links you to your cart and orders. They stop working after 24 hours.</p></li>
-<li><h3>Smaller storage</h3><p class="soft">Sights are in a DuckDB file, and carts and orders are in SQLite, in place of MySQL and Redis. The API is still FastAPI, and I rewrote it for this page.</p></li>
+<li><h3>Same pages, demo account</h3><p class="soft">The pages are the ones from 2024. One click signs you in as a demo visitor, and paying charges nothing. It asks for no personal data. A random cookie links you to your bookings, and they are deleted after 24 hours.</p></li>
+<li><h3>Smaller storage</h3><p class="soft">Sights are in a DuckDB file and bookings are in SQLite, in place of MySQL and Redis. The API is still FastAPI, with the same addresses, and I rewrote it for this version.</p></li>
 <li><h3>In English</h3><p class="soft">The 58 sights came from Taipei's tourism data, in Chinese. The texts here are shorter English translations. They describe the sights as they were in that data, so check opening times before you go.</p></li>
-<li><h3>New photos</h3><p class="soft">The photo links of the original no longer work. The photos now come from Wikimedia Commons, with the author and licence next to each one. Where I found no photo of the sight itself, the page says what the photo shows.</p></li>
+<li><h3>New photos</h3><p class="soft">The photo links of the original no longer work. The photos now come from Wikimedia Commons, and <a href="/tdt/v1/photos">every author and licence is listed</a>.</p></li>
 </ul></section>
 </main>
-<script src="/projects.js"></script><script src="/shared/glass.js"></script><script src="/shared/page.js"></script><script src="page.js"></script>
+<script src="/projects.js"></script><script src="/shared/glass.js"></script><script src="/shared/page.js"></script>
 </body></html>

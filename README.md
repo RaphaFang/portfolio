@@ -8,7 +8,7 @@ Personal portfolio site with projects people can try in the browser. One FastAPI
 docker compose up --build
 ```
 
-Then open http://localhost:8000. Without Docker:
+Then open http://localhost:8000. This also starts the full TextTrace app, which is made with Streamlit and is a second, larger image (573 MB). To run only the site: `docker compose up -d app`. Without Docker:
 
 ```bash
 pip install -r requirements.txt
@@ -27,7 +27,9 @@ python -m uvicorn app.main:app --reload --port 4173
 | `site/shared/` | Look and controls shared by every page |
 | `site/covers.js` | Home page pictures, made by `scripts/make_covers.py` from the projects' own data |
 | `projects/<id>/` | One folder per project: page, API and data. See [`projects/README.md`](projects/README.md). |
+| `projects/<id>/build_original.py` | Makes the full original pages of Taipei and Kolding from their sources |
 | `app/main.py` | Finds the project folders and serves everything |
+| `app/not_found.html` | The page people see at a wrong address |
 | `tests/` | Checks for the whole site. Each project folder has its own tests as well. |
 | `drafts/`, `media/`, `scripts/make_charts.py` | Earlier versions. Not part of the site. |
 
@@ -53,7 +55,7 @@ python scripts/make_covers.py
 1. Point the DNS records of `raphaelfang.com` and `www.raphaelfang.com` to the server, and open ports 80 and 443.
 2. On the server, run `docker compose --profile web up -d --build`. Caddy gets the HTTPS certificate by itself.
 
-Bitcoin prices and demo orders are kept in the `data` volume and are deleted after 24 hours. Everything else is read-only. Run one copy of the app only, because a DuckDB file allows one writing process.
+Demo orders are kept in the `data` volume for 24 hours, and Bitcoin prices for about two weeks. Everything else is read-only. Run one copy of the app only, because a DuckDB file allows one writing process.
 
 ## Status and open questions
 

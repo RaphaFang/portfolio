@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Kolding Pulse</title><!-- share --><meta name="description" content="What does a normal day of parking look like in Kolding, and which hours stand out? Built on simulated occupancy."><meta property="og:type" content="website"><meta property="og:url" content="https://raphaelfang.com/projects/kolding/"><meta property="og:title" content="Kolding Pulse · Si-Yu Fang"><meta property="og:description" content="What does a normal day of parking look like in Kolding, and which hours stand out? Built on simulated occupancy."><meta property="og:image" content="https://raphaelfang.com/share/kolding.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><!-- /share --><script src="/shared/shell.js"></script><link rel="stylesheet" href="/shared/base.css">
+<title>Kolding Pulse</title><!-- share --><meta name="description" content="A dashboard about the city centre of Kolding: who is there, how long they stay and how full the car parks may be."><meta property="og:type" content="website"><meta property="og:url" content="https://raphaelfang.com/projects/kolding/"><meta property="og:title" content="Kolding Pulse · Si-Yu Fang"><meta property="og:description" content="A dashboard about the city centre of Kolding: who is there, how long they stay and how full the car parks may be."><meta property="og:image" content="https://raphaelfang.com/share/kolding.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><!-- /share --><script src="/shared/shell.js"></script><link rel="stylesheet" href="/shared/base.css">
 <style>
 .pick{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.pick input{width:auto;flex:1 1 150px;max-width:220px}.pick .step{width:44px;padding:0}
 .plot{touch-action:pan-y;cursor:crosshair;border-radius:12px}.plot .band{fill:var(--c1);opacity:.16}.plot .dash{stroke:var(--soft);stroke-width:1.5;stroke-dasharray:4 4;fill:none}.plot .now{stroke:var(--ink);stroke-width:1}.plot .ring{stroke:var(--card);stroke-width:2}
@@ -11,7 +11,9 @@
 </style></head>
 <body data-project="kolding"><main>
 <header id="head"></header>
-<section class="demo"><h2>Pick a day</h2>
+<section><h2>The project</h2><p>Kolding Pulse was made by a team at a hackathon for the municipality of Kolding. It puts street sensors, events, car parks and population figures together in one place. The dashboard shows how people move through the centre, how long they stay, and a forecast of arrivals.</p></section>
+<section><h2>My part</h2><p>I worked mainly on parking: what does a normal day look like, and which hours stand out? Nobody had counted the cars hour by hour, so I simulated how full the car parks were. Then I worked out the normal range for each kind of day and the stress levels.</p></section>
+<section class="demo"><h2>A glimpse of the parking simulation</h2>
  <div class="panel">
   <div class="pick"><button class="btn quiet step" id="prev" type="button" aria-label="Day before"><svg class="i"><path d="M15 5l-7 7 7 7"/></svg></button><input type="date" id="date" aria-label="Day"><button class="btn quiet step" id="next" type="button" aria-label="Day after"><svg class="i"><path d="M9 5l7 7-7 7"/></svg></button><button class="btn quiet" id="odd" type="button">Next unusual day</button></div>
   <p class="soft" id="kind">&nbsp;</p>
@@ -22,10 +24,18 @@
   <details><summary>Show the numbers</summary><div class="tbl" id="table"></div></details>
   <p class="note">The hourly numbers are a simulation based on street traffic. Nobody counted the cars in the car parks hour by hour. The original also had an AI chat that ran on a local model. It is not part of this online version.</p>
  </div></section>
+<section><h2>The real project</h2><a class="leave" href="original/index.html"><img src="full.webp" width="1600" height="1000" alt="The overview page of the full Kolding Pulse dashboard" loading="lazy"><span><b>Open the full dashboard</b><span class="foot">Five pages by the whole team, on people, places, parking and forecasts</span></span><svg class="i"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><p class="foot">Photo of the castle: <a href="https://commons.wikimedia.org/wiki/File:Kolding_-_Koldinghus3.JPG">Hubertus</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a>, Wikimedia Commons</p></section>
+<section><h2>How I simulated a parking day</h2><div class="panel">
+ <p>We had no record of how full the car parks were through the day, only one reading from one evening. So I combined what we did have, street sensors and the number of spaces, with three assumptions.</p>
+ <div class="tbl"><table><thead><tr><th>What goes in</th><th>Value</th><th>Source</th></tr></thead><tbody>
+ <tr><td>Parking spaces within 700 m of the centre</td><td>2,723</td><td>List of car parks</td></tr>
+ <tr><td>Vehicles on the street, for every hour</td><td>varies</td><td>Estimated from a sensor</td></tr>
+ <tr><td>Spaces taken overnight</td><td>15%</td><td>My assumption</td></tr>
+ <tr><td>Street vehicles that go on to park</td><td>40%</td><td>My assumption</td></tr>
+ <tr><td>How long they stay, by kind of day</td><td>2, 4 or 6 hours</td><td>My assumption</td></tr></tbody></table></div>
+ <p>Take Friday 10 April at 12:00. 408 cars are there from the night. About 1,113 vehicles were on the street in the last two hours, and 40% of them, 445, parked. That is 853 cars in 2,723 spaces, or 31%.</p>
+ <p>I did not choose the busy hours. They follow from the sensor. With real readings from a few weeks, the first step would be to replace the three assumptions with measured values.</p></div></section>
 <section><h2>What was really counted</h2><div class="panel"><div><h3>Cars and vans passing in at five sensor gates</h3><p class="soft num" id="carsay">&nbsp;</p></div><div id="cars"></div><p class="foot">These are measured counts for the same day. A gate can count the same car more than once, and passing a gate does not mean parking.</p></div></section>
-<section><h2>Every car park</h2><p class="foot" id="snap">&nbsp;</p>
- <div class="seg" role="group" aria-label="Order"><button type="button" data-sort="near" aria-pressed="true">Closest</button><button type="button" data-sort="full" aria-pressed="false">Fullest</button><button type="button" data-sort="big" aria-pressed="false">Largest</button></div>
- <ul class="group" id="parks"></ul><button class="btn quiet" id="more" type="button" style="background:var(--card);justify-self:start" hidden></button></section>
 <section><h2>What counts as normal</h2><div class="panel">
  <p>A Saturday in the school holidays should not be compared with a plain Tuesday. So I split the days into four kinds and gave each kind its own normal day.</p>
  <div class="tbl" id="groups"></div>
@@ -33,11 +43,12 @@
   <li>For every hour I take the average of all days of that kind. The normal range is that average plus or minus two standard deviations.</li>
   <li>An hour outside the range is marked as unusual. The original chart showed the range. The marks are new in this version.</li>
   <li>The strip under the chart shows stress. It has four steps, split at the levels that 50%, 75% and 90% of all hours stay below.</li></ul></div></section>
-<section><h2>Who did what</h2><div class="cols"><div class="panel"><h3>My part</h3><p>I worked mainly on parking: the simulation, the normal range for each kind of day and the stress levels.</p></div><div class="panel"><h3>The team</h3><p>The full dashboard was made at a hackathon for the municipality of Kolding. It also covered movement in the city, how long people stay, events, opening hours and a forecast of arrivals.</p></div></div></section>
+<section><h2>Every car park</h2><p class="foot" id="snap">&nbsp;</p>
+ <div class="seg" role="group" aria-label="Order"><button type="button" data-sort="near" aria-pressed="true">Closest</button><button type="button" data-sort="full" aria-pressed="false">Fullest</button><button type="button" data-sort="big" aria-pressed="false">Largest</button></div>
+ <ul class="group" id="parks"></ul><button class="btn quiet" id="more" type="button" style="background:var(--card);justify-self:start" hidden></button></section>
 <section><h2>Limits</h2><div class="panel"><ul class="points">
- <li>The simulation follows a simple rule. Every day starts 15% full. Then 40% of the estimated vehicles from the last few hours count as parked, for 2 to 6 hours depending on the kind of day.</li>
  <li>I estimated the vehicles from one sensor zone. For cars, vans and light vehicles I divided the total time spent in the zone by the shortest visit in that hour. One very short visit makes the estimate too high. It averages about 170 an hour, while the gates counted about 22 cars and vans.</li>
- <li>The 15%, the 40% and the hours of stay are assumptions. I did not fit them to real parking data.</li>
+ <li>The three assumptions were not fitted to real parking data.</li>
  <li>I trust the night hours least. Each day starts again at 15%, and on 10 of the 89 days the simulation is fullest before 06:00, which is hard to believe.</li>
  <li id="check"></li>
  <li>Some gate data looks wrong. On 18 April one gate counted about 100 cars an hour at night and almost none during the day. The chart marks nine hours of that day, so an unusual hour can also be a sensor fault.</li>

@@ -1,6 +1,8 @@
 /* Loaded in <head> on every page: sets light or dark before the first paint,
    then adds the theme button and, on wide screens, the list on the left. */
 {
+/* Ask for the letters early, so that the text does not change its look after the first paint */
+document.head.insertAdjacentHTML('beforeend','<link rel="preload" href="/shared/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>');
 const R=document.documentElement,dark=matchMedia('(prefers-color-scheme:dark)'),calm=matchMedia('(prefers-reduced-motion:reduce)');
 const saved=()=>{try{return localStorage.theme}catch{}};
 const set=t=>{R.dataset.theme=t;document.querySelector('.theme')?.setAttribute('aria-label',t=='dark'?'Switch to light mode':'Switch to dark mode')};
@@ -22,7 +24,9 @@ document.addEventListener('DOMContentLoaded',()=>{
  const item=p=>p.status=='soon'?`<li><span class="off">${p.name}<small>Soon</small></span></li>`:`<li><a href="/projects/${p.id}/"${p.id==here?' aria-current="page"':''}>${p.name}</a></li>`;
  document.body.insertAdjacentHTML('afterbegin',`<nav class="side" aria-label="All pages"><a class="me" href="/#home">Si-Yu Fang</a>
   <ul><li><a href="/#projects" data-side="projects">Projects</a></li><li><a href="/#experience" data-side="experience">Experience</a></li><li><a href="/#education" data-side="education">Education</a></li></ul>
-  ${topics.map(t=>`<p>${t}</p><ul>${projects.filter(p=>p.topic==t).map(item).join('')}</ul>`).join('')}</nav><button type="button" class="theme glass">${icon}</button>`);
+  <div class="seg" role="group" aria-label="Sort projects by"><button type="button" data-by="topic">Topic</button><button type="button" data-by="tech">Tech</button><button type="button" data-by="year">Year</button></div><div id="side-list"></div></nav><button type="button" class="theme glass">${icon}</button>`);
+ const buttons=document.querySelectorAll('.side [data-by]'),fill=by=>{buttons.forEach(b=>b.setAttribute('aria-pressed',b.dataset.by==by));document.getElementById('side-list').innerHTML=groups(by).map(([t,has])=>`<p>${t}</p><ul>${has.map(item).join('')}</ul>`).join('')};
+ buttons.forEach(b=>b.onclick=()=>setOrder(b.dataset.by));document.addEventListener('order',e=>fill(e.detail));fill(order());
  document.querySelector('.theme').onclick=e=>change(e.currentTarget);
  document.querySelector('.side [aria-current]')?.scrollIntoView({block:'nearest'});paint()});
 }

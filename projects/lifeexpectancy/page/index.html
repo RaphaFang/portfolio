@@ -18,7 +18,8 @@
 <section class="demo"><h2>Try it</h2>
  <div class="panel">
   <div class="top"><select id="country" aria-label="Country"></select>
-   <div class="seg" role="group" aria-label="What counts as unusual"><button type="button" data-kind="short" aria-pressed="true">Sudden change</button><button type="button" data-kind="long" aria-pressed="false">Off its trend</button></div></div>
+   <div class="seg" role="group" aria-label="What counts as unusual"><button type="button" data-kind="short" aria-pressed="true">Change in one year</button><button type="button" data-kind="long" aria-pressed="false">10-year average</button></div></div>
+  <p class="foot" id="kind" style="margin-top:-6px"></p>
   <div><div class="head"><h3 id="title">&nbsp;</h3><div class="key"><span>Life expectancy in years</span><span style="--k:var(--c2)">Unusual year</span></div></div></div>
   <svg class="chart plot" id="plot" tabindex="0" role="slider" aria-label="Year on the chart"></svg>
   <p class="read num" id="read">&nbsp;</p>
@@ -29,10 +30,11 @@
 <section><h2>All countries</h2><p class="soft" id="sum">&nbsp;</p>
  <div class="cols"><div class="panel"><h3>Most unusual years</h3><p class="foot">Pick a country to see it in the chart.</p><ul class="rank scroll" id="rank" tabindex="-1"></ul></div>
   <div class="panel stick"><h3>Countries marked in each year</h3><svg class="chart plot" id="years" role="img" aria-label="Number of countries marked in each year"></svg><p class="read num" id="yread">&nbsp;</p></div></div></section>
-<section><h2>How the score works</h2><div class="panel"><ul class="points">
- <li>For a sudden change, I take how much life expectancy moved since the year before. For the trend, I take how far it is from its average over the last ten years.</li>
- <li>I then compare that number with the same number for all 184 countries in the same year.</li>
- <li>The score says how many standard deviations the country is from the average country that year. The report marks a year when the score is above 3.</li></ul>
+<section><h2>How the score works</h2><div class="panel"><p>There are two scores, because a country can be unusual in two ways. Both start with a difference <b>d</b>.</p>
+ <div><h3>Change in one year</h3><p class="formula"><b>d</b> = this year − last year</p></div>
+ <div><h3>10-year average</h3><p class="formula"><b>d</b> = this year − moving average of the last ten years, this year included</p></div>
+ <div><h3>Then the same step for both</h3><p class="formula"><b>score</b> = | d − average d of all 184 countries that year | / standard deviation of those 184 values</p></div>
+ <p>The report marks a year when the score is above 3. A shock such as a war often shows in the first score. A slow change over several years shows better in the second.</p>
  <p>So a marked year means the country moved differently from the rest of the world. It does not mean it was unusual for that country alone.</p></div></section>
 <section><h2>What it can and cannot tell</h2><div class="panel"><ul class="points">
  <li>A marked year can be a real event, such as a war or a famine. It can also come from the way old values were estimated. The score cannot tell the two apart.</li>

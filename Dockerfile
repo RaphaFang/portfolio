@@ -4,6 +4,7 @@ WORKDIR /srv
 ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 DATA_DIR=/data
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt \
+ && find /usr/local/lib/python3.13/site-packages -type d -name tests -prune -exec rm -rf {} + \
  && useradd --system --uid 10001 portfolio && mkdir /data && chown portfolio /data
 COPY app app
 COPY projects projects

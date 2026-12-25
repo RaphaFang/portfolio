@@ -1,8 +1,6 @@
 from decimal import Decimal
 
-import pytest
-
-from projects.bitcoin.vwap import MIN_FIT, SIZE, Window, Windower, extend, from_seconds, predict, score
+from projects.bitcoin.vwap import SIZE, Window, Windower, extend, from_seconds, minute
 
 T = 1_700_000_000_000  # a multiple of 10 seconds
 
@@ -88,14 +86,6 @@ def test_window_joined_halfway_is_ignored():
     assert [r.start for r in out] == [T + SIZE] and w.dropped == 0
 
 
-def test_current_is_the_filling_window():
-    w = Windower()
-    assert w.current() is None
-    trade(w, 9_000)
-    trade(w, 12_000, "50")
-    assert (w.current().start, w.current().vwap) == (T + SIZE, 50.0)
-
-
 def candle(at, qty, quote, n, close="1"):
     return [T + at, "0", "0", "0", close, qty, T + at + 999, quote, n, "0", "0", "0"]
 
@@ -109,55 +99,15 @@ def test_candles_give_the_same_vwap():
     assert from_seconds([]) == []
 
 
-def alternating(n):
-    """Each change is minus one half of the change before it, so the model can be exact."""
-    v, d, out = 100.0, 8.0, []
-    for i in range(n):
-        out.append(v)
-        v, d = v + d, -0.5 * d if i % 7 else 8.0
-    return out
+def test_correction_replaces_the_window():
+    h = series([100.0] * 5)
+    out = extend(h, [Window(h[-1].start, 1.0, 2.0, 2, 1, 1.0)])
+    assert len(out) == 5 and out[-1].vwap == 1.0 and h[-1].vwap == 100.0
+    assert len(extend(h, series([1.0], T + 5 * SIZE))) == 6
 
 
-def test_model_recovers_a_linear_rule():
-    values, d = [1000.0, 1010.0, 1004.0], [10.0, -6.0]
-    for i in range(80):
-        d.append(0.6 * d[-1] - 0.9 * d[-2])
-        values.append(values[-1] + d[-1])
-    assert predict(series(values[:-1])) == pytest.approx(values[-1], abs=1e-6)
-
-
-def test_model_needs_enough_connected_history():
-    assert predict(series(alternating(MIN_FIT))) is None
-    h = series(alternating(200))
-    assert predict(h) is not None
-    h[-1].start += SIZE  # a gap just before the guess
-    assert predict(h) is None
-
-
-def test_flat_price_predicts_the_same_price():
-    assert predict(series([100.0] * 100)) == 100.0
-
-
-def test_predictions_never_use_later_windows():
-    values = alternating(120)
-    full = extend([], series(values))
-    part = extend([], series(values[:80] + [1.0] * 40))
-    assert [w.pred for w in full[:80]] == [w.pred for w in part[:80]]
-    assert full[80].pred == part[80].pred  # made before the values differ
-
-
-def test_correction_keeps_the_prediction():
-    h = extend([], series(alternating(60)))
-    fix = Window(h[-1].start, 1.0, 2.0, 2, 1, 1.0)
-    out = extend(h, [fix])
-    assert len(out) == len(h) and out[-1].vwap == 1.0 and out[-1].pred == h[-1].pred
-
-
-def test_score_uses_the_same_windows_for_every_guess():
-    h = series([100.0, 110.0, 130.0, 100.0])
-    h[1].last = 125.0
-    h[2].pred = 128.0
-    h[3].pred = 100.0
-    h[3].start += SIZE  # after a gap: not scored
-    assert score(h) == {"n": 1, "model": 2.0, "same": 20.0, "last": 5.0, "right": 1.0}
-    assert score(h[:1]) is None
+def test_a_minute_is_weighted_by_amount():
+    M = T - T % 60_000 + 60_000
+    h = [Window(M + i * SIZE, v, q, 1, 1, v) for i, (v, q) in enumerate([(100.0, 1.0), (200.0, 3.0), (None, 0.0), (900.0, 5.0)])]
+    h[-1].start = M + 60_000  # belongs to the next minute
+    assert minute(h, M) == (175.0, 4.0) and minute(h, M - 60_000) is None

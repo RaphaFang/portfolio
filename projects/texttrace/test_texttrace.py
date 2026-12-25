@@ -40,6 +40,12 @@ def test_examples_do_what_the_page_says(name, low, high):
     assert low <= read(example(name))["ai"][-1] <= high
 
 
+@pytest.mark.parametrize("name, answer", [("alice", 0.0022), ("ai", 0.9965), ("mixed", 0.3763)])
+def test_same_answers_as_scikit_learn(name, answer):
+    """The answers of the original program. The site does the same sums with numpy, which keeps the image small."""
+    assert read(example(name))["ai"][-1] == pytest.approx(answer, abs=0.0002)
+
+
 def test_ai_example_names_the_wrong_model():
     d = read(example("ai"))
     assert d["order"]["models"][max(range(6), key=d["models"][-1].__getitem__)] != "claude"
@@ -57,3 +63,15 @@ def test_long_odd_and_empty_texts():
     assert read("Hi 😀\n\nthere")["breaks"] == [0, 0, 2]
     assert client.post("/read", json={"text": "  \n"}).status_code == 422
     assert client.post("/read", json={"text": "a" * 8001}).status_code == 422
+
+
+def test_link_to_the_full_app(monkeypatch):
+    from fastapi.testclient import TestClient
+    from projects.texttrace import original
+
+    c = TestClient(original.app, follow_redirects=False)
+    monkeypatch.setattr(original, "CHECK", "http://127.0.0.1:9")
+    r = c.get("/")
+    assert r.status_code == 503 and "not running" in r.text
+    monkeypatch.setattr(original.urllib.request, "urlopen", lambda *a, **k: open("/dev/null"))
+    assert c.get("/").headers["location"] == original.LOCAL

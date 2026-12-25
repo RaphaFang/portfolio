@@ -58,10 +58,12 @@ const stop=()=>{cancelAnimationFrame(playing);playing=0;$('play').textContent='R
 const play=()=>{if(!D)return;if(playing){stop();return go(keep=D.words.length)}
  const n=D.words.length;if(Glass.calm.matches)return go(keep=n);const t0=performance.now(),ms=Math.min(9000,Math.max(2500,n*42));$('play').textContent='Skip to the end';
  const step=t=>{const q=Math.min(1,(t-t0)/ms);go(keep=Math.max(1,Math.round(q*n)));if(n>220)$('words').scrollTop=spans[keep-1].offsetTop-$('words').offsetTop-160;q<1?playing=requestAnimationFrame(step):stop()};playing=requestAnimationFrame(step)};
-const read=async(text,then)=>{const me=++run;stop();try{const r=await fetch('/api/texttrace/read',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text})});if(!r.ok)throw 0;const d=await r.json();if(me!=run)return;D=d;draw();verdict();$('form').hidden=true;$('form').style.display='none';$('shown').style.display='grid';then?play():go(D.words.length)}
- catch(e){if(me==run)$('say').textContent='The detector is not available right now. Please try again in a moment.'}};
+/* Forget the last text and its answer. A higher run also drops an answer that is still on its way. */
+const clear=()=>{run++;stop();D=null;spans=[];shownAt=0;marked='';$('words').replaceChildren();$('truth').textContent='';$('more').hidden=$('nomore').hidden=true;$('try').classList.add('fresh');$('pai').textContent='–';$('say').textContent='The answer appears here after you press “Read it”.'};
+const read=async(text,then)=>{const me=++run;stop();try{const r=await fetch('/api/texttrace/read',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text})});if(!r.ok)throw 0;const d=await r.json();if(me!=run)return;$('try').classList.remove('fresh');D=d;draw();verdict();$('form').hidden=true;$('form').style.display='none';$('shown').style.display='grid';then?play():go(D.words.length)}
+ catch(e){if(me==run){clear();$('say').textContent='The detector is not available right now. Please try again in a moment.'}}};
 const pick=(id,then=true)=>{document.querySelectorAll('[data-pick]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pick==id));
- if(id=='own'){stop();$('form').hidden=false;$('form').style.display='grid';$('shown').style.display='none';$('text').focus();return}
+ if(id=='own'){clear();$('text').value='';$('form').hidden=false;$('form').style.display='grid';$('shown').style.display='none';$('text').focus();return}
  $('truth').textContent=picks[id].truth;read(picks[id].text,then)};
 document.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>pick(b.dataset.pick));
 $('form').onsubmit=e=>{e.preventDefault();const t=$('text').value.trim();if(!t)return $('text').focus();$('truth').textContent='Your text.';read(t,true)};

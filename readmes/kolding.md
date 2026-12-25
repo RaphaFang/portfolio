@@ -12,26 +12,22 @@ A Saturday in the school holidays should not be compared with a plain Tuesday. S
 
 ## Running it
 
-The finished version is in `koldi_Hack/`.
-
 ```bash
-cd koldi_Hack/backend
+cd dashboard/backend
 pip install -r requirements.txt
 uvicorn main:app --reload
 ```
 
-Then open `koldi_Hack/frontend/index.html` in a browser. The list of data endpoints is at `http://127.0.0.1:8000/docs`.
-
-The written insights and the chat need [Ollama](https://ollama.com) with `llama3:8b` on the same computer. The charts work without it.
+Then open `dashboard/frontend/index.html` in a browser. The written insights and the chat need [Ollama](https://ollama.com) with `llama3:8b` on the same computer. The charts work without it.
 
 ## Folders
 
 | Folder | Contents |
 | --- | --- |
-| `koldi_Hack/backend/` | FastAPI service. `parking_analysis.py`, `forecast_analysis.py` and `city_activity_analysis.py` prepare the numbers |
-| `koldi_Hack/frontend/` | The pages, in plain HTML, CSS and JavaScript |
+| `dashboard/` | The finished version: a FastAPI service and the pages in plain HTML, CSS and JavaScript |
+| `parking_model/` | My notebooks for the parking simulation |
 | `Holiday_data/`, `Location_data/`, `events_data/` | Notebooks that prepare the data |
-| `Kolding_hackathon/` | An earlier version |
+| `koldi_Hack/`, `Kolding_hackathon/` | Earlier versions |
 
 ## Limits
 
