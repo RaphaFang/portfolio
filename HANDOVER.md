@@ -41,7 +41,7 @@
 | 2 | 要不要放 email？ | 網站只放 LinkedIn 和 GitHub。履歷上的 email 和電話都沒有放 |
 | 3 | 報告裡隊友的名字能不能公開？ | 使用者決定用「Anonymous teammate 1」這類佔位。Genes、Life expectancy、TextTrace 的 PDF 都已改好，email 和學號都刪掉。TextTrace 報告裡的 repo 網址改成使用者的 fork。原檔沒動 |
 | 4 | Bitcoin 接下來的方向 | 已做好「離均線異常遠時提醒」。提醒只在網站上，`Crypto-Insights` 沒有改 |
-| 5 | 來源 repo 的分支要合併 | 使用者同意後，2026-12-24 已推上去：`sdu-25-final-team-project` 的 `short-readme`、`hackathon_2026` 的 `finished-dashboard`。等使用者開 PR 合併 |
+| 5 | 來源 repo 的 README | 使用者 2026-12-25 已把 `short-readme`（`sdu-25-final-team-project`）和 `finished-dashboard`（`hackathon_2026`）合併到 main，之後又自己調整了 `hackathon_2026` 的 README。其他四份（annual-reports、diabetes、body-fat、genes）使用者同一天自己貼上去，已逐份比對，內容和 `readmes/` 的草稿相同。這一項完成 |
 | 6 | TextTrace 自己的 repo | 已推到 `RaphaFang/TextTrace` 的 main（commit `c554a8b`）。使用者同意改載入模型的方式，所以 `models/classifier.py` 改用 numpy，另外加了 `models/detector.npz` 和 `scripts/pack_detector.py`。隊友其他的程式和 README 都沒動，README 裡列的模型檔名還是舊的。網站的 Code 連結和 `docker-compose.yml` 都改用這個 fork。不用 FastAPI 重做 |
 | 7 | 論文要不要也放一張 Coming soon 卡片 | 目前只寫在 About 和 Education |
 
@@ -53,7 +53,7 @@
 - **Genes，T² 為什麼顯著**：報告說是基因太多造成的假象。但 p 值已經把基因數算進去了；打亂分組後只有 4% 的隨機基因組顯著。這個檢查是為網頁另外做的，不在報告裡。使用者決定網頁上只寫一個列點：報告的原因，加上「兩群病人很多基因都不同」是另一個可能原因。
 - **年報，時間**：報告的 2.1 小時沒有算進搜尋段落的 43 分鐘（notebook 05）。
 - **年報，引文**：94 到 97% 只適用一般報告，長報告是 62 到 75%（notebook 12）。
-- **Kolding，停車佔用率是模擬的**：每天從 15% 開始，加上估計車輛的 40%，停 2 到 6 小時。這些是假設，沒有用真實停車資料校正。那次停車場讀數只用了車位數，沒有用當時停了幾台；人流和尖峰時間也沒有進到停車模型，尖峰是感測器資料算出來的。使用者記得有用到，但 notebook 裡沒有，所以網頁沒有寫。算法在使用者本機的 `Kolding Hackathon 2026/all_ipy/packup.ipynb` 和 `street.ipynb`，還不在公開的 repo 裡（已推到 `hackathon_2026` 的 `finished-dashboard` 分支，還沒合併）。
+- **Kolding，停車佔用率是模擬的**：每天從 15% 開始，加上估計車輛的 40%，停 2 到 6 小時。這些是假設，沒有用真實停車資料校正。那次停車場讀數只用了車位數，沒有用當時停了幾台；人流和尖峰時間也沒有進到停車模型，尖峰是感測器資料算出來的。使用者記得有用到，但 notebook 裡沒有，所以網頁沒有寫。算法在使用者本機的 `Kolding Hackathon 2026/all_ipy/packup.ipynb` 和 `street.ipynb`，現在也在公開的 repo 裡（2026-12-25 已合併到 `hackathon_2026` 的 main，在 `parking_model/`）。
 - **TextTrace，資料量**：報告第 3 節寫整份資料有 59,039 篇，那其實是測試集。全部是 293,316 篇（同一節前面的數字，也和 repo 相同）。
 - **Life expectancy**：分數是和同一年的其他國家比，不是和自己的歷史比。
 
@@ -104,8 +104,8 @@
 - 電腦上只在 Chrome 測過。使用者 2026-12-24 用自己的手機看過，回報都正常。電腦版 Safari、Firefox 和螢幕閱讀器還沒測。
 - 換頁很快、電腦又很忙時，Chrome 的 console 偶爾有一則「ViewTransition opt-in disabled」。瀏覽器只是略過那次換頁動畫，不影響使用。
 - 分享用的預覽圖（`site/share/`）要等 `raphaelfang.com` 上線後，LinkedIn 才抓得到。上線後要實際貼一次網址確認。
-- 來源 repo 的 README：`hackathon_2026`、`sdu-ds-2026-fall`、`sdu-ds-2026-spring` 沒有；`sdu-25-final-team-project` 是 GitHub 操作說明；`News-and-Market-Sentiment-Analytics` 只有標題和一張圖。雇主按 Code 會看到這些。 草稿在 `readmes/`，使用者會自己手動加上去。`kolding` 和 `life-expectancy` 兩份已在推上去的分支裡，合併就好。`Crypto-Insights` 原本就有 README，不用另外寫。`bodyfat` 的資料檔（`examdata.csv`、`examdata2.csv`）在使用者本機的 `SDU-2026-spring/817_statistic_modeling`，是課程提供的資料，不公開。README 草稿和網頁都寫明由課程提供。
-- `hackathon_2026` 的 Getty 圖庫照片（`koldi_Hack/frontend/assets/forecast_banner.jpg`）已在 `finished-dashboard` 分支刪掉，原本的位置改成純色。合併到 main 之前，main 上還看得到。舊 commit 裡仍然有，使用者說沒關係。同一個資料夾還有幾張來源不明的照片沒處理。
+- 九個專案的來源 repo 都有 README 了（2026-12-25）。Kolding 的 README 寫 May 2026，網站寫 May 2025。`bodyfat` 的資料檔（`examdata.csv`、`examdata2.csv`）在使用者本機的 `SDU-2026-spring/817_statistic_modeling`，是課程提供的資料，不公開。README 草稿和網頁都寫明由課程提供。
+- `hackathon_2026` 的 Getty 圖庫照片（`koldi_Hack/frontend/assets/forecast_banner.jpg`）已從 main 刪掉，原本的位置改成純色。舊 commit 裡仍然有，使用者說沒關係。同一個資料夾還有幾張來源不明的照片沒處理。
 - TextTrace 完整版從 `c554a8b` 起也用 Inter，字型檔在 fork 的 `static/`，不連 Google。Inter 比原本的 Source Sans 寬，所以在 `visuals/shared/css.py` 縮成 92%。
 - Taipei 原版的來源 repo 仍有密碼存明文、價格由瀏覽器送出的問題。使用者決定先不處理。網站上的版本沒有這兩個問題。
 - 還沒確認德國的伺服器連得到 Binance。連不到時頁面會說明，圖停在最後的價格。
