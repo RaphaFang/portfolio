@@ -1,10 +1,11 @@
 /* Shared look for the home page and every project page. */
 @import "fonts.css";
 @view-transition{navigation:auto}
-/* Light is a warm off-white, dark is black. shell.js sets data-theme. */
-:root{color-scheme:light dark;--bg:light-dark(#eeebe3,#000);--card:light-dark(#f6f5ee,#1c1c1e);--edge:light-dark(#d9d8d1,transparent);--side:light-dark(#e8e4da,#0e0e10);--well:light-dark(#e8e5db,#2c2c2e);--ink:light-dark(#17171b,#f5f5f7);--soft:light-dark(#5a5851,#a5a5ad);--line:light-dark(#d9d7cd,#36363a);--tint:light-dark(#0056bd,#5aaeff);--on-tint:light-dark(#fff,#001a33);
---good:light-dark(#19702f,#4cd471);--warn:light-dark(#a34800,#ff9f0a);--bad:light-dark(#b8241a,#ff6a61);
---c1:light-dark(#0060d1,#5aaeff);--c2:light-dark(#b25000,#ff9f0a);--c0:light-dark(#aaa79c,#636369);
+/* Light is a warm off-white, dark is black. shell.js sets data-theme.
+   Black and white carry the page. Colour is only what a lens leaves at the edge of white light: --c2 in charts, and the split in the name and the dots (index.html, hero.js). */
+:root{color-scheme:light dark;--bg:light-dark(#eeebe3,#000);--card:light-dark(#f6f5ee,#1c1c1e);--edge:light-dark(#d9d8d1,transparent);--side:light-dark(#e8e4da,#0e0e10);--well:light-dark(#e8e5db,#2c2c2e);--ink:light-dark(#17171b,#f5f5f7);--soft:light-dark(#5a5851,#a5a5ad);--line:light-dark(#d9d7cd,#36363a);--tint:light-dark(#17171b,#f5f5f7);--on-tint:light-dark(#fff,#000);
+--good:light-dark(#19702f,#4cd471);--warn:light-dark(#8a5a00,#ffd54a);--bad:light-dark(#b8241a,#ff6a61);
+--c1:light-dark(#17171b,#f5f5f7);--c2:light-dark(#d0321c,#ff5b45);--c0:light-dark(#aaa79c,#636369);
 --glass:light-dark(rgb(251 250 245/.86),rgb(38 38 42/.9));--rim:light-dark(rgb(255 255 255/.95),rgb(255 255 255/.42));--rim2:light-dark(rgb(255 255 255/.25),rgb(255 255 255/.06));--pick:light-dark(rgb(60 50 20/.09),rgb(255 255 255/.15));--shade:light-dark(rgb(20 24 40/.16),rgb(0 0 0/.5))}
 [data-theme=light]{color-scheme:light}[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
@@ -19,7 +20,7 @@ button,input,select{font:inherit;color:inherit}button{background:none;border:0;p
 svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 main{container-type:inline-size;max-width:980px;margin:auto;padding:28px 16px 140px;display:grid;gap:44px}
 .hero{display:grid;gap:12px;padding-inline:4px}.hero>*{max-width:680px}.title{display:grid;gap:10px 20px;max-width:none}.meta{display:flex;align-items:center;gap:16px;min-height:40px;color:var(--soft);white-space:nowrap}.title .btn{flex:none;min-height:40px;padding:0 16px;font-size:15px}
-.links{display:flex;flex-wrap:wrap;gap:0 22px}.links a{min-height:44px;display:inline-flex;align-items:center;text-decoration:none}
+.links{display:flex;flex-wrap:wrap;gap:0 22px}.links a{min-height:44px;display:inline-flex;align-items:center}
 section{display:grid;gap:14px}section>h2,section>.foot,section>p{padding-inline:4px}
 .eyebrow{font-size:14px;font-weight:600;color:var(--warn)}.eyebrow.soon{color:var(--soft)}
 
@@ -51,7 +52,7 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;border-radiu
 select,input[type=text],input[type=search],input[type=email],input[type=password],input[type=date],input[type=number]{width:100%;min-height:44px;padding:0 14px;border:0;border-radius:14px;background-color:var(--well)}
 select{appearance:none;padding-right:38px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%238a8a90' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M1 1.500l5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
 .switch{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:44px;padding:7px 0;line-height:1.3;cursor:pointer}.switch input{appearance:none;-webkit-appearance:none;flex:none;width:51px;height:31px;margin:0;border-radius:16px;background:light-dark(#cfcbbf,#48484d);position:relative;cursor:pointer;transition:background .2s}.switch input::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgb(0 0 0/.25);transition:transform .25s}.switch input:checked{background:light-dark(#2da44e,#30b854)}.switch input:checked::after{transform:translateX(20px)}
-details>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--tint);font-weight:500;list-style:none}details>summary::-webkit-details-marker{display:none}
+details>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--tint);font-weight:500;list-style:none;text-decoration:underline 1px color-mix(in srgb,currentColor 45%,transparent);text-underline-offset:4px}details>summary::-webkit-details-marker{display:none}
 .bar{height:10px;border-radius:5px;background:var(--well);overflow:hidden}.bar i{display:block;height:100%;border-radius:5px;background:var(--c1);transition:width .35s}
 
 /* Charts drawn as inline SVG: use these classes so both themes work */

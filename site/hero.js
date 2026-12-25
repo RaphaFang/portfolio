@@ -167,14 +167,43 @@
         .map(Number);
     }
   };
+  /* A dot is white light: a red, a green and a blue one on top of each other. They come apart away from the point in focus,
+     and a dot that moves leaves a streak, red in front and blue behind. On paper the same is done with three inks. */
+  const LENS = 0.007,
+    STREAK = 0.022,
+    SPAN = [
+      [-0.3, 1],
+      [-0.65, 0.65],
+      [-1, 0.3],
+    ];
   const draw = () => {
     g.clearRect(0, 0, W, H);
+    const ink = R.dataset.theme == "light",
+      fx = mouse ? mouse.x : W / 2,
+      fy = mouse ? mouse.y : H / 2;
+    g.globalCompositeOperation = ink ? "multiply" : "lighter";
+    g.lineCap = "round";
     for (const d of dots) {
       if (d.a < 0.02 || d.r < 0.1) continue;
-      g.fillStyle = `rgba(${d.c[0] | 0},${d.c[1] | 0},${d.c[2] | 0},${d.a})`;
-      g.beginPath();
-      g.arc(d.x, d.y, d.r, 0, 7);
-      g.fill();
+      const lx = (d.x - fx) * LENS,
+        ly = (d.y - fy) * LENS,
+        fast = Math.hypot(d.vx, d.vy) * STREAK,
+        most = fast > 60 ? (60 / fast) * STREAK : STREAK,
+        mx = d.vx * most,
+        my = d.vy * most;
+      g.lineWidth = d.r * 2;
+      for (let j = 0; j < 3; j++) {
+        const c = ink ? [255, 255, 255] : [0, 0, 0],
+          x = d.x + lx * (1 - j),
+          y = d.y + ly * (1 - j),
+          [from, to] = SPAN[j];
+        c[j] = d.c[j] | 0;
+        g.strokeStyle = `rgba(${c},${d.a})`;
+        g.beginPath();
+        g.moveTo(x + mx * from, y + my * from);
+        g.lineTo(x + mx * to + 0.01, y + my * to);
+        g.stroke();
+      }
     }
   };
   const jump = () => {
@@ -285,6 +314,14 @@
   canvas.addEventListener("pointerleave", () => {
     mouse = null;
     wake();
+  });
+
+  /* The name is sharp where the pointer is */
+  const name = document.querySelector(".lit");
+  $("home").addEventListener("pointermove", (e) => {
+    if (e.pointerType != "mouse" || calm.matches) return;
+    const b = name.getBoundingClientRect();
+    name.style.setProperty("--fx", ((e.clientX - b.left) / b.width) * 100 + "%");
   });
 
   paint();

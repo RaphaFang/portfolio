@@ -28,7 +28,7 @@ const go=n=>{ // show everything as it was after n words
 const mark=w=>{marked=w;spans.forEach((s,i)=>s.classList.toggle('same',!!w&&clean(D.words[i])==w));document.querySelectorAll('.sides button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w==w))};
 const draw=()=>{
  const n=D.words.length,sizes=D.push.map(Math.abs).sort((a,b)=>a-b),top=sizes[Math.floor(n*.95)]||1;
- $('words').innerHTML=D.words.map((w,i)=>`${D.breaks[i]>1?'<br><br>':D.breaks[i]?'<br>':i?' ':''}<span class="wait" data-i="${i}" style="background:color-mix(in srgb,var(${D.push[i]>0?'--c2':'--c1'}) ${Math.round(Math.min(1,Math.abs(D.push[i])/top)*46)}%,transparent)">${esc(w)}</span>`).join('')+(D.total>n?` <span class="soft">… The first ${n} of ${D.total} words were read.</span>`:'');
+ $('words').innerHTML=D.words.map((w,i)=>`${D.breaks[i]>1?'<br><br>':D.breaks[i]?'<br>':i?' ':''}<span class="wait" data-i="${i}" style="background:color-mix(in srgb,var(${D.push[i]>0?'--c2':'--c1'}) ${Math.round(Math.min(1,Math.abs(D.push[i])/top)*(D.push[i]>0?46:34))}%,transparent)">${esc(w)}</span>`).join('')+(D.total>n?` <span class="soft">… The first ${n} of ${D.total} words were read.</span>`:'');
  spans=[...$('words').querySelectorAll('[data-i]')];shownAt=0;
  const sum={};D.words.forEach((w,i)=>{const c=clean(w);if(c)sum[c]=(sum[c]||0)+D.push[i]});
  const all=Object.entries(sum).sort((a,b)=>a[1]-b[1]),big=Math.max(...all.map(x=>Math.abs(x[1])),1e-9),list=a=>a.map(([w,v])=>`<button data-w="${esc(w)}" aria-pressed="false"><span>${esc(w)}</span><i style="width:${Math.max(3,Math.abs(v)/big*100)}%"></i></button>`).join('')||'<p class="soft">None</p>';

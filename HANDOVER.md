@@ -23,6 +23,10 @@
   - TextTrace：Streamlit 有自己的伺服器，不能放進 FastAPI，所以是 `docker-compose.yml` 的第二個服務，在 `/apps/texttrace/`。`full.html` 用 iframe 包住它，上面加一條回到專案頁的列，隊友的程式不用改。只想開網站本身：`docker compose up -d app`。
 - 網址打錯時會看到自己的 404 頁（`app/not_found.html`），列出九個可以打開的專案。`/api/` 和缺少的檔案仍然回傳 JSON。專案網址結尾少了 `/` 會自動轉過去。檔案不能叫 `site/404.html`，否則 StaticFiles 會連 API 和圖片都回傳那一頁。
 - 用 Docker 打包，`docker-compose.yml` 有本機和伺服器兩種跑法，伺服器用 Caddy 處理 HTTPS。
+- **分支 `a24-look`（2026-12-25，還沒合併，等使用者選）**：使用者覺得首頁第一屏不和諧，並想要 A24 片頭那種黑白、邊緣色散暈開的色調。
+  - 色調：整站改成黑白，藍色拿掉。圖表的第二個顏色是紅色。設定都在 `site/shared/base.css` 最上面。名字、選到的詞和點的邊緣有紅、黃、青、藍的色散，點移動時會拖出光束（`site/hero.js`）。只借用色散的原理，沒有用 A24 的標誌或字型。
+  - 第一屏有三種排法，用網址 `?hero=a`、`b`、`c` 或左上角的按鈕切換。A：名字和版面同寬，下面兩欄上下對齊。B：左邊名字分兩行加清單，右邊是點。C：全部置中，清單在下面分三欄。手機三種都一樣。
+  - 選定後要做：刪掉 `site/hero-options.js`、它的 script 標籤和沒選的排法；重跑 `scripts/make_share_images.py`；`site/favicon.svg` 還是藍色，要一起決定。
 - 還沒有部署。目標網域是 `raphaelfang.com`（使用者已買）。這個 repo 是 private。
 
 ## 規矩（使用者定的）
