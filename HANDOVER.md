@@ -21,6 +21,7 @@
   - Taipei：專案頁不再有自己的示範，直接點進原本的介面。伺服器程式只剩 `projects/taipei/original.py`。介面由 `projects/taipei/build_original.py` 從來源 repo 產生。登入、付款都是示範，不收任何個人資料。`/tdt/v1/` 也是舊 README 裡那個失效的網址，上線後會重新可用。
   - Kolding：使用者本機 `refactored_v2` 的靜態版，由 `projects/kolding/build_original.py` 產生。沒有 AI 聊天、Google 表單和市政府標誌。
   - TextTrace：Streamlit 有自己的伺服器，不能放進 FastAPI，所以是 `docker-compose.yml` 的第二個服務，在 `/apps/texttrace/`。`full.html` 用 iframe 包住它，上面加一條回到專案頁的列，隊友的程式不用改。只想開網站本身：`docker compose up -d app`。
+- 網址打錯時會看到自己的 404 頁（`app/not_found.html`），列出九個可以打開的專案。`/api/` 和缺少的檔案仍然回傳 JSON。專案網址結尾少了 `/` 會自動轉過去。檔案不能叫 `site/404.html`，否則 StaticFiles 會連 API 和圖片都回傳那一頁。
 - 用 Docker 打包，`docker-compose.yml` 有本機和伺服器兩種跑法，伺服器用 Caddy 處理 HTTPS。
 - 還沒有部署。目標網域是 `raphaelfang.com`（使用者已買）。這個 repo 是 private。
 
@@ -102,7 +103,6 @@
 - Bitcoin 的首頁圖是 2026-12-24 的 15 分鐘價格，不是即時的。圖下方有寫日期。
 - 電腦上只在 Chrome 測過。使用者 2026-12-24 用自己的手機看過，回報都正常。電腦版 Safari、Firefox 和螢幕閱讀器還沒測。
 - 換頁很快、電腦又很忙時，Chrome 的 console 偶爾有一則「ViewTransition opt-in disabled」。瀏覽器只是略過那次換頁動畫，不影響使用。
-- 不存在的網址只顯示 `{"detail":"Not Found"}`，沒有自己的 404 頁。
 - 分享用的預覽圖（`site/share/`）要等 `raphaelfang.com` 上線後，LinkedIn 才抓得到。上線後要實際貼一次網址確認。
 - 來源 repo 的 README：`hackathon_2026`、`sdu-ds-2026-fall`、`sdu-ds-2026-spring` 沒有；`sdu-25-final-team-project` 是 GitHub 操作說明；`News-and-Market-Sentiment-Analytics` 只有標題和一張圖。雇主按 Code 會看到這些。 草稿在 `readmes/`，使用者會自己手動加上去。`kolding` 和 `life-expectancy` 兩份已在推上去的分支裡，合併就好。`Crypto-Insights` 原本就有 README，不用另外寫。`bodyfat` 的資料檔（`examdata.csv`、`examdata2.csv`）在使用者本機的 `SDU-2026-spring/817_statistic_modeling`，是課程提供的資料，不公開。README 草稿和網頁都寫明由課程提供。
 - `hackathon_2026` 的 Getty 圖庫照片（`koldi_Hack/frontend/assets/forecast_banner.jpg`）已在 `finished-dashboard` 分支刪掉，原本的位置改成純色。合併到 main 之前，main 上還看得到。舊 commit 裡仍然有，使用者說沒關係。同一個資料夾還有幾張來源不明的照片沒處理。
@@ -118,6 +118,7 @@
 
 | 日期 | 決定 | 原因 |
 | --- | --- | --- |
+| 2026-12-25 | 加上自己的 404 頁 | 使用者同意。原本只顯示一行程式碼，`/projects/diabetes` 這種少了結尾 `/` 的網址也會打不開 |
 | 2026-12-25 | 全站改用 Inter，字型檔放在 repo 裡 | 使用者要好閱讀、能打包上雲端的字型。原本用系統字型，每台電腦看起來不一樣。實際頁面比過 Atkinson Hyperlegible Next（數字 0 有斜線，數字多的頁面看起來亂）、Source Sans 3（同樣字級看起來偏小）和 Inter |
 | 2026-12-25 | 第一屏的句子改成直列的清單，放在點的左邊，名字放大 | 使用者喜歡動畫，但覺得文字排列太簡單。比過三種：清單在左、清單在圖下面分三欄、名字佔滿整個寬度。清單在左時，滑鼠往下移就能連續看完每個圖 |
 | 2026-12-25 | Kolding Pulse 列在 2025（May 2025） | 使用者看過不一致的地方後決定。commit 是 2026-05-22 到 27，履歷寫 05/2026，頁面上的資料日期是 2026 年 2 月到 5 月，這些都沒改。原版頁面最上面的列拿掉了年份 |

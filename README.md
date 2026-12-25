@@ -29,6 +29,7 @@ python -m uvicorn app.main:app --reload --port 4173
 | `projects/<id>/` | One folder per project: page, API and data. See [`projects/README.md`](projects/README.md). |
 | `projects/<id>/build_original.py` | Makes the full original pages of Taipei and Kolding from their sources |
 | `app/main.py` | Finds the project folders and serves everything |
+| `app/not_found.html` | The page people see at a wrong address |
 | `tests/` | Checks for the whole site. Each project folder has its own tests as well. |
 | `drafts/`, `media/`, `scripts/make_charts.py` | Earlier versions. Not part of the site. |
 

@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Page not found · Si-Yu Fang</title><script src="/shared/shell.js"></script><link rel="stylesheet" href="/shared/base.css">
+<style>
+#open li{padding:0}#open a{padding:15px 0;display:flex;justify-content:space-between;align-items:center;gap:16px;color:var(--ink);text-decoration:none}#open .i{color:var(--soft)}#open span{display:grid;gap:2px}#open b{font-weight:600}
+</style></head>
+<body><main>
+<header class="hero"><h1>Page not found</h1><p class="soft">There is no page at this address. It may have moved, or the link has a typing mistake.</p><p class="links"><a class="btn" href="/">Go to the home page</a></p></header>
+<section><h2>Projects</h2><ul class="group" id="open"></ul></section>
+</main>
+<div class="dock"><nav class="tabs glass" aria-label="Main"><a href="/#home"><svg class="i"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>Home</a><a href="/#projects"><svg class="i"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M6.500 5h11M9 2h6"/></svg>Projects</a></nav></div>
+<script src="/projects.js"></script><script src="/shared/glass.js"></script>
+<script>
+document.getElementById('open').innerHTML=projects.filter(p=>p.status!='soon').map(p=>`<li><a href="/projects/${p.id}/"><span><b>${p.name}</b><span class="foot">${p.line}</span></span><svg class="i" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>`).join('');
+{const bar=document.querySelector('.tabs'),fit=()=>Glass.bend(bar,10);fit();addEventListener('resize',fit)}
+</script>
+</body></html>

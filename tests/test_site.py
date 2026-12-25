@@ -84,6 +84,23 @@ def test_no_private_files_are_served(client):
         assert client.get(url).status_code == 404, url
 
 
+def test_wrong_address_shows_a_page(client):
+    browser = {"accept": "text/html,application/xhtml+xml,*/*;q=0.8"}
+    for url in ("/nope", "/projects/nope/", "/projects/diabetes/nope", "/projects/energy/"):
+        r = client.get(url, headers=browser)
+        assert r.status_code == 404 and "Page not found" in r.text, url
+    for f in re.findall(r'(?:src|href)="(/[^"#$]+)"', r.text):
+        assert client.get(f).status_code == 200, f
+    assert client.get("/api/nope", headers=browser).json() == {"detail": "Not Found"}
+    assert client.get("/share/nope.png", headers={"accept": "image/*"}).json() == {"detail": "Not Found"}
+
+
+def test_last_slash_may_be_missing(client):
+    for path in [f"/projects/{p['id']}" for p in OPEN] + ["/projects/kolding/original", "/tdt/v1"]:
+        r = client.get(path, follow_redirects=False)
+        assert r.status_code in (307, 308) and r.headers["location"].endswith(path + "/"), path
+
+
 def test_letters_come_from_this_site(client):
     """No page may ask a font service for letters: that would send the visitor's address to it."""
     css = client.get("/shared/fonts.css").text
