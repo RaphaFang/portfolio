@@ -20,7 +20,7 @@ def full_app(rest: str):
     try:
         urllib.request.urlopen(f"{CHECK}{PATH}/_stcore/health", timeout=2).close()
     except OSError:
-        return HTMLResponse('<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>TextTrace</title>'
-                            '<body style="font:17px/1.6 system-ui;max-width:560px;margin:18vh auto;padding:0 20px"><h1>The full app is not running right now</h1>'
+        return HTMLResponse('<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>TextTrace</title><link rel="stylesheet" href="/shared/fonts.css">'
+                            '<body style="font:17px/1.6 Inter,system-ui;max-width:560px;margin:18vh auto;padding:0 20px"><h1>The full app is not running right now</h1>'
                             '<p>The short version on the project page works without it.</p><p><a href="/projects/texttrace/" target="_top">Back to TextTrace</a></p>', 503)
     return RedirectResponse(LOCAL)

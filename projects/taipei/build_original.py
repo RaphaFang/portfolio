@@ -45,9 +45,9 @@ SIGN_IN = '''<div hidden class="signin-form-div" id="signin-form-div" style="min
 '''
 NOTE = ('<div class="copy-note">The original interface from 2024, in English and with new photos. Demo only: nothing is booked or paid. '
         '<a href="/projects/taipei/">Back to the project page</a></div>')
-STYLE = '''<style>.copy-note{position:relative;z-index:30;background:#448899;color:#fff;font:500 14px/1.45 system-ui,sans-serif;padding:10px 20px;text-align:center}.copy-note a{color:#fff;text-decoration:underline;white-space:nowrap}
-.nav-bar{position:sticky!important;top:0;z-index:20}.without-nav-bar{margin-top:0!important;padding-top:0!important}.demo-text{font:400 15px/1.5 system-ui,sans-serif;color:#666;margin:4px 0 14px}
-.photo-by{font:400 13px/1.5 system-ui,sans-serif;color:#666;margin:14px 0}.photo-by a,.foot a{color:inherit;text-decoration:underline}.copy-note a,.photo-by a,.foot a{font-size:inherit!important;font-weight:inherit}.photo-by{padding:0 10px}.tpfield{color:#666;font-size:15px;line-height:38px;background:#f5f5f5}</style>'''
+STYLE = '''<link rel="stylesheet" href="/shared/fonts.css"><style>.copy-note{position:relative;z-index:30;background:#448899;color:#fff;font:500 14px/1.45 Inter,system-ui,sans-serif;padding:10px 20px;text-align:center}.copy-note a{color:#fff;text-decoration:underline;white-space:nowrap}
+.nav-bar{position:sticky!important;top:0;z-index:20}.without-nav-bar{margin-top:0!important;padding-top:0!important}.demo-text{font:400 15px/1.5 Inter,system-ui,sans-serif;color:#666;margin:4px 0 14px}
+.photo-by{font:400 13px/1.5 Inter,system-ui,sans-serif;color:#666;margin:14px 0}.photo-by a,.foot a{color:inherit;text-decoration:underline}.copy-note a,.photo-by a,.foot a{font-size:inherit!important;font-weight:inherit}.photo-by{padding:0 10px}.tpfield{color:#666;font-size:15px;line-height:38px;background:#f5f5f5}</style>'''
 
 for name in ("index", "attraction", "booking", "history_orders", "thankyou"):
     s = (src / f"{name}.html").read_text()
@@ -130,6 +130,7 @@ for f in js.glob("*.js"):
     t = re.sub(r"^\s*//.*\n", "", t, flags=re.M)
     f.write_text(re.sub(r"[ \t]*//[^\n\"'`]*[\u4e00-\u9fff][^\n]*", "", t))
 for f in css.glob("*.css"):
-    f.write_text(re.sub(r"/\*.*?\*/", "", f.read_text(), flags=re.S))
+    t = re.sub(r"/\*.*?\*/", "", f.read_text(), flags=re.S)
+    f.write_text(re.sub(r'"Noto Sans TC"|Noto Sans TC', "Inter", t))  # the letters that this site has, see site/shared/fonts.css
 left = [f"{f.name}: {l.strip()[:80]}" for f in out.rglob("*") if f.suffix in (".html", ".js", ".css") for l in f.read_text().split("\n") if re.search(r"[\u4e00-\u9fff]|https?://(?!commons)", l)]
 print("Chinese text or outside links left:", left)

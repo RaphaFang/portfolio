@@ -204,7 +204,7 @@ def photos():
     items = "".join(f"<li>{escape(p['name'])}: {link(p['photo_page'], p['photo_author'])}, {link(p['photo_licence_url'], p['photo_licence'])}. {escape(p['photo_note'] or '')}</li>"
                     for p in fetch("select * from attraction order by name"))
     return ('<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Photo credits</title>'
-            '<body style="font:16px/1.6 system-ui;max-width:760px;margin:40px auto;padding:0 20px"><h1>Photo credits</h1><p>All photos come from Wikimedia Commons. '
+            '<link rel="stylesheet" href="/shared/fonts.css"><body style="font:16px/1.6 Inter,system-ui;max-width:760px;margin:40px auto;padding:0 20px"><h1>Photo credits</h1><p>All photos come from Wikimedia Commons. '
             f'<a href="{PATH}/">Back to Taipei Day Trip</a></p><ul>{items}</ul>')
 
 

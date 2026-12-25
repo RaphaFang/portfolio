@@ -15,7 +15,7 @@ services:
   # To save about 250 MB of memory, start only the site with: docker compose up -d app
   texttrace:
     # My fork of the team's repo at one fixed commit. Its Dockerfile leaves out packages the app never loads.
-    build: https://github.com/RaphaFang/TextTrace.git#0dcc5f7b58cea446880f2154867fc7c5bc8cdb08
+    build: https://github.com/RaphaFang/TextTrace.git#c554a8b2471a97108f6c3daff39795785d8b552f
     command: ["streamlit", "run", "app.py", "--server.address=0.0.0.0", "--server.port=8501", "--server.headless=true", "--server.baseUrlPath=apps/texttrace", "--server.fileWatcherType=none", "--browser.gatherUsageStats=false", "--client.toolbarMode=viewer"]
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8501/apps/texttrace/_stcore/health', timeout=4)"]

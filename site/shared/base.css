@@ -1,4 +1,5 @@
 /* Shared look for the home page and every project page. */
+@import "fonts.css";
 @view-transition{navigation:auto}
 /* Light is a warm off-white, dark is black. shell.js sets data-theme. */
 :root{color-scheme:light dark;--bg:light-dark(#eeebe3,#000);--card:light-dark(#f6f5ee,#1c1c1e);--edge:light-dark(#d9d8d1,transparent);--side:light-dark(#e8e4da,#0e0e10);--well:light-dark(#e8e5db,#2c2c2e);--ink:light-dark(#17171b,#f5f5f7);--soft:light-dark(#5a5851,#a5a5ad);--line:light-dark(#d9d7cd,#36363a);--tint:light-dark(#0056bd,#5aaeff);--on-tint:light-dark(#fff,#001a33);
@@ -8,7 +9,7 @@
 [data-theme=light]{color-scheme:light}[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html{background:var(--bg);scroll-padding-top:32px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.47 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.47 Inter,system-ui,sans-serif;letter-spacing:-.011em;overflow-x:clip;-webkit-font-smoothing:antialiased}
 h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}ul{list-style:none}[hidden]{display:none!important}
 h1{font-size:34px;line-height:1.12;letter-spacing:-.022em;font-weight:700}h2{font-size:22px;line-height:1.25;letter-spacing:-.015em;font-weight:700}h3{font-size:17px;line-height:1.35;font-weight:600}
 p{text-wrap:pretty}a{color:var(--tint);text-decoration:none}p a,li a,dd a{text-decoration:underline 1px color-mix(in srgb,currentColor 45%,transparent);text-underline-offset:4px}

@@ -52,7 +52,7 @@
   height: 16px;
 }
 .form-text {
-  font-family: Noto Sans TC;
+  font-family: Inter;
   font-size: 24px;
   font-weight: 700;
   line-height: 24px;
@@ -81,7 +81,7 @@
 
 .form-group input::placeholder {
   color: rgba(117, 117, 117, 1);
-  font-family: Noto Sans TC;
+  font-family: Inter;
   font-size: 16px;
   font-weight: 500;
   line-height: 13.3px;
@@ -104,7 +104,7 @@
 
   cursor: pointer;
 
-  font-family: Noto Sans TC;
+  font-family: Inter;
   font-size: 19px;
   font-weight: 400;
   line-height: 16px;
@@ -114,7 +114,7 @@
 .switch-form {
   height: 22px;
   margin-top: 15px;
-  font-family: Noto Sans TC;
+  font-family: Inter;
   font-size: 16px;
   font-weight: 500;
   line-height: 13.3px;
@@ -141,7 +141,7 @@
 .fieldin-email-p {
   height: 22px;
   margin-top: 15px;
-  font-family: Noto Sans TC;
+  font-family: Inter;
   font-size: 16px;
   font-weight: 500;
   line-height: 13.3px;

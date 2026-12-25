@@ -11,8 +11,9 @@
 - 首頁可以切換「依主題」「依技術」或「依年份」排列，左側目錄也有同樣的三個按鈕，兩邊會一起換。內容依使用者的履歷（2026-07-02 版）。
 - 主題有五類：LLM、Machine learning、Data engineering、Web applications、Statistics。在 `site/projects.js` 的 `topics`。
 - 視窗寬 960px 以上，左邊有固定的目錄。手機沒有。每一頁右上角可以切換亮暗，會記住選擇，沒選過就跟系統。兩者都在 `site/shared/shell.js`。
+- 全站字型是 Inter 5.3.2（SIL Open Font License），檔案在 `site/shared/fonts/`，由網站自己提供，不連 Google。設定在 `site/shared/fonts.css`。平常只載入一個 73 KB 的檔案，有 ş、ł 這類字母時才載入第二個。Taipei 和 Kolding 的原版頁面也用同一份。
 - 首頁依主題排列時，一排一張寬卡片，文字在左、圖在右。
-- 首頁第一屏是名字、一句話和一群點（`site/hero.js`）。滑鼠移到句子裡的詞，點會排成那個專案的真實資料。手機第一次點是切換，再點一次才打開專案。
+- 首頁第一屏是名字、一份直列的清單和一群點（`site/hero.js`）。滑鼠移到清單裡的詞，點會排成那個專案的真實資料。寬螢幕清單在左、點在右；手機點在上、清單在下，手指才不會擋住圖。手機第一次點是切換，再點一次才打開專案。
 - 卡片的圖在 `site/covers.js`，由 `scripts/make_covers.py` 用各專案的真實資料畫出來，一張圖只說一件事。
 - 每個專案頁的標題右邊有月份和年份（`site/projects.js` 的 `date`，月份用英文縮寫），首頁卡片也用同一個日期。手機上放在標題下面。
 - 有 PDF 報告的專案（reports、texttrace、bodyfat、genes、lifeexpectancy），日期右邊有 PDF 按鈕。課程專案在標題下寫明是哪門課（`site/projects.js` 的 `course`）。課名都從使用者的課程講義確認過。
@@ -40,7 +41,7 @@
 | 3 | 報告裡隊友的名字能不能公開？ | 使用者決定用「Anonymous teammate 1」這類佔位。Genes、Life expectancy、TextTrace 的 PDF 都已改好，email 和學號都刪掉。TextTrace 報告裡的 repo 網址改成使用者的 fork。原檔沒動 |
 | 4 | Bitcoin 接下來的方向 | 已做好「離均線異常遠時提醒」。提醒只在網站上，`Crypto-Insights` 沒有改 |
 | 5 | 來源 repo 的分支要合併 | 使用者同意後，2026-12-24 已推上去：`sdu-25-final-team-project` 的 `short-readme`、`hackathon_2026` 的 `finished-dashboard`。等使用者開 PR 合併 |
-| 6 | TextTrace 自己的 repo | 已推到 `RaphaFang/TextTrace` 的 main（commit `0dcc5f7`）。使用者同意改載入模型的方式，所以 `models/classifier.py` 改用 numpy，另外加了 `models/detector.npz` 和 `scripts/pack_detector.py`。隊友其他的程式和 README 都沒動，README 裡列的模型檔名還是舊的。網站的 Code 連結和 `docker-compose.yml` 都改用這個 fork。不用 FastAPI 重做 |
+| 6 | TextTrace 自己的 repo | 已推到 `RaphaFang/TextTrace` 的 main（commit `c554a8b`）。使用者同意改載入模型的方式，所以 `models/classifier.py` 改用 numpy，另外加了 `models/detector.npz` 和 `scripts/pack_detector.py`。隊友其他的程式和 README 都沒動，README 裡列的模型檔名還是舊的。網站的 Code 連結和 `docker-compose.yml` 都改用這個 fork。不用 FastAPI 重做 |
 | 7 | 論文要不要也放一張 Coming soon 卡片 | 目前只寫在 About 和 Education |
 
 ## 和報告不一致的地方
@@ -105,7 +106,7 @@
 - 分享用的預覽圖（`site/share/`）要等 `raphaelfang.com` 上線後，LinkedIn 才抓得到。上線後要實際貼一次網址確認。
 - 來源 repo 的 README：`hackathon_2026`、`sdu-ds-2026-fall`、`sdu-ds-2026-spring` 沒有；`sdu-25-final-team-project` 是 GitHub 操作說明；`News-and-Market-Sentiment-Analytics` 只有標題和一張圖。雇主按 Code 會看到這些。 草稿在 `readmes/`，使用者會自己手動加上去。`kolding` 和 `life-expectancy` 兩份已在推上去的分支裡，合併就好。`Crypto-Insights` 原本就有 README，不用另外寫。`bodyfat` 的資料檔（`examdata.csv`、`examdata2.csv`）在使用者本機的 `SDU-2026-spring/817_statistic_modeling`，是課程提供的資料，不公開。README 草稿和網頁都寫明由課程提供。
 - `hackathon_2026` 的 Getty 圖庫照片（`koldi_Hack/frontend/assets/forecast_banner.jpg`）已在 `finished-dashboard` 分支刪掉，原本的位置改成純色。合併到 main 之前，main 上還看得到。舊 commit 裡仍然有，使用者說沒關係。同一個資料夾還有幾張來源不明的照片沒處理。
-- TextTrace 完整版會從 Google 載入字型。在德國公開之前最好改成自己存放字型。
+- TextTrace 完整版從 `c554a8b` 起也用 Inter，字型檔在 fork 的 `static/`，不連 Google。Inter 比原本的 Source Sans 寬，所以在 `visuals/shared/css.py` 縮成 92%。
 - Taipei 原版的來源 repo 仍有密碼存明文、價格由瀏覽器送出的問題。使用者決定先不處理。網站上的版本沒有這兩個問題。
 - 還沒確認德國的伺服器連得到 Binance。連不到時頁面會說明，圖停在最後的價格。
 - 只能跑一個 uvicorn worker，因為 DuckDB 檔一次只能有一個程式寫入。
@@ -117,6 +118,8 @@
 
 | 日期 | 決定 | 原因 |
 | --- | --- | --- |
+| 2026-12-25 | 全站改用 Inter，字型檔放在 repo 裡 | 使用者要好閱讀、能打包上雲端的字型。原本用系統字型，每台電腦看起來不一樣。實際頁面比過 Atkinson Hyperlegible Next（數字 0 有斜線，數字多的頁面看起來亂）、Source Sans 3（同樣字級看起來偏小）和 Inter |
+| 2026-12-25 | 第一屏的句子改成直列的清單，放在點的左邊，名字放大 | 使用者喜歡動畫，但覺得文字排列太簡單。比過三種：清單在左、清單在圖下面分三欄、名字佔滿整個寬度。清單在左時，滑鼠往下移就能連續看完每個圖 |
 | 2026-12-25 | Kolding Pulse 列在 2025（May 2025） | 使用者看過不一致的地方後決定。commit 是 2026-05-22 到 27，履歷寫 05/2026，頁面上的資料日期是 2026 年 2 月到 5 月，這些都沒改。原版頁面最上面的列拿掉了年份 |
 | 2026-12-25 | Bitcoin 頁刪掉 Live price，警示放最上面，算法放在它下面 | 使用者決定。10 秒平均仍在伺服器上計算，再合成每分鐘的價格。瀏覽器現在每分鐘更新一次 |
 | 2026-12-25 | Diabetes 的結果先顯示 Yes 或 No，分數放在下面 | 使用者原本的輸出就是 Yes／No。50% 的界線在 `nb2_complete_process.ipynb` 測過（0.30 到 0.70，0.50 的正確率最高，0.7576） |

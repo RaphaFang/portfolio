@@ -3,10 +3,10 @@
   padding: 0;
   box-sizing: border-box;
   font-size: 20px;
-  font-family: "Noto Sans TC";
+  font-family: Inter;
 }
 .custom-bold {
-  font-family: "Noto Sans TC", sans-serif;
+  font-family: Inter, sans-serif;
   font-size: 16px;
   font-weight: 700;
   line-height: 13.3px;
@@ -27,7 +27,7 @@
   height: 27px;
   max-width: 1000px;
   width: auto;
-  font-family: Noto Sans TC;
+  font-family: Inter;
   font-size: 19px;
   font-weight: 700;
   line-height: 16px;
@@ -36,7 +36,7 @@
   margin-bottom: 30px;
 }
 .prevent-null-p {
-  font-family: Noto Sans TC;
+  font-family: Inter;
   font-size: 16px;
   font-weight: 400;
   line-height: 13.3px;
@@ -77,7 +77,7 @@
 }
 
 .book-info-title {
-  font-family: Noto Sans TC;
+  font-family: Inter;
   font-size: 16px;
   font-weight: 700;
   line-height: 13.3px;
@@ -87,7 +87,7 @@
   height: 24px;
 }
 .book-info-text {
-  font-family: Noto Sans TC;
+  font-family: Inter;
   font-size: 16px;
   font-weight: 400;
   line-height: 13.3px;
@@ -103,7 +103,7 @@
   width: 100%;
 }
 .second-block-title {
-  font-family: Noto Sans TC;
+  font-family: Inter;
   font-size: 19px;
   font-weight: 700;
   line-height: 16px;
@@ -121,7 +121,7 @@
 .second-block-input-title {
   height: 24px;
   margin-bottom: 20px;
-  font-family: Noto Sans TC;
+  font-family: Inter;
   font-size: 19px;
   font-weight: 700;
   line-height: 16px;
@@ -139,7 +139,7 @@
 }
 .tpfield,
 .book-personal-info-place {
-  font-family: Noto Sans TC;
+  font-family: Inter;
   font-size: 16px;
   font-weight: 400;
   line-height: 13.3px;
@@ -156,7 +156,7 @@
 }
 .book-personal-label {
   color: rgba(102, 102, 102, 1);
-  font-family: Noto Sans TC;
+  font-family: Inter;
   font-size: 16px;
   font-weight: 400;
   line-height: 13.3px;
@@ -168,7 +168,7 @@
 }
 .second-last-text {
   height: 24px;
-  font-family: Noto Sans TC;
+  font-family: Inter;
   font-size: 16px;
   font-weight: 700;
   line-height: 13.3px;
@@ -209,7 +209,7 @@
   height: 20px;
   margin-bottom: 22px;
 
-  font-family: Noto Sans TC;
+  font-family: Inter;
   font-size: 16px;
   font-weight: 700;
   line-height: 13.3px;
@@ -227,7 +227,7 @@
 
   cursor: pointer;
 
-  font-family: Noto Sans TC;
+  font-family: Inter;
   font-size: 19px;
   font-weight: 400;
   line-height: 16px;
@@ -276,7 +276,7 @@ body {
     height: 48px;
   }
   .second-last-text-p {
-    font-family: Noto Sans TC;
+    font-family: Inter;
     font-size: 16px;
     font-weight: 700;
     line-height: 23.17px;

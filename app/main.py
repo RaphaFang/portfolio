@@ -7,6 +7,7 @@ Every folder in projects/ is one project:
 Everything else comes from site/.
 """
 import logging
+import mimetypes
 from importlib import import_module
 from pathlib import Path
 
@@ -16,6 +17,7 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
 ROOT = Path(__file__).resolve().parent.parent
+mimetypes.add_type("font/woff2", ".woff2")  # the small Python image does not know this type
 app = FastAPI(title="Si-Yu Fang portfolio", docs_url="/api/docs", openapi_url="/api/openapi.json", redoc_url=None)
 app.add_middleware(GZipMiddleware, minimum_size=1000)
 

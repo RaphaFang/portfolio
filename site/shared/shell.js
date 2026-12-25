@@ -1,6 +1,8 @@
 /* Loaded in <head> on every page: sets light or dark before the first paint,
    then adds the theme button and, on wide screens, the list on the left. */
 {
+/* Ask for the letters early, so that the text does not change its look after the first paint */
+document.head.insertAdjacentHTML('beforeend','<link rel="preload" href="/shared/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>');
 const R=document.documentElement,dark=matchMedia('(prefers-color-scheme:dark)'),calm=matchMedia('(prefers-reduced-motion:reduce)');
 const saved=()=>{try{return localStorage.theme}catch{}};
 const set=t=>{R.dataset.theme=t;document.querySelector('.theme')?.setAttribute('aria-label',t=='dark'?'Switch to light mode':'Switch to dark mode')};

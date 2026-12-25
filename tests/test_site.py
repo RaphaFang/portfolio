@@ -82,3 +82,16 @@ def test_every_topic_is_listed():
 def test_no_private_files_are_served(client):
     for url in ("/projects/diabetes/data.duckdb", "/projects/diabetes/router.py", "/projects/taipei/data.duckdb", "/app/main.py", "/projects/diabetes/..%2frouter.py"):
         assert client.get(url).status_code == 404, url
+
+
+def test_letters_come_from_this_site(client):
+    """No page may ask a font service for letters: that would send the visitor's address to it."""
+    css = client.get("/shared/fonts.css").text
+    files = re.findall(r"url\((fonts/[\w.-]+)\)", css)
+    assert len(files) == 2
+    for f in files:
+        r = client.get("/shared/" + f)
+        assert r.status_code == 200 and r.content[:4] == b"wOF2" and r.headers["content-type"] == "font/woff2"
+    assert '@import "fonts.css"' in client.get("/shared/base.css").text
+    text = [f for d in ("site", "projects") for f in (ROOT / d).rglob("*") if f.suffix in (".html", ".css", ".js")]
+    assert not [f for f in text if re.search(r"fonts\.(googleapis|gstatic)\.com|use\.typekit", f.read_text())]
