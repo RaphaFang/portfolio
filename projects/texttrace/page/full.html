@@ -1,9 +1,22 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TextTrace, the full app · Si-Yu Fang</title><meta name="robots" content="noindex"><link rel="icon" href="/favicon.svg">
-<link rel="stylesheet" href="/shared/fonts.css">
-<style>body{margin:0;height:100vh;height:100dvh;display:flex;flex-direction:column}p{margin:0;background:#1c1c1e;color:#fff;font:500 14px/1.45 Inter,system-ui,sans-serif;padding:10px 20px;text-align:center}a{color:#fff;white-space:nowrap}iframe{flex:1;border:0;width:100%;min-height:0}</style></head>
-<body><p>The full TextTrace app, made by our team of three. <a href="/projects/texttrace/">Back to the project page</a></p>
-<!-- The app has its own server, see original.py, so the bar sits around it and the app itself stays unchanged -->
-<iframe src="/apps/texttrace/" title="The full TextTrace app"></iframe>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>TextTrace, the full version · Si-Yu Fang</title><meta name="robots" content="noindex"><script src="/shared/shell.js"></script><link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/shared/base.css"><link rel="stylesheet" href="full/style.css"></head>
+<body class="whole" data-project="texttrace">
+<header class="top"><h1>TextTrace</h1><p class="soft">Our team of three made the original in Streamlit. This version is rebuilt for this site. <a href="https://github.com/RaphaFang/TextTrace">Original code</a></p><a href="/projects/texttrace/">Back to the project page</a></header>
+<main>
+ <div class="left">
+  <section class="panel" id="result" aria-label="Answer"><p class="soft always">Chance that AI wrote it</p><p class="big" id="pai">&nbsp;</p><div class="bar" aria-hidden="true"><i id="fill" style="width:0"></i></div><p id="say" aria-live="polite"></p>
+   <dl id="facts" hidden><div><dt>How much AI</dt><dd id="f-task"></dd></div><div><dt>Closest model</dt><dd id="f-model"></dd></div></dl></section>
+  <section class="panel text" aria-label="Text">
+   <div class="seg" role="group" aria-label="Choose a text"><button type="button" data-pick="alice" aria-pressed="false">Alice</button><button type="button" data-pick="ai" aria-pressed="true">By AI</button><button type="button" data-pick="mixed" aria-pressed="false">Alice by AI</button><button type="button" data-pick="own" aria-pressed="false">Your text</button></div>
+   <form id="form" hidden><label for="text">Paste an English text, best with 50 words or more.</label><textarea id="text" maxlength="20000" spellcheck="false"></textarea><p id="problem" role="alert"></p><div class="row"><button class="btn">Read it</button><span class="foot">It is not stored.</span></div></form>
+   <div id="shown"><p class="foot" id="truth"></p><div class="row"><span class="key"><span>Human</span><span style="--k:var(--c2)">AI</span></span><span class="soft num" id="count"></span></div>
+    <div id="words" tabindex="0" role="group" aria-label="The text. Coloured words push the answer. Arrow keys move, Enter keeps, Escape clears."></div><div class="row"><button type="button" class="btn quiet" id="edit">Edit the text</button><button type="button" id="picked" hidden></button></div><span id="spoken" aria-live="polite"></span></div>
+  </section>
+ </div>
+ <div class="right"><div id="bar" role="toolbar" aria-label="Views"><div data-views></div><div><button type="button" data-all="open">Open all</button><button type="button" data-all="close">Close all</button><button type="button" data-all="tidy">Tidy up</button></div></div>
+  <div id="canvas"><p class="none soft" hidden>Open a view with the buttons above.</p></div></div>
+</main>
+<script src="/projects.js"></script><script src="/shared/plotly.min.js"></script><script src="examples.js"></script><script type="module" src="full/app.js"></script>
 </body></html>

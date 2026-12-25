@@ -8,7 +8,7 @@ Personal portfolio site with projects people can try in the browser. One FastAPI
 docker compose up --build
 ```
 
-Then open http://localhost:8000. This also starts the full TextTrace app, which is made with Streamlit and is a second, larger image (573 MB). To run only the site: `docker compose up -d app`. Without Docker:
+Then open http://localhost:8000. Without Docker:
 
 ```bash
 pip install -r requirements.txt
@@ -24,10 +24,11 @@ python -m uvicorn app.main:app --reload --port 4173
 | `site/share/` | Pictures shown when a link is shared, made by `scripts/make_share_images.py` |
 | `readmes/` | README drafts for the source repositories |
 | `site/hero.js` | The dots at the top of the home page. They read their shapes from `site/covers.js`. |
-| `site/shared/` | Look and controls shared by every page |
+| `site/shared/` | Look and controls shared by every page. Also `plotly.min.js`, which only the full versions of TextTrace and Kolding load. |
 | `site/covers.js` | Home page pictures, made by `scripts/make_covers.py` from the projects' own data |
 | `projects/<id>/` | One folder per project: page, API and data. See [`projects/README.md`](projects/README.md). |
 | `projects/<id>/build_original.py` | Makes the full original pages of Taipei and Kolding from their sources |
+| `projects/texttrace/page/full/` | The full version of TextTrace: seven linked views, rebuilt here with FastAPI and Plotly.js |
 | `app/main.py` | Finds the project folders and serves everything |
 | `app/not_found.html` | The page people see at a wrong address |
 | `tests/` | Checks for the whole site. Each project folder has its own tests as well. |

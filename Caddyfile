@@ -1,15 +1,6 @@
 # Caddy gets and renews the HTTPS certificate by itself once the domain points to the server.
 raphaelfang.com {
-	handle /apps/texttrace/* {
-		reverse_proxy texttrace:8501
-	}
-	handle {
-		reverse_proxy app:8000
-	}
-	# If the TextTrace app is off, the site shows a short note in its place
-	handle_errors 502 503 504 {
-		reverse_proxy app:8000
-	}
+	reverse_proxy app:8000
 }
 www.raphaelfang.com {
 	redir https://raphaelfang.com{uri} permanent

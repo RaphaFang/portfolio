@@ -1,6 +1,6 @@
 # 交接入口：開新對話先讀這一頁
 
-**最後更新：2026-12-25**
+**最後更新：2026-12-26**
 
 這一頁記錄：現在做到哪、決定了什麼、還有什麼沒決定。怎麼跑、檔案在哪看 [`README.md`](README.md)，專案資料夾的規則看 [`projects/README.md`](projects/README.md)。
 
@@ -20,10 +20,14 @@
 - 三個專案頁有一個截圖區塊，點下去會到完整的原版頁面：Taipei 在 `/tdt/v1/`，Kolding 在 `/projects/kolding/original/`，TextTrace 在 `/projects/texttrace/full.html`。三個原版頁面的最上面都有一條列可以回到專案頁。
   - Taipei：專案頁不再有自己的示範，直接點進原本的介面。伺服器程式只剩 `projects/taipei/original.py`。介面由 `projects/taipei/build_original.py` 從來源 repo 產生。登入、付款都是示範，不收任何個人資料。`/tdt/v1/` 也是舊 README 裡那個失效的網址，上線後會重新可用。
   - Kolding：使用者本機 `refactored_v2` 的靜態版，由 `projects/kolding/build_original.py` 產生。沒有 AI 聊天、Google 表單和市政府標誌。
-  - TextTrace：Streamlit 有自己的伺服器，不能放進 FastAPI，所以是 `docker-compose.yml` 的第二個服務，在 `/apps/texttrace/`。`full.html` 用 iframe 包住它，上面加一條回到專案頁的列，隊友的程式不用改。只想開網站本身：`docker compose up -d app`。
+  - TextTrace：`full.html` 和 `page/full/` 是專為這個網站重做的完整版，用 FastAPI 加 Plotly.js，不再需要第二個 Docker 服務。七個視窗可以拖曳、縮放、開關，在一個視窗選字，其他視窗會一起標示。手機上視窗直排，不能拖曳。視窗的程式在 `page/full/windows.js`，圖表在 `charts.js`，連動在 `links.js`，說明文字在 `views.js`。使用者 GitHub 上的 `TextTrace` 維持 Streamlit，不要改。
+    - 和 Streamlit 版比過：248 篇文字（44,505 個字）每個字後的答案最多差 0.00005，672 種篩選組合的準確率表和錯誤數完全相同。
+    - 唯一刻意不同的地方：網站在 AI 機率 50% 以上就說是 AI，和測試結果用同一條規則。原版是取五個答案裡機率最高的一個。240 篇 SIG 範例裡有 11 篇結果不同（50% 規則對 228 篇，原版規則對 222 篇）。視窗的說明有寫。
+    - 原版的「隨機 SIG 文字」按鈕換成網站自己的三篇範例，因為資料集裡有真實郵件和新聞當事人。
+  - Plotly 3.3.0 在 `site/shared/plotly.min.js`（4.8 MB，壓縮後約 1.5 MB），只有 TextTrace 完整版和 Kolding 原版會載入。專案頁不用 Plotly。
 - 網址打錯時會看到自己的 404 頁（`app/not_found.html`），列出九個可以打開的專案。`/api/` 和缺少的檔案仍然回傳 JSON。專案網址結尾少了 `/` 會自動轉過去。檔案不能叫 `site/404.html`，否則 StaticFiles 會連 API 和圖片都回傳那一頁。
 - 用 Docker 打包，`docker-compose.yml` 有本機和伺服器兩種跑法，伺服器用 Caddy 處理 HTTPS。
-- **色調和第一屏（2026-12-25 使用者定案，在分支 `a24-look`，還沒合併到 main）**：整站是黑白，圖表的第二個顏色是紅色，設定都在 `site/shared/base.css` 最上面。靈感是 A24 片頭：首頁的名字、選到的詞和點，邊緣有紅、黃、青、藍的色散，點移動時會拖出光束（`site/hero.js`）。只借用色散的原理，沒有用 A24 的標誌或字型。名字本身是一層純黑或純白的字，紅藍色邊是放在後面的兩份副本。不要改回用混色模式疊出黑色：瀏覽器用螢幕的色域混色，在 P3 廣色域螢幕（例如 Mac 內建螢幕）會變成紫紅色。說明文字提到顏色時要寫 red，不要再寫 orange 或 blue。
+- **色調和第一屏（2026-12-25 使用者定案，在分支 `a24-look`，還沒合併到 main；`texttrace-fastapi` 從它分出來，也包含這些 commit）**：整站是黑白，圖表的第二個顏色是紅色，設定都在 `site/shared/base.css` 最上面。靈感是 A24 片頭：首頁的名字、選到的詞和點，邊緣有紅、黃、青、藍的色散，點移動時會拖出光束（`site/hero.js`）。只借用色散的原理，沒有用 A24 的標誌或字型。名字本身是一層純黑或純白的字，紅藍色邊是放在後面的兩份副本。不要改回用混色模式疊出黑色：瀏覽器用螢幕的色域混色，在 P3 廣色域螢幕（例如 Mac 內建螢幕）會變成紫紅色。說明文字提到顏色時要寫 red，不要再寫 orange 或 blue。
   - 網站圖示是黑底白字。分享預覽圖（`site/share/`）是深色版。
 - 還沒有部署。目標網域是 `raphaelfang.com`（使用者已買）。這個 repo 是 private。
 
@@ -39,12 +43,12 @@
 
 | # | 問題 | 目前的做法 |
 | --- | --- | --- |
-| 1 | 德國雲端是哪一家、什麼規格？ | 沒有寫死任何一家。2026-12-24 縮小後重建，在本機的 Docker（arm64）裡，網站用約 260 到 370 MB 記憶體，映像檔 437 MB。TextTrace 完整版縮小後，使用中約 230 MB（最早 504 MB），映像檔 573 MB（最早 1.19 GB）。建議至少 2 GB 記憶體，九個專案頁都打得開。還沒在伺服器上試過 |
+| 1 | 德國雲端是哪一家、什麼規格？ | 沒有寫死任何一家。2026-12-26 起只剩一個容器。在本機的 Docker（arm64）裡，剛啟動並讀過 20 篇長文後約 210 MB 記憶體，跑久了量過 260 到 370 MB，映像檔 438 MB。拿掉的 TextTrace Streamlit 容器原本約 215 MB 記憶體、573 MB 映像檔。建議至少 2 GB 記憶體，九個專案頁都打得開。還沒在伺服器上試過 |
 | 2 | 要不要放 email？ | 網站只放 LinkedIn 和 GitHub。履歷上的 email 和電話都沒有放 |
 | 3 | 報告裡隊友的名字能不能公開？ | 使用者決定用「Anonymous teammate 1」這類佔位。Genes、Life expectancy、TextTrace 的 PDF 都已改好，email 和學號都刪掉。TextTrace 報告裡的 repo 網址改成使用者的 fork。原檔沒動 |
 | 4 | Bitcoin 接下來的方向 | 已做好「離均線異常遠時提醒」。提醒只在網站上，`Crypto-Insights` 沒有改 |
 | 5 | 來源 repo 的 README | 使用者 2026-12-25 已把 `short-readme`（`sdu-25-final-team-project`）和 `finished-dashboard`（`hackathon_2026`）合併到 main，之後又自己調整了 `hackathon_2026` 的 README。其他四份（annual-reports、diabetes、body-fat、genes）使用者同一天自己貼上去，已逐份比對，內容和 `readmes/` 的草稿相同。這一項完成 |
-| 6 | TextTrace 自己的 repo | 已推到 `RaphaFang/TextTrace` 的 main（commit `c554a8b`）。使用者同意改載入模型的方式，所以 `models/classifier.py` 改用 numpy，另外加了 `models/detector.npz` 和 `scripts/pack_detector.py`。隊友其他的程式和 README 都沒動，README 裡列的模型檔名還是舊的。網站的 Code 連結和 `docker-compose.yml` 都改用這個 fork。不用 FastAPI 重做 |
+| 6 | TextTrace 自己的 repo | 已推到 `RaphaFang/TextTrace` 的 main（commit `c554a8b`）。使用者同意改載入模型的方式，所以 `models/classifier.py` 改用 numpy，另外加了 `models/detector.npz` 和 `scripts/pack_detector.py`。隊友其他的程式和 README 都沒動，README 裡列的模型檔名還是舊的。網站的 Code 連結用這個 fork。使用者 2026-12-26 決定：GitHub 上的維持 Streamlit，不再改動；FastAPI 加 Plotly 的版本只放在這個 repo |
 | 7 | 論文要不要也放一張 Coming soon 卡片 | 目前只寫在 About 和 Education |
 
 ## 和報告不一致的地方
@@ -108,7 +112,7 @@
 - 分享用的預覽圖（`site/share/`）要等 `raphaelfang.com` 上線後，LinkedIn 才抓得到。上線後要實際貼一次網址確認。
 - 九個專案的來源 repo 都有 README 了（2026-12-25）。Kolding 的 README 寫 May 2026，網站寫 May 2025。`bodyfat` 的資料檔（`examdata.csv`、`examdata2.csv`）在使用者本機的 `SDU-2026-spring/817_statistic_modeling`，是課程提供的資料，不公開。README 草稿和網頁都寫明由課程提供。
 - `hackathon_2026` 的 Getty 圖庫照片（`koldi_Hack/frontend/assets/forecast_banner.jpg`）已從 main 刪掉，原本的位置改成純色。舊 commit 裡仍然有，使用者說沒關係。同一個資料夾還有幾張來源不明的照片沒處理。
-- TextTrace 完整版從 `c554a8b` 起也用 Inter，字型檔在 fork 的 `static/`，不連 Google。Inter 比原本的 Source Sans 寬，所以在 `visuals/shared/css.py` 縮成 92%。
+- GitHub 上的 TextTrace（Streamlit）從 `c554a8b` 起也用 Inter，字型檔在 fork 的 `static/`，不連 Google。Inter 比原本的 Source Sans 寬，所以在 `visuals/shared/css.py` 縮成 92%。
 - Taipei 原版的來源 repo 仍有密碼存明文、價格由瀏覽器送出的問題。使用者決定先不處理。網站上的版本沒有這兩個問題。
 - 還沒確認德國的伺服器連得到 Binance。連不到時頁面會說明，圖停在最後的價格。
 - 只能跑一個 uvicorn worker，因為 DuckDB 檔一次只能有一個程式寫入。
@@ -119,6 +123,7 @@
 
 | 日期 | 決定 | 原因 |
 | --- | --- | --- |
+| 2026-12-26 | TextTrace 完整版在這個 repo 用 FastAPI 加 Plotly.js 重做，拿掉 Streamlit 容器 | 使用者決定，取代 2026-12-24「維持 Streamlit」的決定。整個網站只剩一個容器。GitHub 上的 TextTrace 不動 |
 | 2026-12-25 | 刪掉 `drafts/`、最外層的 `media/`、`scripts/make_charts.py`、`scripts/stock-diagram.html`，和四條已合併的分支（`interactive-site`、`finished-dashboard`、`short-readme`、`main-0svo46`） | 使用者同意。網站沒有用到。要找舊檔案，看 commit `8102956` |
 | 2026-12-25 | 加上自己的 404 頁 | 使用者同意。原本只顯示一行程式碼，`/projects/diabetes` 這種少了結尾 `/` 的網址也會打不開 |
 | 2026-12-25 | 全站改用 Inter，字型檔放在 repo 裡 | 使用者要好閱讀、能打包上雲端的字型。原本用系統字型，每台電腦看起來不一樣。實際頁面比過 Atkinson Hyperlegible Next（數字 0 有斜線，數字多的頁面看起來亂）、Source Sans 3（同樣字級看起來偏小）和 Inter |

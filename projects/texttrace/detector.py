@@ -8,7 +8,7 @@ from pathlib import Path
 
 import numpy as np
 
-PART, MOST = 150, 600  # trained on 150-word texts, so a longer text is read in parts
+PART, MOST = 150, 1500  # trained on 150-word texts, so a longer text is read in parts
 TASKS = ["polish", "rewrite", "generate", "scratch"]  # from a little AI to only AI
 
 with np.load(Path(__file__).parent / "model.npz") as saved:
@@ -99,7 +99,7 @@ def read(text):
     five, six = (join(np.concatenate(p), parts) for p in (five, six))
     gaps = [text[a.end():b.start()].count("\n") for a, b in zip(found, found[1:len(words)])]
     return {
-        "words": words, "breaks": [0] + [min(2, g) for g in gaps], "total": len(found),
+        "words": words, "breaks": [0] + [min(2, g) for g in gaps], "total": len(found), "part": PART,
         "push": np.concatenate(push).round(4).tolist(),
         "ai": (1 - five[:, _human]).round(4).tolist(),
         "tasks": five[:, _tasks].round(4).tolist(), "models": six.round(4).tolist(),

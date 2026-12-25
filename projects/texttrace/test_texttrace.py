@@ -12,7 +12,8 @@ from projects.texttrace.router import router
 app = FastAPI()
 app.include_router(router)
 client = TestClient(app)
-PAGE = (Path(__file__).parent / "page/page.js").read_text()
+HERE = Path(__file__).parent
+PAGE = (HERE / "page/examples.js").read_text()
 
 
 def example(name):
@@ -58,20 +59,51 @@ def test_pushes_add_up_to_the_answer():
 
 
 def test_long_odd_and_empty_texts():
-    d = read("word " * 700)
-    assert len(d["words"]) == len(d["ai"]) == len(d["push"]) == 600 and d["total"] == 700
+    d = read("word " * 1600)
+    assert len(d["words"]) == len(d["ai"]) == len(d["push"]) == 1500 and d["total"] == 1600
     assert read("Hi 😀\n\nthere")["breaks"] == [0, 0, 2]
     assert client.post("/read", json={"text": "  \n"}).status_code == 422
-    assert client.post("/read", json={"text": "a" * 8001}).status_code == 422
+    assert client.post("/read", json={"text": "a" * 20001}).status_code == 422
 
 
-def test_link_to_the_full_app(monkeypatch):
-    from fastapi.testclient import TestClient
-    from projects.texttrace import original
+def chosen(**choice):
+    r = client.get("/tests", params=choice)
+    assert r.status_code == 200
+    return r.json()
 
-    c = TestClient(original.app, follow_redirects=False)
-    monkeypatch.setattr(original, "CHECK", "http://127.0.0.1:9")
-    r = c.get("/")
-    assert r.status_code == 503 and "not running" in r.text
-    monkeypatch.setattr(original.urllib.request, "urlopen", lambda *a, **k: open("/dev/null"))
-    assert c.get("/").headers["location"] == original.LOCAL
+
+def test_choosing_test_texts():
+    every, checked = chosen(), client.get("/checked").json()
+    for question in ("written", "task", "model"):
+        assert chosen(question=question)["texts"] == checked[question]["texts"]
+    total = lambda d: sum(map(sum, d["texts"]))
+    assert total(every) == sum(g["texts"] for g in every["sources"]) == 59039
+    # The parts add up to the whole, and a bar says the same as the table for that bar alone
+    parts = [chosen(picked=[g["source"]]) for g in every["sources"]]
+    assert sum(map(total, parts)) == 59039
+    for g, part in zip(every["sources"], parts):
+        assert total(part) == g["texts"] and part["right"] == pytest.approx(1 - g["wrong"] / g["texts"])
+        assert part["sources"] == every["sources"]  # what can be picked does not follow what is picked
+    years = [g for g in every["years"] if g["source"] == "ICLR"]
+    assert sum(g["texts"] for g in years) == next(g["texts"] for g in every["sources"] if g["source"] == "ICLR")
+    g = years[0]
+    assert total(chosen(picked=[f"ICLR {g['year']}"])) == g["texts"]
+    assert total(chosen(source="ICLR", writer="human")) == sum(chosen(source="ICLR")["texts"][0])
+
+
+def test_empty_and_wrong_choices():
+    d = chosen(question="model", writer="human")  # texts by people have no AI model
+    assert d["right"] is None and d["sources"] == [] and not any(map(sum, d["texts"]))
+    assert client.get("/tests", params={"source": "x' or 1=1"}).status_code == 422
+    assert not any(map(sum, chosen(picked=["x' or 1=1 --"])["texts"]))
+
+
+def test_full_version_has_every_file():
+    page = (HERE / "page/full.html").read_text()
+    files = re.findall(r'(?:src|href)="(full/[^"]+|examples\.js)"', page)
+    assert "full/app.js" in files and "full/style.css" in files
+    for f in (HERE / "page/full").glob("*.js"):
+        files += ["full/" + x for x in re.findall(r'from "\./([^"]+)"', f.read_text())]
+    assert all((HERE / "page" / f).is_file() for f in files)
+    assert "/shared/plotly.min.js" in page and (HERE.parents[1] / "site/shared/plotly.min.js").is_file()
+    assert "plotly" not in (HERE / "page/index.html").read_text()  # the project page stays light
