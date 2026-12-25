@@ -16,13 +16,13 @@
 .shown{grid-area:shown;margin-top:8px;font-size:15px;line-height:22px;color:var(--soft);min-height:84px}.shown a{display:block;width:fit-content;font-weight:600;padding-block:8px 6px}.shown span{display:block}
 @container(max-width:320px){.shown{min-height:106px}}
 
-/* White light through a lens: the name is drawn three times, in red, green and blue. Where they meet it is white,
-   and away from the point in focus (--fx, hero.js) they come apart. On paper the same thing happens with three inks. */
+/* A name seen through a lens: a red and a blue copy lie behind it, and away from the point in focus (--fx, hero.js) they
+   come out at the edges. The name itself is one plain colour on top. It must not be made by blending the copies: browsers
+   blend in the colours of the screen, so on a wide-colour (P3) screen the sum was purple instead of black. */
 @property --split{syntax:"<number>";inherits:true;initial-value:.009}
-.lit{position:relative;width:fit-content;isolation:isolate;color:#0f0;white-space:nowrap;filter:saturate(.72) drop-shadow(0 0 16px light-dark(transparent,rgb(255 255 255/.13)));animation:focus 1.5s cubic-bezier(.16,.8,.24,1) both}
-.lit::before,.lit::after{content:attr(data-t);content:attr(data-t)/"";position:absolute;inset:0;color:#f00;mix-blend-mode:screen;transform-origin:var(--fx,50%) 60%;transform:scale(calc(1 + var(--split)));filter:blur(1.1px)}
-.lit::after{color:#00f;transform:scale(calc(1 - var(--split)))}
-[data-theme=light] .lit{color:#f0f;mix-blend-mode:multiply}[data-theme=light] .lit::before,[data-theme=light] .lit::after{color:#0ff;mix-blend-mode:multiply}[data-theme=light] .lit::after{color:#ff0}
+.lit{position:relative;width:fit-content;isolation:isolate;color:light-dark(#000,#fff);white-space:nowrap;filter:drop-shadow(0 0 16px light-dark(transparent,rgb(255 255 255/.13)));animation:focus 1.5s cubic-bezier(.16,.8,.24,1) both}
+.lit::before,.lit::after{content:attr(data-t);content:attr(data-t)/"";position:absolute;inset:0;z-index:-1;color:light-dark(#19c3dd,#f0301c);transform-origin:var(--fx,50%) 60%;transform:scale(calc(1 + var(--split)));filter:blur(1.1px)}
+.lit::after{color:light-dark(#f0532d,#2f49ff);transform:scale(calc(1 - var(--split)))}
 @keyframes focus{from{--split:.05}}
 #dots{filter:saturate(.72)}[data-theme=light] #dots{mix-blend-mode:multiply}
 .said a.on{color:var(--ink);text-shadow:-1px 0 1px light-dark(rgb(0 190 220/.8),rgb(240 60 40/.8)),1px 0 1px light-dark(rgb(235 60 30/.7),rgb(50 90 255/.9))}
