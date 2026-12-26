@@ -29,9 +29,10 @@
 - 用 Docker 打包，`docker-compose.yml` 有本機和伺服器兩種跑法，伺服器用 Caddy 處理 HTTPS。
 - **色調和第一屏（2026-12-25 使用者定案，2026-12-26 和 TextTrace 重做一起合併到 main，merge commit `2db9397`）**：整站是黑白，圖表的第二個顏色是紅色，設定都在 `site/shared/base.css` 最上面。靈感是 A24 片頭：首頁的名字、選到的詞和點，邊緣有紅、黃、青、藍的色散，點移動時會拖出光束（`site/hero.js`）。只借用色散的原理，沒有用 A24 的標誌或字型。名字本身是一層純黑或純白的字，紅藍色邊是放在後面的兩份副本。不要改回用混色模式疊出黑色：瀏覽器用螢幕的色域混色，在 P3 廣色域螢幕（例如 Mac 內建螢幕）會變成紫紅色。說明文字提到顏色時要寫 red，不要再寫 orange 或 blue。
   - 網站圖示是黑底白字。分享預覽圖（`site/share/`）是深色版。
-- **2026-12-26 已上線，先只用 IP：http://193.182.132.162 ，沒有 HTTPS。** 伺服器上有一個不在 git 裡的 `docker-compose.override.yml`，把 80 port 直接接到網站。改用網域之前要先刪掉它，否則 Caddy 拿不到 80 port。網站本身沒有用到任何 AWS 服務。這個 repo 是 private。
-- **網域是 `all-at-once.here`**（使用者 2026-12-26 買的，DNS 在 Cloudflare，免費方案）。還沒有 A 記錄。`@` 和 `www` 的 A 記錄要指到伺服器，並設成 DNS only（灰色雲），讓 Caddy 自己拿憑證。`.here` 整個網域尾碼在瀏覽器的 HSTS 預載名單裡，所以瀏覽器只會用 HTTPS 開，憑證沒好之前網站打不開。舊網域 `raphaelfang.com`（GoDaddy 註冊，到 2027-06-22，nameserver 在 AWS Route 53）網站不再使用。
+- **2026-12-26 已上線：https://all-at-once.here 。** Caddy 自己申請和更新 HTTPS 憑證，`www` 會轉到主網域。直接打伺服器 IP（`http://193.182.132.162`）的人也轉到網域，規則在 `Caddyfile` 最下面，下一次部署後生效。`https://` 加 IP 打不開是正常的，因為憑證只給網域。網站本身沒有用到任何 AWS 服務。這個 repo 是 private。
+- **網域是 `all-at-once.here`**（使用者 2026-12-26 買的，DNS 在 Cloudflare，免費方案）。`@` 和 `www` 都指到伺服器，設成 DNS only（灰色雲），HTTPS 由 Caddy 負責。`.here` 整個網域尾碼在瀏覽器的 HSTS 預載名單裡，所以瀏覽器只會用 HTTPS 開，憑證失效時網站就打不開。舊網域 `raphaelfang.com`（GoDaddy 註冊，到 2027-06-22，nameserver 在 AWS Route 53）網站不再使用。
 - 伺服器是 Webdock，Ubuntu 24.04、x86、1.6 GB 記憶體、14 GB 硬碟、沒有 swap。預裝的 Nginx、MariaDB、PHP、FTP、Redis、Memcached 使用者 2026-12-26 都停用了，80 和 443 已空出來。部署方式：伺服器用唯讀的 deploy key 從 GitHub 抓 `main`，在伺服器上建 image，放在 `~/project/portfolio`。步驟在 `README.md`。
+- **自動部署**：`.github/workflows/deploy.yml` 在每個 PR 跑測試，合併到 `main` 後測試通過就登入伺服器跑 `scripts/deploy.sh`。只改 `.md` 不會觸發。登入用專用的鑰匙，伺服器限制它只能做部署。私鑰放在 GitHub 的 secret `DEPLOY_KEY`，由使用者設定。2026-12-26 在 Mac 上用替代的伺服器完整試過，還沒在 GitHub 和真正的伺服器上跑過。
 
 ## 規矩（使用者定的）
 
@@ -112,7 +113,7 @@
 - Bitcoin 的首頁圖是 2026-12-24 的 15 分鐘價格，不是即時的。圖下方有寫日期。
 - 電腦上只在 Chrome 測過。使用者 2026-12-24 用自己的手機看過，回報都正常。電腦版 Safari、Firefox 和螢幕閱讀器還沒測。
 - 換頁很快、電腦又很忙時，Chrome 的 console 偶爾有一則「ViewTransition opt-in disabled」。瀏覽器只是略過那次換頁動畫，不影響使用。
-- 分享用的預覽圖（`site/share/`）要等 `all-at-once.here` 上線後，LinkedIn 才抓得到。上線後要實際貼一次網址確認。
+- 分享用的預覽圖（`site/share/`）`all-at-once.here` 已上線，還沒實際貼到 LinkedIn 確認。
 - 九個專案的來源 repo 都有 README 了（2026-12-25）。Kolding 的 README 寫 May 2026，網站寫 May 2025。`bodyfat` 的資料檔（`examdata.csv`、`examdata2.csv`）在使用者本機的 `SDU-2026-spring/817_statistic_modeling`，是課程提供的資料，不公開。README 草稿和網頁都寫明由課程提供。
 - `hackathon_2026` 的 Getty 圖庫照片（`koldi_Hack/frontend/assets/forecast_banner.jpg`）已從 main 刪掉，原本的位置改成純色。舊 commit 裡仍然有，使用者說沒關係。同一個資料夾還有幾張來源不明的照片沒處理。
 - GitHub 上的 TextTrace（Streamlit）從 `c554a8b` 起也用 Inter，字型檔在 fork 的 `static/`，不連 Google。Inter 比原本的 Source Sans 寬，所以在 `visuals/shared/css.py` 縮成 92%。
@@ -127,6 +128,8 @@
 
 | 日期 | 決定 | 原因 |
 | --- | --- | --- |
+| 2026-12-26 | 合併到 `main` 就自動部署，用 GitHub Actions | 使用者要求，不想每次登入伺服器 pull 再重建 |
+| 2026-12-26 | HTTPS 由 Caddy 負責，Cloudflare 只管 DNS。打 IP 的人轉到網域 | 從訪客到伺服器全程加密，也不用綁在 Cloudflare。沒有這條規則時，Caddy 會把 IP 轉到 `https://` 加 IP，那裡沒有憑證，會出錯 |
 | 2026-12-26 | 改用新網域 `all-at-once.here`，DNS 在 Cloudflare | 使用者新買的，取代把 `raphaelfang.com` 的 DNS 搬回 GoDaddy 的計畫 |
 | 2026-12-26 | 先用 IP 上線，網域之後再接。不再依賴 AWS | 使用者決定 |
 | 2026-12-26 | 伺服器從 GitHub 抓 `main`，自己建 image | 使用者決定。也試過從 Mac 用 SSH 直接傳 image 的腳本（`scripts/deploy.sh`，在 commit `d48456c`），沒有採用 |
@@ -198,4 +201,4 @@
 
 1. 使用者看過每一頁，確認文字和角色描述。
 2. 回答上面的問題，特別是第 1 題。
-3. 在 Cloudflare 加 A 記錄，再到伺服器刪掉 `docker-compose.override.yml`、啟動 Caddy，讓 `https://all-at-once.here` 上線。
+3. 把網址貼到 LinkedIn，確認預覽圖和文字都正確。
