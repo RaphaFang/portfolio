@@ -123,6 +123,7 @@
 
 | 日期 | 決定 | 原因 |
 | --- | --- | --- |
+| 2026-12-26 | 所有專案放在同一個 FastAPI 容器，符合五個條件之一才拆出去。條件寫在 `projects/README.md` | 使用者問以後專案變多時這樣好不好，看過實測後同意。小專案載入時各多 0 到 10 MB 記憶體，TextTrace 約 100 MB，整個網站約 295 MB |
 | 2026-12-26 | TextTrace 完整版在這個 repo 用 FastAPI 加 Plotly.js 重做，拿掉 Streamlit 容器 | 使用者決定，取代 2026-12-24「維持 Streamlit」的決定。整個網站只剩一個容器。GitHub 上的 TextTrace 不動 |
 | 2026-12-25 | 刪掉 `drafts/`、最外層的 `media/`、`scripts/make_charts.py`、`scripts/stock-diagram.html`，和四條已合併的分支（`interactive-site`、`finished-dashboard`、`short-readme`、`main-0svo46`） | 使用者同意。網站沒有用到。要找舊檔案，看 commit `8102956` |
 | 2026-12-25 | 加上自己的 404 頁 | 使用者同意。原本只顯示一行程式碼，`/projects/diabetes` 這種少了結尾 `/` 的網址也會打不開 |

@@ -38,3 +38,21 @@ One folder per project. The folder name is the project `id` in `site/projects.js
 - Plain, short English in the first person. Say what the thing does and what its limits are. No slogans and no em dashes.
 - Every figure comes from the source repository or report. Never invent a result, a role or a quote. If a demo is a lighter version of the original, say so on the page.
 - Errors from the API show a short message on the page, not a blank area.
+
+## One container, and when to split
+
+All projects run in one FastAPI container. That is on purpose: they share five Python packages, and a small project adds about 0 to 10 MB of memory when it loads. TextTrace adds about 100 MB because of its model (measured 2026-12-26).
+
+A new project stays in this container unless at least one of these is true:
+
+1. It needs very large packages or models, such as PyTorch, or more than about 500 MB of memory for itself.
+2. It is not written in Python, or it needs a package version that conflicts with `requirements.txt`.
+3. It needs a server of its own, such as Kafka or PostgreSQL.
+4. It keeps the processor busy for a long time and would slow down the other pages.
+5. It runs code that visitors send, which has to be isolated.
+
+First check if the heavy part can run on your own computer. Diabetes and TextTrace are trained there, and the site only holds the small, finished model.
+
+To split a project, add a service to `docker-compose.yml` with its own `mem_limit`, and send its address to it in the `Caddyfile`. The other projects do not change.
+
+What the shared container means: if one router fails to load, only that project is off. If one project uses up the memory or crashes the process, the whole site stops.
