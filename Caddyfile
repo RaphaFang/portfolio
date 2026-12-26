@@ -5,3 +5,7 @@ all-at-once.here {
 www.all-at-once.here {
 	redir https://all-at-once.here{uri} permanent
 }
+# People who open the server's IP address are sent to the domain
+:80 {
+	redir https://all-at-once.here{uri} permanent
+}
