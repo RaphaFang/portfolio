@@ -64,8 +64,8 @@ def test_top_of_home_page_shows_every_open_project(client):
 def test_shared_link_has_picture_and_text(client, address, image):
     """If this fails after a change in projects.js, run scripts/make_share_images.py."""
     tags = dict(re.findall(r'<meta (?:property|name)="([^"]+)" content="([^"]*)">', client.get(address).text))
-    assert tags["og:url"] == "https://raphaelfang.com" + address and tags["description"]
-    assert tags["og:image"] == f"https://raphaelfang.com/share/{image}.png"
+    assert tags["og:url"] == "https://all-at-once.here" + address and tags["description"]
+    assert tags["og:image"] == f"https://all-at-once.here/share/{image}.png"
     assert client.get(f"/share/{image}.png").content[:4] == b"\x89PNG"
     if image != "home":
         p = next(p for p in OPEN if p["id"] == image)
