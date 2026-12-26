@@ -21,6 +21,7 @@ python -m uvicorn app.main:app --reload --port 4173
 | --- | --- |
 | `site/projects.js` | The list of projects: name, text, topic, technology, status. Edit this for most changes. |
 | `site/index.html`, `site/home.js` | Home page |
+| `site/cv.pdf` | The CV behind the button on the home page. Made by `scripts/make_cv.py`, which takes out the phone number. Never add the full CV to this repository. |
 | `site/share/` | Pictures shown when a link is shared, made by `scripts/make_share_images.py` |
 | `readmes/` | README drafts for the source repositories |
 | `site/hero.js` | The dots at the top of the home page. They read their shapes from `site/covers.js`. |
