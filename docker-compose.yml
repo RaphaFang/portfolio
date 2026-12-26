@@ -1,5 +1,5 @@
 # Local:   docker compose up --build          http://localhost:8000
-# Server:  scripts/deploy.sh sends the finished image and this file there    https://raphaelfang.com
+# Server:  docker compose --profile web up -d --build    https://raphaelfang.com
 name: portfolio
 # Docker keeps every log line unless it is told to stop
 x-logs: &logs {driver: json-file, options: {max-size: 10m, max-file: "3"}}

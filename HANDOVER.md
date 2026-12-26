@@ -30,7 +30,7 @@
 - **色調和第一屏（2026-12-25 使用者定案，2026-12-26 和 TextTrace 重做一起合併到 main，merge commit `2db9397`）**：整站是黑白，圖表的第二個顏色是紅色，設定都在 `site/shared/base.css` 最上面。靈感是 A24 片頭：首頁的名字、選到的詞和點，邊緣有紅、黃、青、藍的色散，點移動時會拖出光束（`site/hero.js`）。只借用色散的原理，沒有用 A24 的標誌或字型。名字本身是一層純黑或純白的字，紅藍色邊是放在後面的兩份副本。不要改回用混色模式疊出黑色：瀏覽器用螢幕的色域混色，在 P3 廣色域螢幕（例如 Mac 內建螢幕）會變成紫紅色。說明文字提到顏色時要寫 red，不要再寫 orange 或 blue。
   - 網站圖示是黑底白字。分享預覽圖（`site/share/`）是深色版。
 - 還沒有部署。目標網域是 `raphaelfang.com`（使用者已買，DNS 在 AWS Route 53，2026-12-26 還沒有 A 記錄）。這個 repo 是 private。
-- 伺服器是 Webdock，Ubuntu 24.04、x86、1.6 GB 記憶體、14 GB 硬碟、沒有 swap。預裝的 Nginx、MariaDB、PHP、FTP、Redis、Memcached 使用者 2026-12-26 都停用了，80 和 443 已空出來。部署用 `scripts/deploy.sh`：在 Mac 上建 x86 的 image，用 SSH 傳過去，伺服器上沒有原始碼。步驟在 `README.md`。
+- 伺服器是 Webdock，Ubuntu 24.04、x86、1.6 GB 記憶體、14 GB 硬碟、沒有 swap。預裝的 Nginx、MariaDB、PHP、FTP、Redis、Memcached 使用者 2026-12-26 都停用了，80 和 443 已空出來。部署方式：伺服器用唯讀的 deploy key 從 GitHub 抓 `main`，在伺服器上建 image，放在 `~/project/portfolio`。步驟在 `README.md`。
 
 ## 規矩（使用者定的）
 
@@ -126,7 +126,7 @@
 
 | 日期 | 決定 | 原因 |
 | --- | --- | --- |
-| 2026-12-26 | 部署時從 Mac 直接傳 image，不用 GitHub，也不用 image 倉庫 | 使用者想只用 Docker image，更新也不頻繁。以後更新變多，再改用倉庫和自動部署 |
+| 2026-12-26 | 伺服器從 GitHub 抓 `main`，自己建 image | 使用者決定。也試過從 Mac 用 SSH 直接傳 image 的腳本（`scripts/deploy.sh`，在 commit `d48456c`），沒有採用 |
 | 2026-12-26 | 首頁第一屏加 CV 按鈕，放在名字和說明下面 | 使用者要求。放進 repo 前先拿掉電話，因為 git 會留住每個舊版本。email 保留 |
 | 2026-12-26 | 所有專案放在同一個 FastAPI 容器，符合五個條件之一才拆出去。條件寫在 `projects/README.md` | 使用者問以後專案變多時這樣好不好，看過實測後同意。小專案載入時各多 0 到 10 MB 記憶體，TextTrace 約 100 MB，整個網站約 295 MB |
 | 2026-12-26 | TextTrace 完整版在這個 repo 用 FastAPI 加 Plotly.js 重做，拿掉 Streamlit 容器 | 使用者決定，取代 2026-12-24「維持 Streamlit」的決定。整個網站只剩一個容器。GitHub 上的 TextTrace 不動 |
