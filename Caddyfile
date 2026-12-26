@@ -1,7 +1,7 @@
 # Caddy gets and renews the HTTPS certificate by itself once the domain points to the server.
-raphaelfang.com {
+all-at-once.here {
 	reverse_proxy app:8000
 }
-www.raphaelfang.com {
-	redir https://raphaelfang.com{uri} permanent
+www.all-at-once.here {
+	redir https://all-at-once.here{uri} permanent
 }
