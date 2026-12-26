@@ -6,17 +6,35 @@
 <script src="/shared/shell.js"></script><link rel="stylesheet" href="/shared/base.css">
 <style>
 /* First screen: name, a list of subjects, and dots that take the shape of the project you point at (hero.js).
-   Phones: dots above the list, so a finger does not cover them. Wide: list on the left, dots beside it. */
-.top{display:grid;grid-template:"name" auto "role" auto "dots" minmax(230px,1fr) "shown" auto "said" auto/1fr;padding-inline:4px;min-height:min(820px,calc(100svh - 150px))}
-.top h1{grid-area:name;font-size:clamp(50px,12.4cqw,116px);line-height:.98;letter-spacing:-.05em;padding-right:52px;margin-left:-.04em}
+   Phones: dots above the list, so a finger does not cover them. */
+.top{display:grid;grid-template:"name" auto "role" auto "dots" minmax(230px,1fr) "shown" auto "said" auto/minmax(0,1fr);padding-inline:4px;min-height:min(820px,calc(100svh - 150px))}
+.top h1{grid-area:name;font-size:clamp(50px,12.4cqw,116px);line-height:.98;letter-spacing:-.05em;margin-left:-.04em}
 .top>.soft{grid-area:role;margin-top:12px;font-size:clamp(17px,2.3cqw,21px);line-height:1.4;letter-spacing:-.01em}
 .said{grid-area:said;margin-top:20px}.said ul{margin-top:6px}
-.said a{display:block;padding:7px 0;font-size:23px;line-height:1.2;font-weight:600;letter-spacing:-.02em;color:var(--soft);text-decoration:none;transition:color .2s;-webkit-touch-callout:none}.said a.on{color:var(--tint)}
+.said a{display:block;padding:7px 0;font-size:23px;line-height:1.2;font-weight:600;letter-spacing:-.02em;color:var(--soft);text-decoration:none;transition:color .2s;-webkit-touch-callout:none}
 .field-of-dots{grid-area:dots;position:relative;margin-top:24px}#dots{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
-.shown{grid-area:shown;margin-top:8px;font-size:15px;line-height:22px;color:var(--soft);min-height:84px}.shown a{display:block;width:fit-content;font-weight:600;text-decoration:none;padding-block:8px 6px}.shown span{display:block}
+.shown{grid-area:shown;margin-top:8px;font-size:15px;line-height:22px;color:var(--soft);min-height:84px}.shown a{display:block;width:fit-content;font-weight:600;padding-block:8px 6px}.shown span{display:block}
 @container(max-width:320px){.shown{min-height:106px}}
-@container(min-width:640px){.top{grid-template:"name name" auto "role role" auto "said dots" minmax(300px,1fr) "said shown" auto/auto minmax(0,1fr);column-gap:clamp(28px,4.6cqw,44px);min-height:min(760px,calc(100svh - 150px))}
-.said,.field-of-dots{margin-top:44px}.said a{padding:6px 0;font-size:clamp(22px,2.8cqw,26px);line-height:1.22;white-space:nowrap}}
+
+/* A name seen through a lens: a red and a blue copy lie behind it, and away from the point in focus (--fx, hero.js) they
+   come out at the edges. The name itself is one plain colour on top. It must not be made by blending the copies: browsers
+   blend in the colours of the screen, so on a wide-colour (P3) screen the sum was purple instead of black. */
+@property --split{syntax:"<number>";inherits:true;initial-value:.009}
+.lit{position:relative;width:fit-content;isolation:isolate;color:light-dark(#000,#fff);white-space:nowrap;filter:drop-shadow(0 0 16px light-dark(transparent,rgb(255 255 255/.13)));animation:focus 1.5s cubic-bezier(.16,.8,.24,1) both}
+.lit::before,.lit::after{content:attr(data-t);content:attr(data-t)/"";position:absolute;inset:0;z-index:-1;color:light-dark(#19c3dd,#f0301c);transform-origin:var(--fx,50%) 60%;transform:scale(calc(1 + var(--split)));filter:blur(1.1px)}
+.lit::after{color:light-dark(#f0532d,#2f49ff);transform:scale(calc(1 - var(--split)))}
+@keyframes focus{from{--split:.05}}
+#dots{filter:saturate(.72)}[data-theme=light] #dots{mix-blend-mode:multiply}
+.said a.on{color:var(--ink);text-shadow:-1px 0 1px light-dark(rgb(0 190 220/.8),rgb(240 60 40/.8)),1px 0 1px light-dark(rgb(235 60 30/.7),rgb(50 90 255/.9))}
+@media(forced-colors:active){.lit::before,.lit::after{display:none}}
+
+/* Phones: the name fills the width, with room for the theme button above it */
+@container(max-width:639px){.top{padding-top:44px}.top h1{font-size:21.5cqw}}
+/* Wide: everything in the middle, and the list below the dots in three columns */
+@container(min-width:640px){.top{grid-template:"name" auto "role" auto "dots" minmax(280px,1fr) "shown" auto "said" auto/minmax(0,1fr);justify-items:center;text-align:center;min-height:min(800px,calc(100svh - 150px))}
+.top h1{font-size:clamp(84px,17cqw,156px)}.field-of-dots{width:min(100%,640px)}.shown{min-height:0}.shown a{margin-inline:auto}
+.said{position:relative;width:100%;margin-top:28px;text-align:left}.said>p{position:absolute;clip-path:inset(50%);white-space:nowrap}
+.said ul{display:grid;grid-template-rows:repeat(3,auto);grid-auto-flow:column;justify-content:space-between}.said a{padding:5px 0;font-size:clamp(17px,2.2cqw,20px);line-height:1.25;white-space:nowrap}}
 #about>p{max-width:680px}
 /* One order of importance: section, then the name of the project, then the rest */
 section>h2{font-size:32px;letter-spacing:-.022em}h3.sub{font-size:15px;color:var(--soft);padding:26px 4px 0}
@@ -35,7 +53,7 @@ section>h2{font-size:32px;letter-spacing:-.022em}h3.sub{font-size:15px;color:var
 @container(min-width:640px){.row{grid-template-columns:128px 1fr;gap:18px}.rows{padding-inline:20px}.when{grid-template-columns:230px 1fr;gap:20px}.cert{grid-template-columns:112px 1fr}}
 </style></head><body>
 <main id="main">
- <header class="top" id="home"><h1>Si-Yu Fang</h1><p class="soft">MSc Data Science student. Data engineering and backend.</p>
+ <header class="top" id="home"><h1 class="lit" data-t="Si-Yu Fang">Si-Yu Fang</h1><p class="soft">MSc Data Science student. Data engineering and backend.</p>
   <div class="said"><p class="soft">I have worked with</p>
    <ul><li><a data-dots="bitcoin">live Bitcoin prices</a></li><li><a data-dots="reports">Danish annual reports</a></li><li><a data-dots="texttrace">text written by AI</a></li><li><a data-dots="diabetes">health surveys</a></li><li><a data-dots="kolding">city parking</a></li><li><a data-dots="genes">gene activity</a></li><li><a data-dots="bodyfat">body measurements</a></li><li><a data-dots="lifeexpectancy">two centuries of life expectancy</a></li><li><a data-dots="taipei">travel in Taipei</a></li></ul></div>
   <div class="field-of-dots"><canvas id="dots" aria-hidden="true"></canvas></div>

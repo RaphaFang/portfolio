@@ -27,9 +27,11 @@ np.savez_compressed(here / "model.npz", **out)
 
 (here / "data.duckdb").unlink(missing_ok=True)
 with duckdb.connect(str(here / "data.duckdb")) as db:
+    # Only the conference reviews have a year. It is in their id, such as ICLR2017-...
     db.execute("""create table answers as
-        select case when source = 'peer_review' then 'Peer reviews' when source like 'aita%' then 'Reddit posts'
-                    when source = 'oeq' then 'Questions' else 'Mixed texts' end as source,
-               label, task, model, case when p_ai >= 0.5 then 'ai' else 'human' end as said, pred_task, pred_model, count(*)::int as texts
+        select case when source = 'peer_review' then regexp_extract(id, '^(ICLR|NeurIPS)[0-9]{4}-', 1) when source like 'aita%' then 'Reddit posts'
+                    when source = 'oeq' then 'Questions' when source = 'mirage_dig' then 'MIRAGE DIG' when source = 'mirage_sig' then 'MIRAGE SIG' end as source,
+               nullif(regexp_extract(id, '^(?:ICLR|NeurIPS)([0-9]{4})-', 1), '')::smallint as year,
+               label, task, case when label = 'human' then 'human' else model end as writer, case when p_ai >= 0.5 then 'ai' else 'human' end as said, pred_task, pred_model, count(*)::int as texts
         from read_parquet(?) group by all order by all""", [str(src / "data/app_inputs/corpus_predictions.parquet")])
     print(db.sql("select sum(texts), count(*), avg(((said = 'human') = (label = 'human'))::int) from answers"))

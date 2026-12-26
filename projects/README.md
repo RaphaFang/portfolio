@@ -8,7 +8,8 @@ One folder per project. The folder name is the project `id` in `site/projects.js
 | `page/report.pdf` | Optional report. Names and emails of other people are removed. |
 | `router.py` | Optional. Exposes `router = APIRouter()`, served at `/api/<id>/`. Pass `lifespan=` for background work. |
 | `original.py` | Optional. The full original app: its `app` is served under its `PATH`. Made or explained by `build_original.py`. |
-| `page/full.webp` | Optional. Picture of that full page, 1600 by 1000, inside `<a class="leave">` on the project page. |
+| `page/full.html`, `page/full/` | Optional. A full version that was rebuilt for this site, with its own scripts and styles. Only TextTrace has one. |
+| `page/full.webp` | Optional. Picture of the full page, 1600 by 1000, inside `<a class="leave">` on the project page. |
 | `build_data.py` | Rebuilds `data.duckdb` from the source repository. Takes the source path as an argument. |
 | `data.duckdb` | Small, read-only results. Never raw personal data. |
 
@@ -31,8 +32,8 @@ One folder per project. The folder name is the project `id` in `site/projects.js
 
 ## Rules
 
-- Use the classes in `site/shared/base.css` (`panel`, `group`, `cols`, `stats`, `big`, `seg`, `field`, `switch`, `btn`, `note`, `tbl`, `svg.chart`, `key`). Add page CSS only for what is missing. No other CSS or JS libraries, no web fonts, no CDN.
-- Glass is only for the floating bar. No gradients, glows, emoji, coloured blocks or decorative icons. Colour means something: blue is interactive or the main series, orange the second series.
+- Use the classes in `site/shared/base.css` (`panel`, `group`, `cols`, `stats`, `big`, `seg`, `field`, `switch`, `btn`, `note`, `tbl`, `svg.chart`, `key`). Add page CSS only for what is missing. No other CSS or JS libraries, no web fonts, no CDN. One exception: full versions may load `/shared/plotly.min.js` (4.8 MB). Project pages may not.
+- Glass is only for the floating bar. No gradients, glows, emoji, coloured blocks or decorative icons. Colour means something: white (black in the light theme) is interactive or the main series, red the second series.
 - Works at 375 px wide, in light and dark, with a keyboard, and with reduced motion. No sideways page scroll.
 - Plain, short English in the first person. Say what the thing does and what its limits are. No slogans and no em dashes.
 - Every figure comes from the source repository or report. Never invent a result, a role or a quote. If a demo is a lighter version of the original, say so on the page.

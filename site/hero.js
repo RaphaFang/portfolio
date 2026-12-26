@@ -64,7 +64,7 @@
         for (let x = step / 2; x < W; x += step) {
           p.x = (x - ox) / sx;
           p.y = (y - oy) / sy;
-          if (el.isPointInFill(p)) put(p.x, p.y, 1.4, "blue", 0.42);
+          if (el.isPointInFill(p)) put(p.x, p.y, 1.4, "main", 0.42);
         }
     });
     all("sheet").forEach((el) =>
@@ -77,20 +77,20 @@
     );
     all("line").forEach((el) =>
       along(el, Math.round(Math.min(420, W / 2))).forEach((p) =>
-        put(p.x, p.y, 1.9, "blue"),
+        put(p.x, p.y, 1.9, "main"),
       ),
     );
     all("ticks").forEach((el) =>
-      along(el, 520).forEach((p) => put(p.x, p.y, 1.2, "orange")),
+      along(el, 520).forEach((p) => put(p.x, p.y, 1.2, "mark")),
     );
     svg.querySelectorAll("rect.grey,rect.hot,rect.mark").forEach((el) => {
       const x = +el.getAttribute("x"),
         y = +el.getAttribute("y") + 4,
         w = +el.getAttribute("width"),
         c = el.classList.contains("hot")
-          ? "blue"
+          ? "main"
           : el.classList.contains("mark")
-            ? "orange"
+            ? "mark"
             : "grey";
       for (let i = 0; i < w; i += 7)
         for (const d of c == "grey" ? [0] : [-3, 3])
@@ -102,7 +102,7 @@
         +el.getAttribute("cx"),
         +el.getAttribute("cy"),
         el.getAttribute("r") * (c.contains("mark") ? 1 : 0.95 * unit),
-        c.contains("mark") ? "orange" : c.contains("grey") ? "grey" : "blue",
+        c.contains("mark") ? "mark" : c.contains("grey") ? "grey" : "main",
       );
     });
     all("big").forEach((el) =>
@@ -155,8 +155,8 @@
   const paint = () => {
     const s = getComputedStyle(canvas);
     for (const [k, v] of [
-      ["blue", "--c1"],
-      ["orange", "--c2"],
+      ["main", "--c1"],
+      ["mark", "--c2"],
       ["grey", "--c0"],
       ["ink", "--ink"],
     ]) {
@@ -167,14 +167,43 @@
         .map(Number);
     }
   };
+  /* A dot is white light: a red, a green and a blue one on top of each other. They come apart away from the point in focus,
+     and a dot that moves leaves a streak, red in front and blue behind. On paper the same is done with three inks. */
+  const LENS = 0.007,
+    STREAK = 0.022,
+    SPAN = [
+      [-0.3, 1],
+      [-0.65, 0.65],
+      [-1, 0.3],
+    ];
   const draw = () => {
     g.clearRect(0, 0, W, H);
+    const ink = R.dataset.theme == "light",
+      fx = mouse ? mouse.x : W / 2,
+      fy = mouse ? mouse.y : H / 2;
+    g.globalCompositeOperation = ink ? "multiply" : "lighter";
+    g.lineCap = "round";
     for (const d of dots) {
       if (d.a < 0.02 || d.r < 0.1) continue;
-      g.fillStyle = `rgba(${d.c[0] | 0},${d.c[1] | 0},${d.c[2] | 0},${d.a})`;
-      g.beginPath();
-      g.arc(d.x, d.y, d.r, 0, 7);
-      g.fill();
+      const lx = (d.x - fx) * LENS,
+        ly = (d.y - fy) * LENS,
+        fast = Math.hypot(d.vx, d.vy) * STREAK,
+        most = fast > 60 ? (60 / fast) * STREAK : STREAK,
+        mx = d.vx * most,
+        my = d.vy * most;
+      g.lineWidth = d.r * 2;
+      for (let j = 0; j < 3; j++) {
+        const c = ink ? [255, 255, 255] : [0, 0, 0],
+          x = d.x + lx * (1 - j),
+          y = d.y + ly * (1 - j),
+          [from, to] = SPAN[j];
+        c[j] = d.c[j] | 0;
+        g.strokeStyle = `rgba(${c},${d.a})`;
+        g.beginPath();
+        g.moveTo(x + mx * from, y + my * from);
+        g.lineTo(x + mx * to + 0.01, y + my * to);
+        g.stroke();
+      }
     }
   };
   const jump = () => {
@@ -285,6 +314,14 @@
   canvas.addEventListener("pointerleave", () => {
     mouse = null;
     wake();
+  });
+
+  /* The name is sharp where the pointer is */
+  const name = document.querySelector(".lit");
+  $("home").addEventListener("pointermove", (e) => {
+    if (e.pointerType != "mouse" || calm.matches) return;
+    const b = name.getBoundingClientRect();
+    name.style.setProperty("--fx", ((e.clientX - b.left) / b.width) * 100 + "%");
   });
 
   paint();

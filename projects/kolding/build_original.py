@@ -65,7 +65,7 @@ dump("about", {"special": sorted(d for d in special if d > days[-1]), "first": d
 
 # 2. Pages
 plotly_js = pathlib.Path(plotly.__file__).parent / "package_data/plotly.min.js"
-shutil.copy(plotly_js, out / "plotly.min.js")
+shutil.copy(plotly_js, pathlib.Path(__file__).parents[2] / "site/shared/plotly.min.js")  # TextTrace uses it too
 NOTE = ('<div class="copy-note">Hackathon project. This is not an official site of Kolding Municipality. The data runs from 9 February to 8 May 2026, '
         'and parking use is simulated. The AI chat of the original is left out. <a href="/projects/kolding/">Back to the project page</a></div>')
 CSS = '''<link rel="stylesheet" href="/shared/fonts.css"><style>.copy-note{background:#17324d;color:#fff;font:500 14px/1.45 Inter,system-ui,sans-serif;padding:10px 20px;text-align:center}.photo-by{margin:0;padding:18px 20px;text-align:center;font:400 14px/1.5 Inter,system-ui,sans-serif;color:#5b6675}.photo-by a{color:inherit}.copy-note a{color:#fff;text-decoration:underline;white-space:nowrap}
@@ -88,7 +88,7 @@ used = set()
 for page in ("index", "city", "parking", "forecast", "kolding_quest"):
     s = (src / f"frontend/{page}.html").read_text()
     s = re.sub(r'<link[^>]*?fonts\.(googleapis|gstatic)\.com[^>]*?>', "", s, flags=re.S)
-    s = s.replace("https://cdn.plot.ly/plotly-2.35.2.min.js", "plotly.min.js").replace('<script src="plotly.min.js"></script>', '<script src="plotly.min.js"></script><script src="plotly-2.js"></script>')
+    s = s.replace("https://cdn.plot.ly/plotly-2.35.2.min.js", "/shared/plotly.min.js").replace('<script src="/shared/plotly.min.js"></script>', '<script src="/shared/plotly.min.js"></script><script src="plotly-2.js"></script>')
     s = re.sub(r'<div class="nav-left">.*?</div>', '<div class="nav-left"></div>', s, flags=re.S)
     s = re.sub(r'\s*<a href="event\.html">.*?</a>', "", s)
     s = re.sub(r'<button\s+id="chat-toggle".*?(?=<script)', "", s, flags=re.S)
@@ -137,7 +137,7 @@ for a, b in renamed.items():
 # 4. The three heatmaps each held a full copy of plotly. They share one now.
 (out / "plotly_heatmaps").mkdir()
 for f in (src / "frontend/plotly_heatmaps").glob("*.html"):
-    s = re.sub(r'<script type="text/javascript">/\*\*\s*\* plotly\.js.*?</script>', lambda m: '<script src="../plotly.min.js"></script>', f.read_text(), count=1, flags=re.S)
+    s = re.sub(r'<script type="text/javascript">/\*\*\s*\* plotly\.js.*?</script>', lambda m: '<script src="/shared/plotly.min.js"></script>', f.read_text(), count=1, flags=re.S)
     (out / "plotly_heatmaps" / f.name).write_text(s)
 
 # 5. Script: same functions, but the data comes from the files above
