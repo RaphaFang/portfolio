@@ -1,8 +1,14 @@
 # Local:   docker compose up --build          http://localhost:8000
 # Server:  docker compose --profile web up -d --build    https://raphaelfang.com
+name: portfolio
+# Docker keeps every log line unless it is told to stop
+x-logs: &logs {driver: json-file, options: {max-size: 10m, max-file: "3"}}
 services:
   app:
     build: .
+    image: portfolio-app
+    mem_limit: 1g
+    logging: *logs
     restart: unless-stopped
     ports: ["127.0.0.1:8000:8000"]
     volumes: ["data:/data"]
@@ -13,6 +19,8 @@ services:
   web:
     image: caddy:2-alpine
     profiles: ["web"]
+    mem_limit: 256m
+    logging: *logs
     restart: unless-stopped
     ports: ["80:80", "443:443"]
     volumes: ["./Caddyfile:/etc/caddy/Caddyfile:ro", "caddy:/data"]

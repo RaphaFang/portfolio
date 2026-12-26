@@ -29,7 +29,8 @@
 - 用 Docker 打包，`docker-compose.yml` 有本機和伺服器兩種跑法，伺服器用 Caddy 處理 HTTPS。
 - **色調和第一屏（2026-12-25 使用者定案，2026-12-26 和 TextTrace 重做一起合併到 main，merge commit `2db9397`）**：整站是黑白，圖表的第二個顏色是紅色，設定都在 `site/shared/base.css` 最上面。靈感是 A24 片頭：首頁的名字、選到的詞和點，邊緣有紅、黃、青、藍的色散，點移動時會拖出光束（`site/hero.js`）。只借用色散的原理，沒有用 A24 的標誌或字型。名字本身是一層純黑或純白的字，紅藍色邊是放在後面的兩份副本。不要改回用混色模式疊出黑色：瀏覽器用螢幕的色域混色，在 P3 廣色域螢幕（例如 Mac 內建螢幕）會變成紫紅色。說明文字提到顏色時要寫 red，不要再寫 orange 或 blue。
   - 網站圖示是黑底白字。分享預覽圖（`site/share/`）是深色版。
-- 還沒有部署。目標網域是 `raphaelfang.com`（使用者已買）。這個 repo 是 private。
+- 還沒有部署。目標網域是 `raphaelfang.com`（使用者已買，DNS 在 AWS Route 53，2026-12-26 還沒有 A 記錄）。這個 repo 是 private。
+- 伺服器是 Webdock，Ubuntu 24.04、x86、1.6 GB 記憶體、14 GB 硬碟、沒有 swap。預裝的 Nginx、MariaDB、PHP、FTP、Redis、Memcached 使用者 2026-12-26 都停用了，80 和 443 已空出來。部署方式：伺服器用唯讀的 deploy key 從 GitHub 抓 `main`，在伺服器上建 image，放在 `~/project/portfolio`。步驟在 `README.md`。
 
 ## 規矩（使用者定的）
 
@@ -43,7 +44,7 @@
 
 | # | 問題 | 目前的做法 |
 | --- | --- | --- |
-| 1 | 德國雲端是哪一家、什麼規格？ | 沒有寫死任何一家。2026-12-26 起只剩一個容器。在本機的 Docker（arm64）裡，剛啟動並讀過 20 篇長文後約 210 MB 記憶體，跑久了量過 260 到 370 MB，映像檔 438 MB。拿掉的 TextTrace Streamlit 容器原本約 215 MB 記憶體、573 MB 映像檔。建議至少 2 GB 記憶體，九個專案頁都打得開。還沒在伺服器上試過 |
+| 1 | 雲端是哪一家、什麼規格？ | 使用者選了 Webdock 最小的方案，已開好。2026-12-26 起只剩一個容器。在本機的 Docker（arm64）裡，剛啟動並讀過 20 篇長文後約 210 MB 記憶體，跑久了量過 260 到 370 MB，映像檔 438 MB。拿掉的 TextTrace Streamlit 容器原本約 215 MB 記憶體、573 MB 映像檔。還沒在伺服器上試過 |
 | 2 | 要不要放 email？ | 網站只放 LinkedIn 和 GitHub。首頁的 CV（`site/cv.pdf`）有 email，使用者 2026-12-26 決定保留，方便雇主聯絡。電話已真正刪除，不是蓋住 |
 | 3 | 報告裡隊友的名字能不能公開？ | 使用者決定用「Anonymous teammate 1」這類佔位。Genes、Life expectancy、TextTrace 的 PDF 都已改好，email 和學號都刪掉。TextTrace 報告裡的 repo 網址改成使用者的 fork。原檔沒動 |
 | 4 | Bitcoin 接下來的方向 | 已做好「離均線異常遠時提醒」。提醒只在網站上，`Crypto-Insights` 沒有改 |
@@ -125,6 +126,7 @@
 
 | 日期 | 決定 | 原因 |
 | --- | --- | --- |
+| 2026-12-26 | 伺服器從 GitHub 抓 `main`，自己建 image | 使用者決定。也試過從 Mac 用 SSH 直接傳 image 的腳本（`scripts/deploy.sh`，在 commit `d48456c`），沒有採用 |
 | 2026-12-26 | 首頁第一屏加 CV 按鈕，放在名字和說明下面 | 使用者要求。放進 repo 前先拿掉電話，因為 git 會留住每個舊版本。email 保留 |
 | 2026-12-26 | 所有專案放在同一個 FastAPI 容器，符合五個條件之一才拆出去。條件寫在 `projects/README.md` | 使用者問以後專案變多時這樣好不好，看過實測後同意。小專案載入時各多 0 到 10 MB 記憶體，TextTrace 約 100 MB，整個網站約 295 MB |
 | 2026-12-26 | TextTrace 完整版在這個 repo 用 FastAPI 加 Plotly.js 重做，拿掉 Streamlit 容器 | 使用者決定，取代 2026-12-24「維持 Streamlit」的決定。整個網站只剩一個容器。GitHub 上的 TextTrace 不動 |
@@ -193,4 +195,4 @@
 
 1. 使用者看過每一頁，確認文字和角色描述。
 2. 回答上面的問題，特別是第 1 題。
-3. 租好伺服器後，照 `README.md` 的步驟部署到 `raphaelfang.com`。
+3. 照 `README.md` 的步驟部署到 `raphaelfang.com`。

@@ -53,8 +53,21 @@ python scripts/make_covers.py
 
 ## Put it online
 
-1. Point the DNS records of `raphaelfang.com` and `www.raphaelfang.com` to the server, and open ports 80 and 443.
-2. On the server, run `docker compose --profile web up -d --build`. Caddy gets the HTTPS certificate by itself.
+The server needs only Git and Docker. It reads this private repository with a deploy key that cannot write. Packages are installed inside the image, not on the server.
+
+1. Nothing else may use ports 80 and 443 on the server.
+2. On the server, make a key with `ssh-keygen -t ed25519` and add the `.pub` file under Settings, Deploy keys, without write access.
+3. `git clone git@github.com:RaphaFang/portfolio.git ~/project/portfolio`, then in that folder `docker compose up -d --build`. The site now runs, but only inside the server. To look at it from your own computer: `ssh -L 8080:localhost:8000 admin@SERVER`, then open http://localhost:8080.
+4. Point the DNS records of `raphaelfang.com` and `www.raphaelfang.com` to the server.
+5. `docker compose --profile web up -d --build` also starts Caddy, which gets the HTTPS certificate by itself.
+
+To update: merge to `main`, then on the server, in `~/project/portfolio`:
+
+```bash
+git pull && docker compose --profile web up -d --build && docker image prune -f && docker builder prune -af
+```
+
+If only the `Caddyfile` changed, also run `docker compose --profile web restart web`. To go back to an older version: `git switch --detach COMMIT`, then the same `docker compose` command. `git switch main` returns to the newest one.
 
 Demo orders are kept in the `data` volume for 24 hours, and Bitcoin prices for about two weeks. Everything else is read-only. Run one copy of the app only, because a DuckDB file allows one writing process.
 
