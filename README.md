@@ -53,8 +53,14 @@ python scripts/make_covers.py
 
 ## Put it online
 
-1. Point the DNS records of `raphaelfang.com` and `www.raphaelfang.com` to the server, and open ports 80 and 443.
-2. On the server, run `docker compose --profile web up -d --build`. Caddy gets the HTTPS certificate by itself.
+The server needs only Docker and the image. It holds no source code. `scripts/deploy.sh` builds the image for x86 on this computer and sends it over SSH.
+
+1. Nothing else may use ports 80 and 443 on the server.
+2. `scripts/deploy.sh admin@SERVER` starts the site, but only inside the server. To look at it: `ssh -L 8080:localhost:8000 admin@SERVER`, then open http://localhost:8080.
+3. Point the DNS records of `raphaelfang.com` and `www.raphaelfang.com` to the server.
+4. `scripts/deploy.sh admin@SERVER web` also starts Caddy, which gets the HTTPS certificate by itself. Use this command for every update from then on.
+
+The version before stays on the server. How to go back is written at the top of the script.
 
 Demo orders are kept in the `data` volume for 24 hours, and Bitcoin prices for about two weeks. Everything else is read-only. Run one copy of the app only, because a DuckDB file allows one writing process.
 
