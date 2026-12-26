@@ -1,7 +1,7 @@
 """Makes site/cv.pdf, the CV behind the button on the home page.
 
 Usage: python scripts/make_cv.py PATH_TO/CV.pdf
-The phone number and the email address are really taken out, with their links, not only covered. The source file is not changed.
+The phone number is really taken out, with its link, not only covered. The email address stays, so employers can write. The source file is not changed.
 Never copy the full CV into this repository: git keeps every old version.
 """
 import re
@@ -10,18 +10,17 @@ from pathlib import Path
 
 import pymupdf  # pip install pymupdf
 
-PRIVATE = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+|\+?\d[\d\s().-]{7,}\d")
+PHONE = re.compile(r"\+?\d[\d\s().-]{7,}\d")
 OUT = Path(__file__).resolve().parent.parent / "site" / "cv.pdf"
 
 
+def phones(text):
+    return [m for m in PHONE.findall(text) if len(re.sub(r"\D", "", m)) >= 8]
+
+
 def found(doc):
-    """Emails and phone numbers in the text and in the links."""
-    text = [m for p in doc for line in p.get_text().splitlines() for m in PRIVATE.findall(line) if "@" in m or len(re.sub(r"\D", "", m)) >= 8]
-    return text + [link["uri"] for p in doc for link in p.get_links() if link.get("uri", "").startswith(("mailto:", "tel:"))]
-
-
-def is_private(line):
-    return any("@" in m or len(re.sub(r"\D", "", m)) >= 8 for m in PRIVATE.findall(line))
+    """Phone numbers in the text and in the links."""
+    return [m for p in doc for line in p.get_text().splitlines() for m in phones(line)] + [x["uri"] for p in doc for x in p.get_links() if x.get("uri", "").startswith("tel:")]
 
 
 if __name__ == "__main__":
@@ -29,11 +28,11 @@ if __name__ == "__main__":
     print("taken out:", len(found(doc)), "places")
     for page in doc:
         for link in page.get_links():
-            if link.get("uri", "").startswith(("mailto:", "tel:")):
+            if link.get("uri", "").startswith("tel:"):
                 page.delete_link(link)
         for block in page.get_text("dict")["blocks"]:
             for line in block.get("lines", []):
-                if is_private("".join(s["text"] for s in line["spans"])):
+                if phones("".join(s["text"] for s in line["spans"])):
                     x0, y0, x1, y1 = line["bbox"]
                     page.add_redact_annot((x0 - 26, y0 - 4, x1, y1 + 4), fill=False)  # with the small icon before it
         page.apply_redactions(images=pymupdf.PDF_REDACT_IMAGE_NONE, graphics=pymupdf.PDF_REDACT_LINE_ART_REMOVE_IF_COVERED)

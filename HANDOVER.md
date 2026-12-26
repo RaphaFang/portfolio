@@ -44,7 +44,7 @@
 | # | 問題 | 目前的做法 |
 | --- | --- | --- |
 | 1 | 德國雲端是哪一家、什麼規格？ | 沒有寫死任何一家。2026-12-26 起只剩一個容器。在本機的 Docker（arm64）裡，剛啟動並讀過 20 篇長文後約 210 MB 記憶體，跑久了量過 260 到 370 MB，映像檔 438 MB。拿掉的 TextTrace Streamlit 容器原本約 215 MB 記憶體、573 MB 映像檔。建議至少 2 GB 記憶體，九個專案頁都打得開。還沒在伺服器上試過 |
-| 2 | 要不要放 email？ | 網站只放 LinkedIn 和 GitHub。首頁的 CV（`site/cv.pdf`）是網站版，電話和 email 都已真正刪除，不是蓋住 |
+| 2 | 要不要放 email？ | 網站只放 LinkedIn 和 GitHub。首頁的 CV（`site/cv.pdf`）有 email，使用者 2026-12-26 決定保留，方便雇主聯絡。電話已真正刪除，不是蓋住 |
 | 3 | 報告裡隊友的名字能不能公開？ | 使用者決定用「Anonymous teammate 1」這類佔位。Genes、Life expectancy、TextTrace 的 PDF 都已改好，email 和學號都刪掉。TextTrace 報告裡的 repo 網址改成使用者的 fork。原檔沒動 |
 | 4 | Bitcoin 接下來的方向 | 已做好「離均線異常遠時提醒」。提醒只在網站上，`Crypto-Insights` 沒有改 |
 | 5 | 來源 repo 的 README | 使用者 2026-12-25 已把 `short-readme`（`sdu-25-final-team-project`）和 `finished-dashboard`（`hackathon_2026`）合併到 main，之後又自己調整了 `hackathon_2026` 的 README。其他四份（annual-reports、diabetes、body-fat、genes）使用者同一天自己貼上去，已逐份比對，內容和 `readmes/` 的草稿相同。這一項完成 |
@@ -118,14 +118,14 @@
 - 還沒確認德國的伺服器連得到 Binance。連不到時頁面會說明，圖停在最後的價格。
 - 只能跑一個 uvicorn worker，因為 DuckDB 檔一次只能有一個程式寫入。
 - 玻璃邊緣的折射效果只有 Chromium 瀏覽器有，其他瀏覽器只有模糊和亮邊。
-- 2026-12-26 掃描過所有分支的每個檔案版本（503 個）、PDF、DuckDB 和圖片資訊：沒有密碼、金鑰、電話或身分證號。唯一的個人資料是 git commit 的作者 email，repo 公開後別人看得到。
+- 2026-12-26 掃描過所有分支的每個檔案版本（503 個）、PDF、DuckDB 和圖片資訊：沒有密碼、金鑰、電話或身分證號。個人資料只有 email：在 git commit 的作者欄位，和 `site/cv.pdf`。
 - 這個 repo 公開之前，先決定 `HANDOVER.md`、`CLAUDE.md` 要不要一起公開。舊的 `drafts/` 已刪除，但 git 歷史裡還在，裡面的人名和數字都是範例。
 
 ## 做過的決定
 
 | 日期 | 決定 | 原因 |
 | --- | --- | --- |
-| 2026-12-26 | 首頁第一屏加 CV 按鈕，放在名字和說明下面 | 使用者要求。放進 repo 前先拿掉電話和 email，因為 git 會留住每個舊版本 |
+| 2026-12-26 | 首頁第一屏加 CV 按鈕，放在名字和說明下面 | 使用者要求。放進 repo 前先拿掉電話，因為 git 會留住每個舊版本。email 保留 |
 | 2026-12-26 | 所有專案放在同一個 FastAPI 容器，符合五個條件之一才拆出去。條件寫在 `projects/README.md` | 使用者問以後專案變多時這樣好不好，看過實測後同意。小專案載入時各多 0 到 10 MB 記憶體，TextTrace 約 100 MB，整個網站約 295 MB |
 | 2026-12-26 | TextTrace 完整版在這個 repo 用 FastAPI 加 Plotly.js 重做，拿掉 Streamlit 容器 | 使用者決定，取代 2026-12-24「維持 Streamlit」的決定。整個網站只剩一個容器。GitHub 上的 TextTrace 不動 |
 | 2026-12-25 | 刪掉 `drafts/`、最外層的 `media/`、`scripts/make_charts.py`、`scripts/stock-diagram.html`，和四條已合併的分支（`interactive-site`、`finished-dashboard`、`short-readme`、`main-0svo46`） | 使用者同意。網站沒有用到。要找舊檔案，看 commit `8102956` |

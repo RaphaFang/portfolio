@@ -112,11 +112,11 @@ def test_letters_come_from_this_site(client):
     assert not [f for f in text if re.search(r"fonts\.(googleapis|gstatic)\.com|use\.typekit", f.read_text())]
 
 
-def test_cv_button_and_no_private_contact(client):
+def test_cv_button_and_no_phone_number(client):
     assert 'class="btn cv" href="cv.pdf"' in client.get("/").text
     r = client.get("/cv.pdf")
     assert r.status_code == 200 and r.content[:4] == b"%PDF"
     pymupdf = pytest.importorskip("pymupdf")
     from scripts.make_cv import found
     doc = pymupdf.open(stream=r.content)
-    assert "Si-Yu Fang" in doc[0].get_text() and not found(doc)
+    assert "Si-Yu Fang" in doc[0].get_text() and "@" in doc[0].get_text() and not found(doc)
