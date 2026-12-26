@@ -3,3 +3,5 @@ httpx
 # Only for the build_data.py files, not for the site
 scikit-learn==1.9.0
 pandas
+# Only for scripts/make_cv.py
+pymupdf==2.2
