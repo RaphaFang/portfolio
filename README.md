@@ -61,13 +61,17 @@ The server needs only Git and Docker. It reads this private repository with a de
 4. In Cloudflare, add A records for `@` and `www` with the server's IP address, set to DNS only. Browsers open `.here` addresses with HTTPS only, so the site does not open by name before step 5.
 5. `docker compose --profile web up -d --build` also starts Caddy, which gets the HTTPS certificate by itself.
 
-To update: merge to `main`, then on the server, in `~/project/portfolio`:
+### Updates
 
-```bash
-git pull && docker compose --profile web up -d --build && docker image prune -f && docker builder prune -af
+GitHub does this by itself (`.github/workflows/deploy.yml`). Every pull request is tested. After a merge to `main` the tests run again, and if they pass, GitHub logs in to the server and runs `scripts/deploy.sh`. Changes in `.md` files alone do not start it. Results are under Actions on GitHub, where Run workflow also starts it by hand.
+
+The login uses its own key. The private part is the repository secret `DEPLOY_KEY`. The public part is one line in `~/.ssh/authorized_keys` on the server, which lets the key do nothing but update the site:
+
+```
+restrict,command="cd ~/project/portfolio && git pull --ff-only && exec bash scripts/deploy.sh" ssh-ed25519 AAAA...
 ```
 
-If only the `Caddyfile` changed, also run `docker compose --profile web restart web`. To go back to an older version: `git switch --detach COMMIT`, then the same `docker compose` command. `git switch main` returns to the newest one.
+To do the same by hand, on the server in `~/project/portfolio`: `git pull && bash scripts/deploy.sh`. To go back to an older version, revert the pull request on GitHub and merge that.
 
 Demo orders are kept in the `data` volume for 24 hours, and Bitcoin prices for about two weeks. Everything else is read-only. Run one copy of the app only, because a DuckDB file allows one writing process.
 
