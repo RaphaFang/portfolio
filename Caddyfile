@@ -1,7 +1,10 @@
 # Caddy gets and renews the HTTPS certificates by itself once each name points to the server.
-# Both sites run in the same container. The program looks at the address and answers with the right one (app/main.py).
-siyu.all-at-once.here, wu.all-at-once.here {
+# One block for each site: its name, then the service in docker-compose.yml and the port it listens on.
+siyu.all-at-once.here {
 	reverse_proxy siyu:8000
+}
+wu.all-at-once.here {
+	reverse_proxy wu:8000
 }
 # Until there is a page for both of us. Temporary on purpose: browsers remember a permanent one
 all-at-once.here, www.all-at-once.here {

@@ -5,8 +5,6 @@ Every folder in projects/ is one project:
   page/       static files, served under /projects/<folder>/
   original.py optional, the full original app: its `app` is served under its `PATH`
 Everything else comes from site/.
-
-Lexi Wu's site in yyw/ runs in this service too. The address decides which of the two sites answers.
 """
 import logging
 import mimetypes
@@ -16,7 +14,7 @@ from pathlib import Path
 from fastapi import FastAPI
 from fastapi.exception_handlers import http_exception_handler
 from fastapi.middleware.gzip import GZipMiddleware
-from fastapi.responses import FileResponse, PlainTextResponse, RedirectResponse
+from fastapi.responses import FileResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from starlette.exceptions import HTTPException
 
@@ -82,22 +80,3 @@ for folder in sorted(p for p in (ROOT / "projects").iterdir() if p.is_dir()):
         mount(f"/projects/{folder.name}", StaticFiles(directory=folder / "page", html=True))
 
 app.mount("/", StaticFiles(directory=ROOT / "site", html=True))
-
-try:
-    from yyw.app.main import app as wu
-except Exception:
-    logging.getLogger("uvicorn.error").exception("wu.all-at-once.here is off, yyw/ failed to load")
-    wu = PlainTextResponse("This site is off for the moment.", 503)
-
-
-class ByAddress:
-    """Addresses that start with wu. (wu.all-at-once.here, or wu.localhost on your own computer) go to the site in yyw/."""
-    def __init__(self, app):
-        self.app = app
-
-    async def __call__(self, scope, receive, send):
-        host = dict(scope.get("headers", [])).get(b"host", b"").lower()
-        await (wu if host.startswith(b"wu.") else self.app)(scope, receive, send)
-
-
-app.add_middleware(ByAddress)  # added last, so it comes first

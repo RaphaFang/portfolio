@@ -1,4 +1,4 @@
-/* Loaded after /shared/base.css. That is Siyu's stylesheet, and it carries the look of both sites: colours, letters,
+/* Loaded after /shared/base.css. That is Siyu's stylesheet, copied by scripts/copy_look.sh, and it carries the look of both sites: colours, letters,
    panels, buttons, the bar at the bottom, the list on the left and the light switch. Here is only what this site adds. */
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 ol{list-style:none}
@@ -7,7 +7,7 @@ ol{list-style:none}
 .skip{position:fixed;left:12px;top:-60px;z-index:9;background:var(--tint);color:var(--on-tint);padding:10px 16px;border-radius:12px}.skip:focus{top:12px}
 .links a{text-decoration:underline 1px color-mix(in srgb,currentColor 45%,transparent);text-underline-offset:4px}
 
-/* First screen. The same as in Siyu's site/index.html, so change both together. Only the size of the name on phones differs, because this name is shorter. */
+/* First screen. The same as in siyu/site/index.html, so change both together. Only the size of the name on phones differs, because this name is shorter. */
 .top{display:grid;grid-template:"name" auto "role" auto "dots" minmax(230px,1fr) "shown" auto "said" auto/minmax(0,1fr);padding-inline:4px;min-height:min(820px,calc(100svh - 150px))}
 .top h1{grid-area:name;font-size:clamp(50px,12.4cqw,116px);line-height:.98;letter-spacing:-.05em;margin-left:-.04em}
 .role{grid-area:role;margin-top:12px;display:grid;gap:16px;justify-items:start}.role .cv{min-height:44px;padding:0 20px;font-size:16px}.role p{font-size:clamp(17px,2.3cqw,21px);line-height:1.4;letter-spacing:-.01em}
@@ -30,7 +30,7 @@ ol{list-style:none}
 .said{position:relative;width:100%;margin-top:28px;text-align:left}.said>p{position:absolute;clip-path:inset(50%);white-space:nowrap}
 .said ul{display:grid;grid-template-rows:repeat(3,auto);grid-auto-flow:column;justify-content:space-between}.said a{padding:5px 0;font-size:clamp(17px,2.2cqw,20px);line-height:1.25;white-space:nowrap}}
 
-/* Home page: project cards, the short list by technology, and the lens in the bar. Also as in site/index.html */
+/* Home page: project cards, the short list by technology, and the lens in the bar. Also as in siyu/site/index.html */
 #about>p{max-width:680px}
 .home section>h2{font-size:32px;letter-spacing:-.022em}h3.sub{font-size:15px;color:var(--soft);padding:26px 4px 0}
 [data-sorted]{display:grid;gap:14px}.side [data-sorted]{display:block}

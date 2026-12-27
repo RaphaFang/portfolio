@@ -20,7 +20,7 @@
   if ($("lens")) homeBar();
   else { const fit = () => bend(bar, 10); fit(); addEventListener("resize", fit); }
 
-  /* The bar on the home page: tap, or press and slide the lens. The same as in Siyu's site/home.js, so change both together. */
+  /* The bar on the home page: tap, or press and slide the lens. The same as in siyu/site/home.js, so change both together. */
   function homeBar() {
     const btn = all("button", bar), lens = $("lens"), at = i => btn[i].offsetLeft, place = i => $(btn[i].dataset.t);
     let cur = 0, lock = 0, held = false, dragged = false, from = 0;

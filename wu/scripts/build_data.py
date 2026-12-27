@@ -3,7 +3,7 @@
 Only reads the originals, never changes them, and writes totals only: no cardholder,
 no single survey answer and not the name of the thesis case company.
 
-Run:  /opt/anaconda3/bin/python3 tools/build_data.py     (needs pandas, openpyxl and statsmodels)
+Run:  /opt/anaconda3/bin/python3 scripts/build_data.py     (needs pandas, openpyxl and statsmodels)
 """
 import gzip
 import json

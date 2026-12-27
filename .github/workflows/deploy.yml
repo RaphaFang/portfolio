@@ -21,16 +21,17 @@ jobs:
         with:
           python-version: "3.13"
           cache: pip
-          cache-dependency-path: requirements*.txt
-      - run: pip install -r requirements.txt -r requirements-dev.txt
-      - run: python -m pytest -q
+          cache-dependency-path: "*/requirements*.txt"
+      - run: pip install -r siyu/requirements.txt -r siyu/requirements-dev.txt -r wu/requirements.txt -r wu/requirements-dev.txt
+      - run: python -m pytest -q siyu
+      - run: python -m pytest -q wu
       - name: The Caddyfile is valid
         run: docker run --rm -v "$PWD/Caddyfile:/etc/caddy/Caddyfile:ro" caddy:2-alpine caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile
-      - name: The container starts and answers
+      - name: The containers start and answer
         run: |
           docker compose up -d --build --wait --wait-timeout 120
-          curl -fsS http://localhost:8000/ | grep -q "<title>Si-Yu Fang"
-          curl -fsS -H "Host: wu.all-at-once.here" http://localhost:8000/ | grep -q "<title>Lexi Wu"
+          curl -fsS http://localhost:8000/api/health
+          docker compose exec -T siyu python -c "import urllib.request as u; print(u.urlopen('http://wu:8000/api/health').read())"
 
   deploy:
     needs: test

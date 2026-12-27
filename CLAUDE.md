@@ -1,9 +1,6 @@
-# Portfolio site
+# Two sites in one repository
 
-Read `HANDOVER.md` first. It holds the current state, the user's rules and the open questions.
-
-- Never change the source repositories. Work from separate read-only copies outside this repo.
-- Every figure on the site must be traceable to a source repo. Never invent results, roles or experience.
-- Keep the design plain and professional.
-- When a decision is made, an open question is answered or the state changes, update `HANDOVER.md` in the same commit, including its date.
-- Write commit messages in English and `HANDOVER.md` in Traditional Chinese.
+- `siyu/` is Si-Yu's portfolio. Before working on it, read `siyu/CLAUDE.md` and `siyu/HANDOVER.md`.
+- `wu/` is Lexi Wu's portfolio. Before working on it, read `wu/README.md`.
+- Work only in the folder of the person you work for. Everything outside the two folders is shared, and a mistake there can stop both sites. Change it only when the task needs it, and say so.
+- Branches start with `siyu/` or `yyw/`. Write commit messages in English.

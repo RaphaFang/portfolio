@@ -9,7 +9,7 @@ from typing import Literal
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.gzip import GZipMiddleware
-from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, Response
+from fastapi.responses import HTMLResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from starlette.exceptions import HTTPException
@@ -18,7 +18,6 @@ from . import content, pictures
 
 HERE = Path(__file__).resolve().parent
 SITE = "https://wu.all-at-once.here"
-SIYU = HERE.parent.parent / "site"  # the look, the letters and the moving dots come from Siyu's site, so both stay alike
 DATA = {f.stem: json.loads(f.read_text()) for f in (HERE / "data").glob("*.json")}
 SLUGS = [p["slug"] for p in content.PROJECTS]
 MODELS = {"gpt": "GPT-4o", "gemini": "Gemini 2.5 Pro", "claude": "Claude Sonnet 4.6", "mistral": "Mistral Large"}
@@ -27,14 +26,7 @@ mimetypes.add_type("font/woff2", ".woff2")  # the small Python image does not kn
 app = FastAPI(title=content.PROFILE["name"], docs_url=None, redoc_url=None, openapi_url=None)
 app.add_middleware(GZipMiddleware, minimum_size=1000)
 app.mount("/static", StaticFiles(directory=HERE / "static"), name="static")
-
-
-@app.api_route("/shared/hero.js", methods=["GET", "HEAD"])
-def dots():
-    return FileResponse(SIYU / "hero.js")
-
-
-app.mount("/shared", StaticFiles(directory=SIYU / "shared"), name="shared")
+app.mount("/shared", StaticFiles(directory=HERE / "shared"), name="shared")  # copied from Siyu's site by scripts/copy_look.sh
 templates = Jinja2Templates(directory=HERE / "templates")
 
 

@@ -9,7 +9,6 @@ RUN pip install --no-cache-dir -r requirements.txt \
 COPY app app
 COPY projects projects
 COPY site site
-COPY yyw/app yyw/app
 USER portfolio
 VOLUME /data
 EXPOSE 8000

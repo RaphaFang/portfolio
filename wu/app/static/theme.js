@@ -1,4 +1,4 @@
-/* Runs before the page is drawn, so the right colours are there from the start. The same behaviour as Siyu's site/shared/shell.js. */
+/* Runs before the page is drawn, so the right colours are there from the start. The same behaviour as siyu/site/shared/shell.js. */
 {
   const root = document.documentElement, dark = matchMedia("(prefers-color-scheme:dark)"), calm = matchMedia("(prefers-reduced-motion:reduce)");
   const saved = () => { try { return localStorage.theme; } catch {} };

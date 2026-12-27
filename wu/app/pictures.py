@@ -1,6 +1,6 @@
 """The drawing of each project for the dots at the top of the home page, and for the short list by technology.
 
-The sizes and the class names are the ones that Siyu's site/hero.js and site/index.html use.
+The sizes and the class names are the ones that siyu/site/hero.js and siyu/site/index.html use.
 """
 WIDTH, HEIGHT = 480, 290
 

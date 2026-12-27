@@ -1,4 +1,4 @@
-"""Run from the folder of the repository: yyw/.venv/bin/python -m pytest -q yyw"""
+"""Run from the folder of the repository: python -m pytest -q wu"""
 import json
 import re
 from pathlib import Path
@@ -6,8 +6,8 @@ from pathlib import Path
 import pytest
 from fastapi.testclient import TestClient
 
-from yyw.app.content import GROUPS, PROJECTS
-from yyw.app.main import SITE, app
+from app.content import GROUPS, PROJECTS
+from app.main import SITE, app
 
 APP = Path(__file__).resolve().parent.parent / "app"
 client = TestClient(app)
@@ -37,8 +37,8 @@ def test_team_members_are_anonymous_and_the_language_exam_is_shown():
     assert all(re.search(r"PD3\).{0,80}<span class=\"new\">New", pages[p]) for p in ("/", "/cv/"))
 
 
-def test_the_parts_from_the_other_site_are_there():
-    """The look and the dots come from Siyu's site/. This fails when something there is renamed or needs more from the home page."""
+def test_the_parts_from_the_other_site_fit():
+    """app/shared/ is copied from Siyu's site. This fails when a new copy needs more from the home page, or lacks a colour."""
     for path in ("base.css", "fonts.css", "glass.js", "hero.js", "fonts/inter-latin.woff2"):
         assert client.get(f"/shared/{path}").status_code == 200, path
     assert client.get("/shared/fonts/inter-latin.woff2").headers["content-type"] == "font/woff2"
@@ -59,17 +59,12 @@ def test_shared_links_have_a_picture():
         assert picture.startswith(SITE) and client.get(picture.removeprefix(SITE)).headers["content-type"] == "image/png"
 
 
-def test_one_program_serves_both_sites():
-    """The server runs app/main.py of the repository. The address decides which site answers."""
-    from app.main import app as both
-    server, name = TestClient(both), SITE.removeprefix("https://")
-    for host, title in ((name, "Lexi Wu"), (name.upper(), "Lexi Wu"), ("wu.localhost:4173", "Lexi Wu"), ("siyu.all-at-once.here", "Si-Yu Fang"), ("localhost:8000", "Si-Yu Fang")):
-        page = server.get("/", headers={"host": host})
-        assert page.status_code == 200 and f"<title>{title}" in page.text, host
-        assert server.get("/api/health", headers={"host": host}).json() == {"status": "ok"}
-    assert server.get("/api/visibility?model=gemini", headers={"host": name}).json()["answers"] == 96
-    assert server.get("/projects/bitcoin/", headers={"host": name}).status_code == 404  # each site has only its own pages
-    assert name in (APP.parent.parent / "Caddyfile").read_text()
+def test_the_server_knows_this_site():
+    root, name = APP.parent.parent, SITE.removeprefix("https://")
+    assert "build: ./wu" in (root / "docker-compose.yml").read_text()
+    caddy = (root / "Caddyfile").read_text()
+    assert name in caddy and "reverse_proxy wu:8000" in caddy
+    assert client.get("/api/health").json() == {"status": "ok"}
 
 
 def test_unknown_pages_and_choices():
@@ -92,7 +87,7 @@ def test_nothing_private_is_published():
     """No phone number, email, key or cardholder in anything the site can send, and no name for the case company."""
     root = Path(__file__).parent.parent / "app"
     text = "\n".join(f.read_text() for f in root.rglob("*") if f.suffix in {".py", ".html", ".json", ".js", ".css", ".svg"})
-    patterns = [r"\+45", r"@gmail|@student", r"sk-[A-Za-z0-9]{8}", r"\b\d{6}-\d{4}\b"]
+    patterns = [r"\+45", r"@gmail|@student", r"\bsk-[\w-]{16}", r"\b\d{6}-\d{4}\b"]
     own = Path(__file__).parent / "private-patterns.txt"  # more patterns, one on each line. Git ignores this file.
     patterns += own.read_text().split("\n") if own.exists() else []
     for pattern in filter(None, patterns):

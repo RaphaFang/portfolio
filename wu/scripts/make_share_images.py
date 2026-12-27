@@ -1,8 +1,8 @@
 """Makes the pictures that LinkedIn and others show for a shared link: app/static/share/<project>.png and home.png.
 
-Start the site first (PORT=8003 ./run.sh), then: python tools/make_share_images.py [http://localhost:8003]
+Start the site first (PORT=8003 ./run.sh), then: python scripts/make_share_images.py [http://localhost:8003]
 Needs Google Chrome and the package websockets. Run it again after changing a name, a summary or a picture.
-Siyu's scripts/make_share_images.py does the same for the other site, with the same sizes.
+siyu/scripts/make_share_images.py does the same for the other site, with the same sizes.
 """
 import asyncio
 import base64
