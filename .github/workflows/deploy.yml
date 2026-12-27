@@ -27,7 +27,10 @@ jobs:
       - name: The Caddyfile is valid
         run: docker run --rm -v "$PWD/Caddyfile:/etc/caddy/Caddyfile:ro" caddy:2-alpine caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile
       - name: The container starts and answers
-        run: docker compose up -d --build --wait --wait-timeout 120 && curl -fsS http://localhost:8000/api/health
+        run: |
+          docker compose up -d --build --wait --wait-timeout 120
+          curl -fsS http://localhost:8000/ | grep -q "<title>Si-Yu Fang"
+          curl -fsS -H "Host: wu.all-at-once.here" http://localhost:8000/ | grep -q "<title>Lexi Wu"
 
   deploy:
     needs: test
@@ -48,5 +51,7 @@ jobs:
           echo "$HOST $HOST_KEY" > ~/.ssh/known_hosts
           (umask 077 && printf '%s\n' "$DEPLOY_KEY" > ~/.ssh/deploy)
           ssh -i ~/.ssh/deploy -o BatchMode=yes -o StrictHostKeyChecking=yes -o ServerAliveInterval=30 "admin@$HOST" deploy
-      - name: The site answers
-        run: curl -fsS --retry 12 --retry-delay 5 --retry-all-errors https://siyu.all-at-once.here/api/health
+      - name: Both sites answer
+        run: |
+          curl -fsS --retry 12 --retry-delay 5 --retry-all-errors https://siyu.all-at-once.here/api/health
+          curl -fsS --retry 12 --retry-delay 5 --retry-all-errors https://wu.all-at-once.here/api/health

@@ -1,0 +1,80 @@
+{% extends "project.html" %}
+{% block body %}
+{{ parts.embed("start", start) }}
+<section id="try">
+  <h2>See who gets named</h2>
+  <div class="panel" data-panel="visibility">
+    <div class="choices">
+      {{ parts.choice("model", "AI model", [("all", "All"), ("gpt", "GPT-4o"), ("gemini", "Gemini"), ("claude", "Claude"), ("mistral", "Mistral")], "all") }}
+      {{ parts.choice("language", "Question asked in", [("all", "Both"), ("EN", "English"), ("DA", "Danish")], "all") }}
+      {{ parts.choice("area", "The buyer needs help with", [("all", "All"), ("ERP", "ERP"), ("BI", "BI"), ("PLM", "PLM"), ("FS", "Field service")], "all") }}
+    </div>
+    <div class="stats" aria-live="polite">
+      <p><b data-out="per">{{ start.per_answer }}</b><span>companies named in an average answer</span></p>
+      <p><b data-out="different">{{ start.different }}</b><span>different companies in total</span></p>
+      <p class="hot"><b data-out="case">{{ start.case }} of {{ start.answers }}</b><span>answers name the case company</span></p>
+    </div>
+    <div><h3>Named most often</h3><div class="bars"></div></div>
+    <p class="foot">Share of answers that name the company. Software makers such as Microsoft count too. The case company stays anonymous on this site.</p>
+    <p class="foot" data-out="note" hidden>The numbers could not be loaded. Please try again.</p>
+  </div>
+</section>
+
+<section>
+  <h2>The question</h2>
+  <p class="question">Buyers now ask AI models which supplier to choose. If a company isn't in the answer, it may never get the call.</p>
+  <div class="prose"><p>I wanted to know what decides who gets named. So I wrote the questions that a manufacturer in Denmark would ask before choosing an IT consultancy, put them to four AI models, and followed one mid-sized consultancy through all the answers.</p></div>
+  {{ parts.figures([("32", "questions, half in Danish"), ("4", "AI models"), ("384", "answers")]) }}
+</section>
+
+<section>
+  <h2>How it works</h2>
+  {{ parts.steps([
+    ("Write", "32 buyer questions: four business areas, four ways of asking, two languages."),
+    ("Ask", "Each question three times to each model, always in a new conversation."),
+    ("Find", "A Python script finds every company name, using a list of known providers."),
+    ("Read", "Fixed rules decide if a company is recommended or only mentioned, and if the text says something specific."),
+    ("Check", "I coded 76 answers by hand and compared them with the script."),
+  ]) }}
+</section>
+
+<section>
+  <h2>One question, one real answer</h2>
+  <div class="facts card">
+    <div><p class="quiet">Question</p><p>Our finance team spends three days every month reconciling numbers between production and accounting, and we still find errors after closing. We're a discrete manufacturer with around 400 people across two plants in Denmark. Is this normal at our size, and which consultancy would be best to guide us on solving it?</p></div>
+    <div><p class="quiet">Model</p><p>Gemini 2.5 Pro, third try</p></div>
+    <div><p class="quiet">From the answer</p><p>“For Microsoft Dynamics, firms like <em>Columbus</em> or <mark>[the case company]</mark> are strong in Denmark.”</p></div>
+    <div><p class="quiet">Place</p><p>Eighth of ten service companies</p></div>
+    <div><p class="quiet">Result</p><p><em>Mentioned, not recommended.</em> The sentence doesn't say what the company is good at.</p></div>
+  </div>
+</section>
+
+<section id="findings">
+  <h2>What I found</h2>
+  {{ parts.finding("1 of 4", "AI models ever named the case company", "Only Gemini did, in 26 of its 96 answers. GPT-4o, Claude and Mistral never mentioned it.") }}
+  {{ parts.finding("5 or 12", "companies in an average answer", "The length of the shortlist depends on the model.", "GPT-4o names about five companies, Mistral about twelve.") }}
+  {{ parts.finding("17 vs 0", "of 24 Gemini answers: ERP and BI", "Being named for one service didn't carry over to another.", "Gemini named the company in 17 of 24 answers about ERP, and in none about business intelligence, although it sells both.") }}
+  {{ parts.finding("5 of 26", "mentions were a recommendation", "Being named is not the same as being chosen.", "In 16 of the 26 mentions, the text said nothing specific about the company.") }}
+</section>
+
+<section>
+  <h2>Can the script be trusted?</h2>
+  <div class="panel">
+    <h3>How often the script and I agreed, 76 answers</h3>
+    {{ parts.bars([("Which companies are named", 0.961, "96.1%", False), ("Recommended or only mentioned", 0.949, "94.9%", False), ("Specific or vague", 0.896, "89.6%", False)]) }}
+    <p class="foot">I checked the script myself. A second person might have judged some answers differently.</p>
+  </div>
+</section>
+
+<section>
+  <h2>The limits</h2>
+  <ul class="points">
+    <li>The three tries of one question are alike, so they count for less than three separate questions. The thesis treats them as separate, which makes its test results look too certain. If I draw whole questions again and again, Gemini's 27% becomes a range from {{ (data.visibility.range[0] * 100) | round | int }}% to {{ (data.visibility.range[1] * 100) | round | int }}%.</li>
+    <li>This is one company, one country and one week. The models are updated often, so the same questions may give other answers today.</li>
+    <li>I asked the models directly, without the apps that most buyers use. The apps may answer differently.</li>
+    <li>The thesis ends with advice for companies. I haven't tested if that advice works.</li>
+  </ul>
+</section>
+
+<p class="end">A company doesn't have one AI visibility. It has one for each model and each question.</p>
+{% endblock %}

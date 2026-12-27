@@ -1,0 +1,50 @@
+{% extends "project.html" %}
+{% block middle %}<a href="#look">{{ icon("look") }}Look</a><a href="#findings">{{ icon("findings") }}Choices</a>{% endblock %}
+{% macro window(file, alt, text) %}<figure class="window card"><img class="shot" src="{{ asset('img/' ~ file) }}" width="1280" height="800" alt="{{ alt }}" loading="lazy"><figcaption>{{ text }}</figcaption></figure>{% endmacro %}
+{% block body %}
+<section>
+  <h2>The idea</h2>
+  <p class="question">My thesis showed that AI models leave companies out. This service lets a company check it for itself.</p>
+  <div class="prose"><p>A marketing manager answers five short questions. The service then writes the questions that buyers would ask, puts them to an AI model, and reports who was named, how often, and in which words. It never tells the model the company's name, because that would sway the answer.</p>
+  <p>The study behind it is my thesis, <a href="/projects/ai-visibility/">Which companies does AI name?</a></p></div>
+</section>
+
+<section id="look">
+  <h2>A look inside</h2>
+  {{ window("discover-home.jpg", "The start page of Discover your AI Visibility: We help B2B companies get found when buyers ask AI", "The start page. On the right, how one AI answer is read, with an invented example.") }}
+  {{ window("discover-report.jpg", "A report page titled AI visibility review, with an assessment and three recommendations", "A sample report. It opens with a judgement and three things to do, and the numbers come after. The company and its numbers are invented.") }}
+  {{ window("discover-setup.jpg", "A form asking what the company sells and to whom", "The workspace. What a company sells, and how much each part matters, decides which questions are asked.") }}
+</section>
+
+<section>
+  <h2>How a check runs</h2>
+  {{ parts.steps([
+    ("Describe", "The company says what it sells, to whom and where."),
+    ("Write", "An AI model drafts the buyer questions."),
+    ("Ask", "Each question goes to the model on its own."),
+    ("Read", "The answers are searched for the company and its rivals."),
+    ("Report", "The result is stored and shown with a real quote."),
+  ]) }}
+</section>
+
+<section id="findings">
+  <h2>Choices I made</h2>
+  <div class="facts card">
+    <div><p class="quiet">One program</p><p>The site is a single Go program with a DuckDB file next to it, packed in Docker. There is little that can break.</p></div>
+    <div><p class="quiet">A daily budget</p><p>Every question costs money, so the program works out the highest possible cost first and stops when the day's limit is reached.</p></div>
+    <div><p class="quiet">Easy to extend</p><p>Claude is the first AI model that is connected. Another one needs one new file and one new line.</p></div>
+    <div><p class="quiet">No false proof</p><p>The sample report says it itself: a better result after a change to the website doesn't prove that the change caused it.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>Where it stands</h2>
+  <ul class="points">
+    <li>It is a prototype. It runs on my own computer and isn't open to the public.</li>
+    <li>The prices and the sample report are examples.</li>
+    <li>Only one AI model is connected so far. My thesis shows why four would be better.</li>
+  </ul>
+</section>
+
+<p class="end">A study is useful once. A tool can ask the same questions again next month.</p>
+{% endblock %}

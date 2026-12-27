@@ -1,0 +1,28 @@
+{# The small pictures on the homepage cards. All but the menu are drawn from the project's own data. #}
+{% import "parts.html" as parts %}
+
+{% macro visibility() %}{% set ns = namespace(rows=[]) %}
+{% for key, name in models.items() %}{% set n = data.visibility.rows | selectattr("model", "equalto", key) | selectattr("case") | list | length %}{% set ns.rows = ns.rows + [(name, n / 96, n, n > 0)] %}{% endfor %}
+<div class="mini-bars">{{ parts.bars(ns.rows) }}</div>{% endmacro %}
+
+{% macro discover() %}<img class="shot" src="{{ asset('img/discover-report.jpg') }}" width="1280" height="800" alt="A report page titled AI visibility review, with an assessment and three recommendations" loading="lazy">{% endmacro %}
+
+{% macro purchases() %}{% set top = data.pcards.amounts | max %}
+<div class="mini-cols limit" style="--at:60%">{% for n in data.pcards.amounts %}<i style="height:{{ [n / top * 100, 0.8] | max | round(1) }}%"{% if loop.index0 == 11 %} class="hot"{% endif %}></i>{% endfor %}</div>
+<div class="mini-axis"><span>$2,000</span><span style="left:60%">$5,000</span><span>$7,000</span></div>{% endmacro %}
+
+{% macro charging() %}{% set top = data.hero.hours | max %}
+<div class="mini-cols">{% for n in data.hero.hours %}<i style="height:{{ (n / top * 100) | round(1) }}%"></i>{% endfor %}</div>
+<div class="mini-axis"><span>0:00</span><span style="left:50%">12:00</span><span>24:00</span></div>{% endmacro %}
+
+{% macro bank() %}{% set ns = namespace(rows=[]) %}
+{% for d in data.bank.outcomes.satisfaction.drivers %}{% set ns.rows = ns.rows + [(d.name, d.effect / 0.36, "%.2f" | format(d.effect), loop.first)] %}{% endfor %}
+<div class="mini-bars">{{ parts.bars(ns.rows) }}</div>{% endmacro %}
+
+{% macro hair() %}{% set ns = namespace(rows=[]) %}
+{% for name, n in data.hair.agree.others if name.startswith(("Friends", "Family", "Adv", "Cele")) %}{% set ns.rows = ns.rows + [(name.split(" ")[0], n / data.hair.n, "%.0f%%" | format(n / data.hair.n * 100), loop.first)] %}{% endfor %}
+<div class="mini-bars">{{ parts.bars(ns.rows) }}</div>{% endmacro %}
+
+{% macro menu() %}<div class="mini-menu" aria-hidden="true"><div><small>Menu</small><b>Stegt flæsk</b><em>med persillesovs</em></div><svg viewBox="0 0 48 12" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h42M39 2l5 4-5 4"/></svg><div class="on"><small>菜单</small><b>脆烤五花肉</b><em>配欧芹白酱</em></div></div>{% endmacro %}
+
+{% macro draw(name) %}{% if name == "visibility" %}{{ visibility() }}{% elif name == "discover" %}{{ discover() }}{% elif name == "purchases" %}{{ purchases() }}{% elif name == "charging" %}{{ charging() }}{% elif name == "bank" %}{{ bank() }}{% elif name == "hair" %}{{ hair() }}{% elif name == "menu" %}{{ menu() }}{% endif %}{% endmacro %}

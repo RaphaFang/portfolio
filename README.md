@@ -30,7 +30,8 @@ python -m uvicorn app.main:app --reload --port 4173
 | `projects/<id>/` | One folder per project: page, API and data. See [`projects/README.md`](projects/README.md). |
 | `projects/<id>/build_original.py` | Makes the full original pages of Taipei and Kolding from their sources |
 | `projects/texttrace/page/full/` | The full version of TextTrace: seven linked views, rebuilt here with FastAPI and Plotly.js |
-| `app/main.py` | Finds the project folders and serves everything |
+| `app/main.py` | Finds the project folders and serves everything, and sends `wu.all-at-once.here` to `yyw/` |
+| `yyw/` | Lexi Wu's site. See [`yyw/README.md`](yyw/README.md). |
 | `app/not_found.html` | The page people see at a wrong address |
 | `tests/` | Checks for the whole site. Each project folder has its own tests as well. |
 
@@ -58,20 +59,16 @@ The server needs only Git and Docker. It reads this private repository with a de
 1. Nothing else may use ports 80 and 443 on the server.
 2. On the server, make a key with `ssh-keygen -t ed25519` and add the `.pub` file under Settings, Deploy keys, without write access.
 3. `git clone git@github.com:si-yu-fang/portfolio.git ~/project/portfolio`, then in that folder `docker compose up -d --build`. The site now runs, but only inside the server. To look at it from your own computer: `ssh -L 8080:localhost:8000 admin@SERVER`, then open http://localhost:8080.
-4. In Cloudflare, add A records for `@`, `www` and `siyu` with the server's IP address, set to DNS only. Browsers open `.here` addresses with HTTPS only, so the site does not open by name before step 5.
+4. In Cloudflare, add A records for `@`, `www`, `siyu` and `wu` with the server's IP address, set to DNS only. Browsers open `.here` addresses with HTTPS only, so the site does not open by name before step 5.
 5. `docker compose --profile web up -d --build` also starts Caddy, which gets the HTTPS certificate by itself.
 
-### A second site on the same server
+### The second site
 
-Each site has its own name, for example `wyy.all-at-once.here`. It needs an A record in Cloudflare (DNS only), a service in `docker-compose.yml` with its own `mem_limit`, and a block in the `Caddyfile`:
+[wu.all-at-once.here](https://wu.all-at-once.here) is Lexi Wu's site, in [`yyw/`](yyw/README.md). It runs in the same container and the same program. `app/main.py` looks at the address: names that start with `wu.` get the site in `yyw/`, all others get this one. On your own computer it is at http://wu.localhost:4173 while this site runs.
 
-```
-wyy.all-at-once.here {
-	reverse_proxy wyy:8000
-}
-```
+It takes the look from `site/shared/` and `site/hero.js`, so a change in those files changes both sites. If `yyw/` fails to load, this site stays on.
 
-`wyy` is the name of the service, and `8000` is the port its program listens on inside its own container. Two containers can both use 8000. The service needs no `ports:`, because Caddy reaches it inside Docker. Add the block only when the A record exists.
+A name needs an A record in Cloudflare (DNS only) and a place in the first block of the `Caddyfile`. Add it there only when the record exists.
 
 ### Updates
 

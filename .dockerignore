@@ -3,6 +3,7 @@
 !app
 !projects
 !site
+!yyw/app
 **/__pycache__
 **/.runtime
 **/.pytest_cache

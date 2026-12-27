@@ -31,7 +31,8 @@
   - 網站圖示是黑底白字。分享預覽圖（`site/share/`）是深色版。
 - **2026-12-26 已上線。** 網站正要從 `https://all-at-once.here` 搬到 **`https://siyu.all-at-once.here`**，設定在分支 `siyu/subdomain`，要先在 Cloudflare 加 `siyu` 的 A 記錄再合併。合併後主網域和 `www` 會暫時轉到 `siyu`。 Caddy 自己申請和更新 HTTPS 憑證，直接打伺服器 IP（`http://193.182.132.162`）的人也轉到網域，規則在 `Caddyfile` 最下面，已生效。`https://` 加 IP 打不開是正常的，因為憑證只給網域。網站本身沒有用到任何 AWS 服務。這個 repo 是 private。
 - **網域是 `all-at-once.here`**（使用者 2026-12-26 買的，DNS 在 Cloudflare，免費方案）。`@` 和 `www` 都指到伺服器，設成 DNS only（灰色雲），HTTPS 由 Caddy 負責。`.here` 整個網域尾碼在瀏覽器的 HSTS 預載名單裡，所以瀏覽器只會用 HTTPS 開，憑證失效時網站就打不開。舊網域 `raphaelfang.com`（GoDaddy 註冊，到 2027-06-22，nameserver 在 AWS Route 53）網站不再使用。
-- **網域由兩個人共用**：`siyu.` 是這個作品集，`wyy.` 留給 yy 的網站，還沒開始。主網域本身要做成兩人的入口頁還是別的，還沒決定。compose 的服務名稱就是名字（`siyu`，以前叫 `app`），`Caddyfile` 一個網站一段。怎麼加第二個網站寫在 `README.md`。
+- **網域由兩個人共用**：`siyu.` 是這個作品集，`wu.` 是 Lexi Wu（yy）的網站，程式在 `yyw/`。**兩個網站在同一個容器、同一個程式裡**：`app/main.py` 看網址，`wu.` 開頭的給 `yyw/`，其他的給這個作品集。`yyw/` 載入失敗時只有 `wu.` 會停，這個作品集照常。主網域本身要做成兩人的入口頁還是別的，還沒決定。compose 的服務還是叫 `siyu`（以前叫 `app`），`Caddyfile` 裡兩個網址寫在同一段。
+- **`yyw/` 直接讀 `site/shared/`（`base.css`、`fonts.css`、字型、`glass.js`）和 `site/hero.js`，沒有另外複製**，所以改這些檔案會同時改到兩個網站。首頁第一屏的 CSS（在 `site/index.html`）和底部導覽列的程式（`site/home.js`）是抄一份到 `yyw/app/static/`，改了要兩邊一起改。`yyw/tests` 會檢查共用檔案還在、`hero.js` 要的元素首頁都有。
 - 伺服器是 Webdock，Ubuntu 24.04、x86、1.6 GB 記憶體、14 GB 硬碟、沒有 swap。預裝的 Nginx、MariaDB、PHP、FTP、Redis、Memcached 使用者 2026-12-26 都停用了，80 和 443 已空出來。部署方式：伺服器用唯讀的 deploy key 從 GitHub 抓 `main`，在伺服器上建 image，放在 `~/project/portfolio`。步驟在 `README.md`。
 - **自動部署**：`.github/workflows/deploy.yml` 在每個 PR 跑測試，合併到 `main` 後測試通過就登入伺服器跑 `scripts/deploy.sh`。只改 `.md` 不會觸發。登入用專用的鑰匙，伺服器限制它只能做部署。私鑰放在 GitHub 的 secret `DEPLOY_KEY`，由使用者設定。2026-12-26 第一次自動部署成功（PR #7），從合併到上線約兩分鐘。
 
@@ -132,7 +133,8 @@
 | --- | --- | --- |
 | 2026-12-27 | 每個網站用自己的子網域，不用 `/siyu` 這種路徑 | 使用者同意。網站的連結都從 `/` 開始，用路徑要改很多地方，兩個網站也會互相影響 |
 | 2026-12-27 | 主網域和 IP 的轉址都用暫時的（302） | 瀏覽器會記住永久的轉址，以後主網域放入口頁時，來過的人會看不到 |
-| 2026-12-27 | 分支名稱用人名開頭：使用者是 `siyu/`，yy 是 `wyy/`。短分支，做完開 PR 合併到 `main` | 使用者決定。不用長期的個人分支，也不用中間的 `root` 分支 |
+| 2026-12-27 | 分支名稱用人名開頭：使用者是 `siyu/`，yy 是 `yyw/`（原本寫 `wyy/`，yy 決定改），例如 `yyw/add-portfolio`。短分支，做完開 PR 合併到 `main` | 使用者決定。不用長期的個人分支，也不用中間的 `root` 分支 |
+| 2026-12-27 | yy 的網站用 `wu.all-at-once.here`，放在 `yyw/`，和這個作品集同一個容器，外觀和動畫共用這個網站的檔案 | yy 決定，不要第二個容器。兩個網站看起來要一樣，一起合併、一起上線 |
 | 2026-12-27 | GitHub 連結改成新帳號 `si-yu-fang` | 使用者把帳號從 `RaphaFang` 改名。舊的 repo 網址還會轉址，但個人頁 `github.com/RaphaFang` 變成 404。`site/cv.pdf` 只換了連結，看得到的文字還是舊名字，要等使用者更新履歷再重做。四份報告 PDF 維持原樣，因為裡面的 repo 網址還會轉址。伺服器上的 git remote 也要換 |
 | 2026-12-27 | 手機版導覽列降低到和 App Store 一樣的位置，以後的手機版面也照這個 | 使用者給了 App Store 截圖當範本。原本多加了 34px 的安全區，浮得太高。只在 Chrome 裡模擬 iPhone 安全區測過，還沒在真的 Safari 上看 |
 | 2026-12-26 | 合併到 `main` 就自動部署，用 GitHub Actions | 使用者要求，不想每次登入伺服器 pull 再重建 |

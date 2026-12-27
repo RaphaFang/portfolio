@@ -1,9 +1,10 @@
 # Local:   docker compose up --build          http://localhost:8000
-# Server:  docker compose --profile web up -d --build    https://siyu.all-at-once.here
+# Server:  docker compose --profile web up -d --build    https://siyu.all-at-once.here and https://wu.all-at-once.here
 name: portfolio
 # Docker keeps every log line unless it is told to stop
 x-logs: &logs {driver: json-file, options: {max-size: 10m, max-file: "3"}}
 services:
+  # Both sites: siyu.all-at-once.here and wu.all-at-once.here
   siyu:
     build: .
     image: portfolio-app

@@ -1,0 +1,54 @@
+{% extends "project.html" %}
+{% block body %}
+{{ parts.embed("pcards", {"limits": data.pcards.limits}) }}
+<section id="try">
+  <h2>Move the limit</h2>
+  <div class="panel" data-panel="limits">
+    {{ parts.choice("kind", "Limit for", [("single", "One purchase"), ("month", "One month"), ("year", "One year")], "single") }}
+    <div class="stats"><p class="hot" style="grid-column:1/-1"><b data-out="count">33</b><span data-out="words">purchases above the limit</span></p></div>
+    <label class="field"><span><span>Limit</span><output data-out="limit">$5,000</output></span><input type="range" min="0" max="18" value="8"></label>
+    <div><div class="columns" role="img" aria-label="Number of cases above each possible limit. The table below has the same numbers."></div><p class="axis"><span data-out="from"></span><span data-out="to"></span></p></div>
+    <details><summary><span>Show the numbers</span></summary><div class="tbl"><table></table></div></details>
+  </div>
+</section>
+
+<section>
+  <h2>The question</h2>
+  <p class="question">A policy is only as good as the check behind it. Can a few database queries do that check?</p>
+  <div class="prose"><p>Staff at Oklahoma State University can buy small things with a payment card. The policy sets limits per purchase, month and year, and it forbids splitting one large purchase into several small ones. The data comes from the file that the state of Oklahoma collects, and the task was a course case about auditing.</p></div>
+  {{ parts.figures([("{:,}".format(data.pcards.purchases), "purchases in 2014"), ("$33.5 million", "spent"), ("{:,}".format(data.pcards.people), "names on the cards")]) }}
+</section>
+
+<section>
+  <h2>Seven rules, seven queries</h2>
+  <div class="panel">
+    <div class="rules">{% for c in data.pcards.checks %}<details class="rule"><summary><span>{{ c.title }}<span>{{ c.rule }}</span></span><b>{{ c.n }}</b></summary><pre tabindex="0"><code>{{ c.sql }}</code></pre></details>{% endfor %}</div>
+    <p class="foot">The number is how many rows each query returned: people, months, purchases or days, depending on the rule. Open a row to see the query.</p>
+  </div>
+</section>
+
+<section id="findings">
+  <h2>What I found</h2>
+  <article class="panel">
+    <h3>Purchases between $2,000 and $7,000, in steps of $250</h3>
+    {% set top = data.pcards.amounts | max %}
+    <div><div class="mini-cols limit" style="--at:60%;height:220px" role="img" aria-label="185 purchases between 4,750 and 5,000 dollars, and 2 between 5,000 and 5,250">{% for n in data.pcards.amounts %}{% set low = 2000 + loop.index0 * 250 %}<i style="height:{{ [n / top * 100, 0.8] | max | round(1) }}%"{% if loop.index0 in (10, 11) %} class="hot"{% endif %} data-tip="{{ n }} purchases from ${{ '{:,}'.format(low) }} to ${{ '{:,}'.format(low + 250) }}"></i>{% endfor %}</div>
+    <div class="mini-axis"><span>$2,000</span><span style="left:60%">$5,000, the limit</span><span>$7,000</span></div></div>
+    <p class="says">283 purchases sit just below the limit, between $4,500 and $5,000. In the $500 above it there are 2.</p>
+    <p class="quiet">It looks as if people keep the limit in mind when they buy. That is a reason to look at receipts. It proves nothing about any single purchase.</p>
+  </article>
+  {{ parts.finding(data.pcards.split_small ~ " of 66", "split purchases passed the simple check", "Looking at one purchase at a time misses almost all of them.", "In these cases every single payment was $5,000 or less. Only the total for the day gives them away.") }}
+  {{ parts.finding("537", "days with several shops and more than $5,000", "The longest list is also the weakest sign.", "Buying from two shops on one day is normal. I would start with the 66 cases in the same shop.") }}
+</section>
+
+<section>
+  <h2>The limits</h2>
+  <ul class="points">
+    <li>A result here is a possible breach of a rule. Approvals and receipts are not in the data.</li>
+    <li>The data has only a first letter and a surname, so two people can look like one.</li>
+    <li>The hotel rule searches for words such as “inn” and “restaurant” in the shop's category. It can miss some cases and catch wrong ones.</li>
+  </ul>
+</section>
+
+<p class="end">The purchases that break the limit are easy to find. The ones that stay just below it tell you more.</p>
+{% endblock %}

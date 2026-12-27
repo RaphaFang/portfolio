@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% import "parts.html" as parts %}
+{% block title %}{{ project.title }} · {{ profile.name }}{% endblock %}
+{% block description %}{{ project.lead }}{% endblock %}
+{% block scripts %}<script src="{{ asset('panels.js') }}" defer></script>{% endblock %}
+{% block main %}
+<header class="hero" id="top">
+  {% if project.new %}<p class="eyebrow">New</p>{% endif %}
+  <div class="title"><h1>{{ project.title }}</h1><div class="meta"><span class="num">{{ project.date }}</span></div></div>
+  <p class="soft">{{ project.lead }}</p>
+  <p class="foot">{{ project.role }}. {{ project.tech | join(", ") }}</p>
+  {% if project.course %}<p class="foot">{{ project.course }}</p>{% endif %}
+</header>
+{% block body %}{% endblock %}
+{% endblock %}
+{% block tabs %}<a href="/#projects">{{ icon("home") }}Home</a>{% block middle %}<a href="#try">{{ icon("try") }}Try it</a><a href="#findings">{{ icon("findings") }}Findings</a>{% endblock %}<a href="/projects/{{ next.slug }}/">{{ icon("next") }}Next</a>{% endblock %}
