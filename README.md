@@ -63,15 +63,15 @@ The server needs only Git and Docker. It reads this private repository with a de
 
 ### A second site on the same server
 
-Each site has its own name, for example `wyy.all-at-once.here`. It needs an A record in Cloudflare (DNS only), a service in `docker-compose.yml` with its own `mem_limit`, and a block in the `Caddyfile`:
+Each site has its own name, for example `wu.all-at-once.here`. It needs an A record in Cloudflare (DNS only), a service in `docker-compose.yml` with its own `mem_limit`, and a block in the `Caddyfile`:
 
 ```
-wyy.all-at-once.here {
-	reverse_proxy wyy:8000
+wu.all-at-once.here {
+	reverse_proxy wu:8000
 }
 ```
 
-`wyy` is the name of the service, and `8000` is the port its program listens on inside its own container. Two containers can both use 8000. The service needs no `ports:`, because Caddy reaches it inside Docker. Add the block only when the A record exists.
+`wu` is the name of the service, and `8000` is the port its program listens on inside its own container. Two containers can both use 8000. The service needs no `ports:`, because Caddy reaches it inside Docker. Add the block only when the A record exists.
 
 ### Updates
 
