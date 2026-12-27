@@ -57,7 +57,7 @@ The server needs only Git and Docker. It reads this private repository with a de
 
 1. Nothing else may use ports 80 and 443 on the server.
 2. On the server, make a key with `ssh-keygen -t ed25519` and add the `.pub` file under Settings, Deploy keys, without write access.
-3. `git clone git@github.com:RaphaFang/portfolio.git ~/project/portfolio`, then in that folder `docker compose up -d --build`. The site now runs, but only inside the server. To look at it from your own computer: `ssh -L 8080:localhost:8000 admin@SERVER`, then open http://localhost:8080.
+3. `git clone git@github.com:si-yu-fang/portfolio.git ~/project/portfolio`, then in that folder `docker compose up -d --build`. The site now runs, but only inside the server. To look at it from your own computer: `ssh -L 8080:localhost:8000 admin@SERVER`, then open http://localhost:8080.
 4. In Cloudflare, add A records for `@` and `www` with the server's IP address, set to DNS only. Browsers open `.here` addresses with HTTPS only, so the site does not open by name before step 5.
 5. `docker compose --profile web up -d --build` also starts Caddy, which gets the HTTPS certificate by itself.
 

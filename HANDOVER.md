@@ -52,7 +52,7 @@
 | 3 | 報告裡隊友的名字能不能公開？ | 使用者決定用「Anonymous teammate 1」這類佔位。Genes、Life expectancy、TextTrace 的 PDF 都已改好，email 和學號都刪掉。TextTrace 報告裡的 repo 網址改成使用者的 fork。原檔沒動 |
 | 4 | Bitcoin 接下來的方向 | 已做好「離均線異常遠時提醒」。提醒只在網站上，`Crypto-Insights` 沒有改 |
 | 5 | 來源 repo 的 README | 使用者 2026-12-25 已把 `short-readme`（`sdu-25-final-team-project`）和 `finished-dashboard`（`hackathon_2026`）合併到 main，之後又自己調整了 `hackathon_2026` 的 README。其他四份（annual-reports、diabetes、body-fat、genes）使用者同一天自己貼上去，已逐份比對，內容和 `readmes/` 的草稿相同。這一項完成 |
-| 6 | TextTrace 自己的 repo | 已推到 `RaphaFang/TextTrace` 的 main（commit `c554a8b`）。使用者同意改載入模型的方式，所以 `models/classifier.py` 改用 numpy，另外加了 `models/detector.npz` 和 `scripts/pack_detector.py`。隊友其他的程式和 README 都沒動，README 裡列的模型檔名還是舊的。網站的 Code 連結用這個 fork。使用者 2026-12-26 決定：GitHub 上的維持 Streamlit，不再改動；FastAPI 加 Plotly 的版本只放在這個 repo |
+| 6 | TextTrace 自己的 repo | 已推到 `si-yu-fang/TextTrace` 的 main（commit `c554a8b`）。使用者同意改載入模型的方式，所以 `models/classifier.py` 改用 numpy，另外加了 `models/detector.npz` 和 `scripts/pack_detector.py`。隊友其他的程式和 README 都沒動，README 裡列的模型檔名還是舊的。網站的 Code 連結用這個 fork。使用者 2026-12-26 決定：GitHub 上的維持 Streamlit，不再改動；FastAPI 加 Plotly 的版本只放在這個 repo |
 | 7 | 論文要不要也放一張 Coming soon 卡片 | 目前只寫在 About 和 Education |
 | 8 | CV 要更新 | 網站上用的是 2026-07-02 版，和網站有三處不同：論文寫電力市場的多代理系統（網站是 AI control）、Crypto-Insights 寫到 01/2026（網站是 2025 年 8 月到 10 月）、Kolding 寫 05/2026（網站是 May 2025）。也沒有 TextTrace 和 Kaggle 第一名。使用者更新後，執行 `python scripts/make_cv.py 新的CV.pdf` |
 
@@ -72,14 +72,14 @@
 
 ## 內容與數字的來源
 
-來源 repo 都在 `github.com/RaphaFang/`。每個專案的 `build_data.py` 寫明怎麼從來源重建資料。
+來源 repo 都在 `github.com/si-yu-fang/`。每個專案的 `build_data.py` 寫明怎麼從來源重建資料。
 
 | 專案 | 來源 repo | 出處 |
 | --- | --- | --- |
 | 首頁、Experience、Education | 無 | 使用者的履歷 PDF 與 `certification` 資料夾 |
 | `reports` | `News-and-Market-Sentiment-Analytics` | 報告表 2 到 5；notebook 05、07、09 到 12 |
 | `diabetes` | `sdu-ds-2026-fall`，`AML/kaggle/` | `nb3_final_gb.ipynb` 的參數重新訓練；`nb2_complete_process.ipynb`（模型比較）；`test_inspect.ipynb`（792／2,221 組） |
-| `texttrace` | `RaphaFang/TextTrace`（fork 自隊友的公開 repo `AjayKumar-DS/TextTrace-AI-or-Human`，MIT，commit `c102499`） | 直接用 repo 裡訓練好的模型，只換存檔格式，62 篇文字的答案和原本一致。準確率由 `corpus_predictions.parquet` 重算，和報告一致。範例文字是公版書和 Claude 寫的，沒有放資料集裡的文字，因為裡面有真實郵件和新聞當事人 |
+| `texttrace` | `si-yu-fang/TextTrace`（fork 自隊友的公開 repo `AjayKumar-DS/TextTrace-AI-or-Human`，MIT，commit `c102499`） | 直接用 repo 裡訓練好的模型，只換存檔格式，62 篇文字的答案和原本一致。準確率由 `corpus_predictions.parquet` 重算，和報告一致。範例文字是公版書和 Claude 寫的，沒有放資料集裡的文字，因為裡面有真實郵件和新聞當事人 |
 | `bodyfat` | `sdu-ds-2026-spring`，`817_statistic_modeling/project` | 用原始資料重算公式，和報告表 12 的測試案例一致 |
 | `genes` | `sdu-ds-2026-spring`，`805_multivariate_statistical_analysis/team_project` | 報告表 2；重算的排序與分數；commit `485c440` |
 | `kolding` | `hackathon_2026` | `koldi_Hack/`。使用者 2026-12-23 確認資料可以公開。使用者的部分是停車 |
@@ -129,6 +129,7 @@
 
 | 日期 | 決定 | 原因 |
 | --- | --- | --- |
+| 2026-12-27 | GitHub 連結改成新帳號 `si-yu-fang` | 使用者把帳號從 `RaphaFang` 改名。舊的 repo 網址還會轉址，但個人頁 `github.com/RaphaFang` 變成 404。`site/cv.pdf` 只換了連結，看得到的文字還是舊名字，要等使用者更新履歷再重做。四份報告 PDF 維持原樣，因為裡面的 repo 網址還會轉址。伺服器上的 git remote 也要換 |
 | 2026-12-27 | 手機版導覽列降低到和 App Store 一樣的位置，以後的手機版面也照這個 | 使用者給了 App Store 截圖當範本。原本多加了 34px 的安全區，浮得太高。只在 Chrome 裡模擬 iPhone 安全區測過，還沒在真的 Safari 上看 |
 | 2026-12-26 | 合併到 `main` 就自動部署，用 GitHub Actions | 使用者要求，不想每次登入伺服器 pull 再重建 |
 | 2026-12-26 | HTTPS 由 Caddy 負責，Cloudflare 只管 DNS。打 IP 的人轉到網域 | 從訪客到伺服器全程加密，也不用綁在 Cloudflare。沒有這條規則時，Caddy 會把 IP 轉到 `https://` 加 IP，那裡沒有憑證，會出錯 |
