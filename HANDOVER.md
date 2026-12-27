@@ -1,6 +1,6 @@
 # 交接入口：開新對話先讀這一頁
 
-**最後更新：2026-12-26**
+**最後更新：2026-12-27**
 
 這一頁記錄：現在做到哪、決定了什麼、還有什麼沒決定。怎麼跑、檔案在哪看 [`README.md`](README.md)，專案資料夾的規則看 [`projects/README.md`](projects/README.md)。
 
@@ -41,6 +41,7 @@
 3. 網站上的數字都要能在來源找到，不能編造。示範是簡化版或模擬資料時，頁面上要寫明。
 4. 完全不能互動的專案，把 PDF 的重點做成頁面。
 5. 不設 Other work，每個專案都要能單獨展示。
+6. 手機版的底部導覽列，位置照 iPhone 的 App Store：離螢幕底部和左右各 21px，高 62px。不要再另外加上安全區的高度。設定在 `site/shared/base.css` 的 `.dock`。
 
 ## 等使用者決定
 
@@ -128,6 +129,7 @@
 
 | 日期 | 決定 | 原因 |
 | --- | --- | --- |
+| 2026-12-27 | 手機版導覽列降低到和 App Store 一樣的位置，以後的手機版面也照這個 | 使用者給了 App Store 截圖當範本。原本多加了 34px 的安全區，浮得太高。只在 Chrome 裡模擬 iPhone 安全區測過，還沒在真的 Safari 上看 |
 | 2026-12-26 | 合併到 `main` 就自動部署，用 GitHub Actions | 使用者要求，不想每次登入伺服器 pull 再重建 |
 | 2026-12-26 | HTTPS 由 Caddy 負責，Cloudflare 只管 DNS。打 IP 的人轉到網域 | 從訪客到伺服器全程加密，也不用綁在 Cloudflare。沒有這條規則時，Caddy 會把 IP 轉到 `https://` 加 IP，那裡沒有憑證，會出錯 |
 | 2026-12-26 | 改用新網域 `all-at-once.here`，DNS 在 Cloudflare | 使用者新買的，取代把 `raphaelfang.com` 的 DNS 搬回 GoDaddy 的計畫 |
