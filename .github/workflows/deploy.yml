@@ -21,9 +21,9 @@ jobs:
         with:
           python-version: "3.13"
           cache: pip
-          cache-dependency-path: requirements*.txt
-      - run: pip install -r requirements.txt -r requirements-dev.txt
-      - run: python -m pytest -q
+          cache-dependency-path: siyu/requirements*.txt
+      - run: pip install -r siyu/requirements.txt -r siyu/requirements-dev.txt
+      - run: python -m pytest -q siyu
       - name: The Caddyfile is valid
         run: docker run --rm -v "$PWD/Caddyfile:/etc/caddy/Caddyfile:ro" caddy:2-alpine caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile
       - name: The container starts and answers

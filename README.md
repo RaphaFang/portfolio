@@ -1,55 +1,20 @@
 # portfolio
 
-Personal portfolio site with projects people can try in the browser. One FastAPI service, plain HTML, CSS and JavaScript, no build step. Online at https://siyu.all-at-once.here.
-
-## Run it
-
-```bash
-docker compose up --build
-```
-
-Then open http://localhost:8000. Without Docker:
-
-```bash
-pip install -r requirements.txt
-python -m uvicorn app.main:app --reload --port 4173
-```
-
-## Where things are
+Two sites on one server, each in its own folder with its own container.
 
 | Path | What it holds |
 | --- | --- |
-| `site/projects.js` | The list of projects: name, text, topic, technology, status. Edit this for most changes. |
-| `site/index.html`, `site/home.js` | Home page |
-| `site/cv.pdf` | The CV behind the button on the home page. Made by `scripts/make_cv.py`, which takes out the phone number. Never add the full CV to this repository. |
-| `site/share/` | Pictures shown when a link is shared, made by `scripts/make_share_images.py` |
-| `readmes/` | README drafts for the source repositories |
-| `site/hero.js` | The dots at the top of the home page. They read their shapes from `site/covers.js`. |
-| `site/shared/` | Look and controls shared by every page. Also `plotly.min.js`, which only the full versions of TextTrace and Kolding load. |
-| `site/covers.js` | Home page pictures, made by `scripts/make_covers.py` from the projects' own data |
-| `projects/<id>/` | One folder per project: page, API and data. See [`projects/README.md`](projects/README.md). |
-| `projects/<id>/build_original.py` | Makes the full original pages of Taipei and Kolding from their sources |
-| `projects/texttrace/page/full/` | The full version of TextTrace: seven linked views, rebuilt here with FastAPI and Plotly.js |
-| `app/main.py` | Finds the project folders and serves everything |
-| `app/not_found.html` | The page people see at a wrong address |
-| `tests/` | Checks for the whole site. Each project folder has its own tests as well. |
+| [`siyu/`](siyu/README.md) | Si-Yu's portfolio, https://siyu.all-at-once.here |
+| `wu/` | Place for the second site, https://wu.all-at-once.here. Not made yet. |
+| `docker-compose.yml` | Shared: which containers run |
+| `Caddyfile` | Shared: which name goes to which container |
+| `.github/workflows/deploy.yml`, `scripts/deploy.sh` | Shared: test, then put online |
 
-`status` in `site/projects.js` is empty, `new` (small label) or `soon` (grey card without a link).
+## Working together
 
-## Test it
-
-```bash
-pip install -r requirements.txt -r requirements-dev.txt
-python -m pytest
-```
-
-## Remake the home page pictures
-
-Start the site, then run this. It draws them from the projects' own data.
-
-```bash
-python scripts/make_covers.py
-```
+- Work in your own folder. A change to a shared file can stop both sites, so tell the other person first.
+- Branches start with a name and say what they do: `siyu/...` or `wyy/...`. Keep them short, and merge them into `main` with a pull request.
+- A merge to `main` puts both sites online.
 
 ## Put it online
 
@@ -63,15 +28,15 @@ The server needs only Git and Docker. It reads this private repository with a de
 
 ### A second site on the same server
 
-Each site has its own name, for example `wyy.all-at-once.here`. It needs an A record in Cloudflare (DNS only), a service in `docker-compose.yml` with its own `mem_limit`, and a block in the `Caddyfile`:
+Each site has its own name, for example `wu.all-at-once.here`. It needs a folder with a `Dockerfile`, an A record in Cloudflare (DNS only), a service in `docker-compose.yml` with `build: ./wu` and its own `mem_limit`, and a block in the `Caddyfile`:
 
 ```
-wyy.all-at-once.here {
-	reverse_proxy wyy:8000
+wu.all-at-once.here {
+	reverse_proxy wu:8000
 }
 ```
 
-`wyy` is the name of the service, and `8000` is the port its program listens on inside its own container. Two containers can both use 8000. The service needs no `ports:`, because Caddy reaches it inside Docker. Add the block only when the A record exists.
+`wu` is the name of the service, and `8000` is the port its program listens on inside its own container. Two containers can both use 8000. The service needs no `ports:`, because Caddy reaches it inside Docker. Add the block only when the A record exists.
 
 ### Updates
 
@@ -84,9 +49,3 @@ restrict,command="cd ~/project/portfolio && git pull --ff-only && exec bash scri
 ```
 
 To do the same by hand, on the server in `~/project/portfolio`: `git pull && bash scripts/deploy.sh`. To go back to an older version, revert the pull request on GitHub and merge that.
-
-Demo orders are kept in the `data` volume for 24 hours, and Bitcoin prices for about two weeks. Everything else is read-only. Run one copy of the app only, because a DuckDB file allows one writing process.
-
-## Status and open questions
-
-See [`HANDOVER.md`](HANDOVER.md).
