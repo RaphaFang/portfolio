@@ -1,6 +1,6 @@
 # 交接入口：開新對話先讀這一頁
 
-**最後更新：2026-12-26**
+**最後更新：2026-12-27**
 
 這一頁記錄：現在做到哪、決定了什麼、還有什麼沒決定。怎麼跑、檔案在哪看 [`README.md`](README.md)，專案資料夾的規則看 [`projects/README.md`](projects/README.md)。
 
@@ -29,10 +29,11 @@
 - 用 Docker 打包，`docker-compose.yml` 有本機和伺服器兩種跑法，伺服器用 Caddy 處理 HTTPS。
 - **色調和第一屏（2026-12-25 使用者定案，2026-12-26 和 TextTrace 重做一起合併到 main，merge commit `2db9397`）**：整站是黑白，圖表的第二個顏色是紅色，設定都在 `site/shared/base.css` 最上面。靈感是 A24 片頭：首頁的名字、選到的詞和點，邊緣有紅、黃、青、藍的色散，點移動時會拖出光束（`site/hero.js`）。只借用色散的原理，沒有用 A24 的標誌或字型。名字本身是一層純黑或純白的字，紅藍色邊是放在後面的兩份副本。不要改回用混色模式疊出黑色：瀏覽器用螢幕的色域混色，在 P3 廣色域螢幕（例如 Mac 內建螢幕）會變成紫紅色。說明文字提到顏色時要寫 red，不要再寫 orange 或 blue。
   - 網站圖示是黑底白字。分享預覽圖（`site/share/`）是深色版。
-- **2026-12-26 已上線：https://all-at-once.here 。** Caddy 自己申請和更新 HTTPS 憑證，`www` 會轉到主網域。直接打伺服器 IP（`http://193.182.132.162`）的人也轉到網域，規則在 `Caddyfile` 最下面，下一次部署後生效。`https://` 加 IP 打不開是正常的，因為憑證只給網域。網站本身沒有用到任何 AWS 服務。這個 repo 是 private。
+- **2026-12-26 已上線。** 網站正要從 `https://all-at-once.here` 搬到 **`https://siyu.all-at-once.here`**，設定在分支 `siyu/subdomain`，要先在 Cloudflare 加 `siyu` 的 A 記錄再合併。合併後主網域和 `www` 會暫時轉到 `siyu`。 Caddy 自己申請和更新 HTTPS 憑證，直接打伺服器 IP（`http://193.182.132.162`）的人也轉到網域，規則在 `Caddyfile` 最下面，已生效。`https://` 加 IP 打不開是正常的，因為憑證只給網域。網站本身沒有用到任何 AWS 服務。這個 repo 是 private。
 - **網域是 `all-at-once.here`**（使用者 2026-12-26 買的，DNS 在 Cloudflare，免費方案）。`@` 和 `www` 都指到伺服器，設成 DNS only（灰色雲），HTTPS 由 Caddy 負責。`.here` 整個網域尾碼在瀏覽器的 HSTS 預載名單裡，所以瀏覽器只會用 HTTPS 開，憑證失效時網站就打不開。舊網域 `raphaelfang.com`（GoDaddy 註冊，到 2027-06-22，nameserver 在 AWS Route 53）網站不再使用。
+- **網域由兩個人共用**：`siyu.` 是這個作品集，`wyy.` 留給 yy 的網站，還沒開始。主網域本身要做成兩人的入口頁還是別的，還沒決定。compose 的服務名稱就是名字（`siyu`，以前叫 `app`），`Caddyfile` 一個網站一段。怎麼加第二個網站寫在 `README.md`。
 - 伺服器是 Webdock，Ubuntu 24.04、x86、1.6 GB 記憶體、14 GB 硬碟、沒有 swap。預裝的 Nginx、MariaDB、PHP、FTP、Redis、Memcached 使用者 2026-12-26 都停用了，80 和 443 已空出來。部署方式：伺服器用唯讀的 deploy key 從 GitHub 抓 `main`，在伺服器上建 image，放在 `~/project/portfolio`。步驟在 `README.md`。
-- **自動部署**：`.github/workflows/deploy.yml` 在每個 PR 跑測試，合併到 `main` 後測試通過就登入伺服器跑 `scripts/deploy.sh`。只改 `.md` 不會觸發。登入用專用的鑰匙，伺服器限制它只能做部署。私鑰放在 GitHub 的 secret `DEPLOY_KEY`，由使用者設定。2026-12-26 在 Mac 上用替代的伺服器完整試過，還沒在 GitHub 和真正的伺服器上跑過。
+- **自動部署**：`.github/workflows/deploy.yml` 在每個 PR 跑測試，合併到 `main` 後測試通過就登入伺服器跑 `scripts/deploy.sh`。只改 `.md` 不會觸發。登入用專用的鑰匙，伺服器限制它只能做部署。私鑰放在 GitHub 的 secret `DEPLOY_KEY`，由使用者設定。2026-12-26 第一次自動部署成功（PR #7），從合併到上線約兩分鐘。
 
 ## 規矩（使用者定的）
 
@@ -41,6 +42,7 @@
 3. 網站上的數字都要能在來源找到，不能編造。示範是簡化版或模擬資料時，頁面上要寫明。
 4. 完全不能互動的專案，把 PDF 的重點做成頁面。
 5. 不設 Other work，每個專案都要能單獨展示。
+6. 手機版的底部導覽列，位置照 iPhone 的 App Store：離螢幕底部和左右各 21px，高 62px。不要再另外加上安全區的高度。設定在 `site/shared/base.css` 的 `.dock`。
 
 ## 等使用者決定
 
@@ -51,7 +53,7 @@
 | 3 | 報告裡隊友的名字能不能公開？ | 使用者決定用「Anonymous teammate 1」這類佔位。Genes、Life expectancy、TextTrace 的 PDF 都已改好，email 和學號都刪掉。TextTrace 報告裡的 repo 網址改成使用者的 fork。原檔沒動 |
 | 4 | Bitcoin 接下來的方向 | 已做好「離均線異常遠時提醒」。提醒只在網站上，`Crypto-Insights` 沒有改 |
 | 5 | 來源 repo 的 README | 使用者 2026-12-25 已把 `short-readme`（`sdu-25-final-team-project`）和 `finished-dashboard`（`hackathon_2026`）合併到 main，之後又自己調整了 `hackathon_2026` 的 README。其他四份（annual-reports、diabetes、body-fat、genes）使用者同一天自己貼上去，已逐份比對，內容和 `readmes/` 的草稿相同。這一項完成 |
-| 6 | TextTrace 自己的 repo | 已推到 `RaphaFang/TextTrace` 的 main（commit `c554a8b`）。使用者同意改載入模型的方式，所以 `models/classifier.py` 改用 numpy，另外加了 `models/detector.npz` 和 `scripts/pack_detector.py`。隊友其他的程式和 README 都沒動，README 裡列的模型檔名還是舊的。網站的 Code 連結用這個 fork。使用者 2026-12-26 決定：GitHub 上的維持 Streamlit，不再改動；FastAPI 加 Plotly 的版本只放在這個 repo |
+| 6 | TextTrace 自己的 repo | 已推到 `si-yu-fang/TextTrace` 的 main（commit `c554a8b`）。使用者同意改載入模型的方式，所以 `models/classifier.py` 改用 numpy，另外加了 `models/detector.npz` 和 `scripts/pack_detector.py`。隊友其他的程式和 README 都沒動，README 裡列的模型檔名還是舊的。網站的 Code 連結用這個 fork。使用者 2026-12-26 決定：GitHub 上的維持 Streamlit，不再改動；FastAPI 加 Plotly 的版本只放在這個 repo |
 | 7 | 論文要不要也放一張 Coming soon 卡片 | 目前只寫在 About 和 Education |
 | 8 | CV 要更新 | 網站上用的是 2026-07-02 版，和網站有三處不同：論文寫電力市場的多代理系統（網站是 AI control）、Crypto-Insights 寫到 01/2026（網站是 2025 年 8 月到 10 月）、Kolding 寫 05/2026（網站是 May 2025）。也沒有 TextTrace 和 Kaggle 第一名。使用者更新後，執行 `python scripts/make_cv.py 新的CV.pdf` |
 
@@ -71,14 +73,14 @@
 
 ## 內容與數字的來源
 
-來源 repo 都在 `github.com/RaphaFang/`。每個專案的 `build_data.py` 寫明怎麼從來源重建資料。
+來源 repo 都在 `github.com/si-yu-fang/`。每個專案的 `build_data.py` 寫明怎麼從來源重建資料。
 
 | 專案 | 來源 repo | 出處 |
 | --- | --- | --- |
 | 首頁、Experience、Education | 無 | 使用者的履歷 PDF 與 `certification` 資料夾 |
 | `reports` | `News-and-Market-Sentiment-Analytics` | 報告表 2 到 5；notebook 05、07、09 到 12 |
 | `diabetes` | `sdu-ds-2026-fall`，`AML/kaggle/` | `nb3_final_gb.ipynb` 的參數重新訓練；`nb2_complete_process.ipynb`（模型比較）；`test_inspect.ipynb`（792／2,221 組） |
-| `texttrace` | `RaphaFang/TextTrace`（fork 自隊友的公開 repo `AjayKumar-DS/TextTrace-AI-or-Human`，MIT，commit `c102499`） | 直接用 repo 裡訓練好的模型，只換存檔格式，62 篇文字的答案和原本一致。準確率由 `corpus_predictions.parquet` 重算，和報告一致。範例文字是公版書和 Claude 寫的，沒有放資料集裡的文字，因為裡面有真實郵件和新聞當事人 |
+| `texttrace` | `si-yu-fang/TextTrace`（fork 自隊友的公開 repo `AjayKumar-DS/TextTrace-AI-or-Human`，MIT，commit `c102499`） | 直接用 repo 裡訓練好的模型，只換存檔格式，62 篇文字的答案和原本一致。準確率由 `corpus_predictions.parquet` 重算，和報告一致。範例文字是公版書和 Claude 寫的，沒有放資料集裡的文字，因為裡面有真實郵件和新聞當事人 |
 | `bodyfat` | `sdu-ds-2026-spring`，`817_statistic_modeling/project` | 用原始資料重算公式，和報告表 12 的測試案例一致 |
 | `genes` | `sdu-ds-2026-spring`，`805_multivariate_statistical_analysis/team_project` | 報告表 2；重算的排序與分數；commit `485c440` |
 | `kolding` | `hackathon_2026` | `koldi_Hack/`。使用者 2026-12-23 確認資料可以公開。使用者的部分是停車 |
@@ -113,7 +115,7 @@
 - Bitcoin 的首頁圖是 2026-12-24 的 15 分鐘價格，不是即時的。圖下方有寫日期。
 - 電腦上只在 Chrome 測過。使用者 2026-12-24 用自己的手機看過，回報都正常。電腦版 Safari、Firefox 和螢幕閱讀器還沒測。
 - 換頁很快、電腦又很忙時，Chrome 的 console 偶爾有一則「ViewTransition opt-in disabled」。瀏覽器只是略過那次換頁動畫，不影響使用。
-- 分享用的預覽圖（`site/share/`）`all-at-once.here` 已上線，還沒實際貼到 LinkedIn 確認。
+- 分享用的預覽圖（`site/share/`）網址換成 `siyu.all-at-once.here` 後，還沒實際貼到 LinkedIn 確認。
 - 九個專案的來源 repo 都有 README 了（2026-12-25）。Kolding 的 README 寫 May 2026，網站寫 May 2025。`bodyfat` 的資料檔（`examdata.csv`、`examdata2.csv`）在使用者本機的 `SDU-2026-spring/817_statistic_modeling`，是課程提供的資料，不公開。README 草稿和網頁都寫明由課程提供。
 - `hackathon_2026` 的 Getty 圖庫照片（`koldi_Hack/frontend/assets/forecast_banner.jpg`）已從 main 刪掉，原本的位置改成純色。舊 commit 裡仍然有，使用者說沒關係。同一個資料夾還有幾張來源不明的照片沒處理。
 - GitHub 上的 TextTrace（Streamlit）從 `c554a8b` 起也用 Inter，字型檔在 fork 的 `static/`，不連 Google。Inter 比原本的 Source Sans 寬，所以在 `visuals/shared/css.py` 縮成 92%。
@@ -128,6 +130,11 @@
 
 | 日期 | 決定 | 原因 |
 | --- | --- | --- |
+| 2026-12-27 | 每個網站用自己的子網域，不用 `/siyu` 這種路徑 | 使用者同意。網站的連結都從 `/` 開始，用路徑要改很多地方，兩個網站也會互相影響 |
+| 2026-12-27 | 主網域和 IP 的轉址都用暫時的（302） | 瀏覽器會記住永久的轉址，以後主網域放入口頁時，來過的人會看不到 |
+| 2026-12-27 | 分支名稱用人名開頭：使用者是 `siyu/`，yy 是 `wyy/`。短分支，做完開 PR 合併到 `main` | 使用者決定。不用長期的個人分支，也不用中間的 `root` 分支 |
+| 2026-12-27 | GitHub 連結改成新帳號 `si-yu-fang` | 使用者把帳號從 `RaphaFang` 改名。舊的 repo 網址還會轉址，但個人頁 `github.com/RaphaFang` 變成 404。`site/cv.pdf` 只換了連結，看得到的文字還是舊名字，要等使用者更新履歷再重做。四份報告 PDF 維持原樣，因為裡面的 repo 網址還會轉址。伺服器上的 git remote 也要換 |
+| 2026-12-27 | 手機版導覽列降低到和 App Store 一樣的位置，以後的手機版面也照這個 | 使用者給了 App Store 截圖當範本。原本多加了 34px 的安全區，浮得太高。只在 Chrome 裡模擬 iPhone 安全區測過，還沒在真的 Safari 上看 |
 | 2026-12-26 | 合併到 `main` 就自動部署，用 GitHub Actions | 使用者要求，不想每次登入伺服器 pull 再重建 |
 | 2026-12-26 | HTTPS 由 Caddy 負責，Cloudflare 只管 DNS。打 IP 的人轉到網域 | 從訪客到伺服器全程加密，也不用綁在 Cloudflare。沒有這條規則時，Caddy 會把 IP 轉到 `https://` 加 IP，那裡沒有憑證，會出錯 |
 | 2026-12-26 | 改用新網域 `all-at-once.here`，DNS 在 Cloudflare | 使用者新買的，取代把 `raphaelfang.com` 的 DNS 搬回 GoDaddy 的計畫 |

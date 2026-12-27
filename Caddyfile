@@ -1,11 +1,13 @@
-# Caddy gets and renews the HTTPS certificate by itself once the domain points to the server.
-all-at-once.here {
-	reverse_proxy app:8000
+# Caddy gets and renews the HTTPS certificates by itself once each name points to the server.
+# One block for each site: its name, then the service in docker-compose.yml and the port it listens on.
+siyu.all-at-once.here {
+	reverse_proxy siyu:8000
 }
-www.all-at-once.here {
-	redir https://all-at-once.here{uri} permanent
+# Until there is a page for both of us. Temporary on purpose: browsers remember a permanent one
+all-at-once.here, www.all-at-once.here {
+	redir https://siyu.all-at-once.here{uri} temporary
 }
 # People who open the server's IP address are sent to the domain
 :80 {
-	redir https://all-at-once.here{uri} permanent
+	redir https://all-at-once.here{uri} temporary
 }
