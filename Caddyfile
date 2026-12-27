@@ -3,6 +3,9 @@
 siyu.all-at-once.here {
 	reverse_proxy siyu:8000
 }
+wu.all-at-once.here {
+	reverse_proxy wu:8000
+}
 # Until there is a page for both of us. Temporary on purpose: browsers remember a permanent one
 all-at-once.here, www.all-at-once.here {
 	redir https://siyu.all-at-once.here{uri} temporary

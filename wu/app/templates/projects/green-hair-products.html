@@ -1,0 +1,67 @@
+{% extends "project.html" %}
+{% set hair = data.hair %}
+{% block body %}
+{{ parts.embed("hair", {"n": hair.n, "agree": hair.agree, "model": hair.model, "average": hair.average}) }}
+<section id="try">
+  <h2>What people say, and what goes with buying</h2>
+  <div class="panel" data-panel="statements">
+    {{ parts.choice("group", "Statements about", [("others", "Other people"), ("product", "The product"), ("ease", "Ease"), ("buy", "Buying")], "others") }}
+    <div><h3 data-out="title">I would choose green hair products because…</h3><div class="bars"></div></div>
+    <p class="foot">Share of {{ hair.n }} people who agree or strongly agree. The statements are shortened, and grouped as in the dissertation.</p>
+  </div>
+  <div class="panel" data-panel="intention">
+    <h3>Describe a customer, from 2 for low to 5 for high</h3>
+    <label class="field"><span><span>Likes what the product stands for</span><output data-out="product"></output></span><input type="range" name="product" min="2" max="5" step="0.1" value="{{ hair.average.product | round(1) }}"></label>
+    <label class="field"><span><span>Hears about it from others</span><output data-out="others"></output></span><input type="range" name="others" min="2" max="5" step="0.1" value="{{ hair.average.others | round(1) }}"></label>
+    <label class="field"><span><span>Finds it easy to buy</span><output data-out="ease"></output></span><input type="range" name="ease" min="2" max="5" step="0.1" value="{{ hair.average.ease | round(1) }}"></label>
+    <div class="stats" style="grid-template-columns:1fr" aria-live="polite"><p class="hot"><b data-out="buy"></b><span>expected wish to buy, from 1 to 5</span></p></div>
+    <p class="foot">The sliders start at the average answer. The second one hardly changes the result. The model describes groups, so a single person can be far from it.</p>
+  </div>
+</section>
+
+<section>
+  <h2>The question</h2>
+  <p class="question">Shampoo with safe ingredients, made with care for the environment: who wants to buy it, and why?</p>
+  <div class="prose"><p>Much of the research on green cosmetics is about face care, which may speak more to women. My dissertation looked at hair products, and at both women and men, in four Nordic countries. It tests a well-known idea from psychology, the theory of planned behaviour: people plan to do something when they like it, when others approve and when it is easy.</p></div>
+  {{ parts.figures([(hair.n, "complete answers"), ("19", "statements, rated 1 to 5"), ("4", "Nordic countries")]) }}
+</section>
+
+<section>
+  <h2>How it works</h2>
+  {{ parts.steps([
+    ("Ask", "An online survey, tried out first with a few people."),
+    ("Keep", "Only complete answers from people who live in the four countries."),
+    ("Combine", "The statements become four scores: product, others, ease and buying."),
+    ("Compare", "A regression in SPSS shows which scores go with the wish to buy."),
+  ]) }}
+</section>
+
+<section id="findings">
+  <h2>What I found</h2>
+  {{ parts.finding("0.44", "points more wish to buy for one point of liking", "What people think of the product counts most.", "This score covers health, safe ingredients and the environment.") }}
+  {{ parts.finding("0.21", "points for one point of ease", "It also has to be easy to buy.", "Does it fit my life, can I get it, and is there enough to choose from?") }}
+  {{ parts.finding("0.04", "points for one point of influence from others", "What others say adds almost nothing.", "67% say that friends would sway them, and 10% say it of celebrities. But with the other two scores known, this doesn't tell us who wants to buy. The 0.04 could easily be chance.") }}
+  {{ parts.finding("3.81 vs 3.85", "average wish to buy: women and men", "Women and men are about equally interested.", "The gap is so small that it could easily be chance.") }}
+</section>
+
+<section>
+  <h2>Can the numbers be trusted?</h2>
+  <div class="facts card">
+    <div><p class="quiet">Checked again</p><p>For this page, the results were calculated again from the survey answers. They match the dissertation.</p></div>
+    <div><p class="quiet">Explained</p><p>The three scores explain 36% of the differences between people. The rest is something the survey didn't ask about.</p></div>
+    <div><p class="quiet">Weak spot</p><p>The statements in each group don't fit together well: Cronbach's alpha is 0.55 to 0.59, and 0.7 is the usual minimum. The dissertation didn't report this. Better statements would be the first thing to improve.</p></div>
+    <div><p class="quiet">Another way</p><p>Two statements about others are really about ingredients. Counted as opinion of the product instead, they lead to the same conclusion.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>The limits</h2>
+  <ul class="points">
+    <li>The survey was shared on social media and in Danish communities. It reached mostly young people, and 62 of the {{ hair.n }} live in Denmark, so it doesn't stand for the whole region.</li>
+    <li>People said what they would buy. Nobody checked what they did buy.</li>
+    <li>Everybody answered once. The numbers show what goes together, and can't show what causes what.</li>
+  </ul>
+</section>
+
+<p class="end">People say they listen to friends. What they think of the product tells you more.</p>
+{% endblock %}

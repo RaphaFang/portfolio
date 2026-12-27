@@ -1,0 +1,70 @@
+{% extends "project.html" %}
+{% block body %}
+{{ parts.embed("bank", {"outcomes": data.bank.outcomes, "lines": data.bank.lines}) }}
+<section id="try">
+  <h2>What goes with what?</h2>
+  <div class="panel" data-panel="drivers">
+    {{ parts.choice("outcome", "What goes with", [("satisfaction", "Satisfaction"), ("loyalty", "Loyalty")], "satisfaction") }}
+    <div><h3>How much <span data-out="what">satisfaction</span> rises with one point more on each of these</h3><div class="bars"></div></div>
+    <p class="foot">All scores run from 1 to 5, and all four are in one model. Together they explain <span data-out="r2">41%</span> of the differences between customers.</p>
+  </div>
+  <div class="panel" data-panel="tenure">
+    <h3>Give the bank a score for service</h3>
+    <label class="field"><span><span>Service quality</span><output data-out="score">4.0</output></span><input type="range" min="1" max="5" step="0.1" value="4"></label>
+    <div class="stats" style="grid-template-columns:1fr 1fr"><p class="hot"><b data-out="new"></b><span>expected satisfaction, not yet a regular customer</span></p><p><b data-out="regular"></b><span>expected satisfaction, regular customer</span></p></div>
+    <svg class="chart" viewBox="0 0 600 278" role="img" aria-label="Satisfaction rises faster with service quality for customers who are not regular yet">
+      <g class="grid">{% for s in range(1, 6) %}<path d="M34 {{ 250 - (s - 1) * 57.5 }}H590"/>{% endfor %}</g>
+      {% for s in range(1, 6) %}<text x="12" y="{{ 255 - (s - 1) * 57.5 }}">{{ s }}</text><text x="{{ 34 + (s - 1) * 139 }}" y="275" text-anchor="middle">{{ s }}</text>{% endfor %}
+      <path class="at" data-line="at"/>
+      <path class="l1" data-line="regular"/><path class="l2" data-line="new"/>
+      <text class="name" x="578" y="52" text-anchor="end">Not regular yet</text><text class="name" x="578" y="132" text-anchor="end">Regular</text>
+      <circle class="f1" data-dot="regular" r="6"/><circle class="f2" data-dot="new" r="6"/>
+    </svg>
+    <p class="foot">Up: satisfaction. Across: service quality. The lines come from a model, so a single customer can be far from them.</p>
+  </div>
+</section>
+
+<section>
+  <h2>The question</h2>
+  <p class="question">A bank wants more regular customers. Where should it start?</p>
+  <div class="prose"><p>The course gave us a survey of retail bank customers. They rated 24 statements, such as “The bank is quick to respond when I need help”. We tested if the statements really measure five separate things, and then which of them go together with satisfaction and loyalty.</p></div>
+  {{ parts.figures([("540", "customers"), ("24", "statements, rated 1 to 5"), ("5", "things they measure")]) }}
+</section>
+
+<section>
+  <h2>How it works</h2>
+  {{ parts.steps([
+    ("Check", "A factor analysis tests if the 24 statements form five groups."),
+    ("Combine", "The statements in each group become one score."),
+    ("Compare", "A regression looks at all scores at the same time."),
+    ("Split", "The same model for regular and other customers."),
+  ]) }}
+</section>
+
+<section id="findings">
+  <h2>What we found</h2>
+  {{ parts.finding("0.36", "points of satisfaction for one point of service", "Good service has the strongest link with satisfaction.") }}
+  {{ parts.finding("0.24", "points of loyalty for one point of responsibility", "For loyalty, it is how responsible the bank seems.", "This covers its community work, the environment and how it treats its staff.") }}
+  {{ parts.finding("0.64 vs 0.38", "points for one point of service: not yet regular, and regular", "Service goes with satisfaction more strongly for people who aren't regular customers yet.", "If better service is what makes them satisfied, a first visit is where the bank has most to win.") }}
+</section>
+
+<section>
+  <h2>Can the scores be trusted?</h2>
+  <div class="facts card">
+    <div><p class="quiet">CFI and TLI</p><p>0.965 and 0.960. Above 0.95 counts as a good fit.</p></div>
+    <div><p class="quiet">RMSEA</p><p>0.040. Below 0.05 counts as a good fit.</p></div>
+    <div><p class="quiet">Checked again</p><p>For this page, all numbers were calculated again from the survey file. They match our presentation.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>The limits</h2>
+  <ul class="points">
+    <li>Everybody answered once. The numbers show what goes together, and can't show what causes what.</li>
+    <li>More than half of the differences between customers stay unexplained.</li>
+    <li>The course provided the survey, so we had no say in who was asked.</li>
+  </ul>
+</section>
+
+<p class="end">Service makes people satisfied. Staying loyal seems to need a bank they can respect.</p>
+{% endblock %}

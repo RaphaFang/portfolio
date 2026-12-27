@@ -1,0 +1,51 @@
+{% extends "project.html" %}
+{% block body %}
+{{ parts.embed("ev", {"views": data.ev.views}) }}
+<section id="try">
+  <h2>Look at the sessions</h2>
+  <div class="panel" data-panel="charging">
+    {{ parts.choice("sessions", "Charging sessions", [("all", "All"), ("limited", "Slowed down"), ("free", "Not slowed down")], "all") }}
+    <div class="stats" aria-live="polite">
+      <p><b data-out="n">1,878</b><span>sessions</span></p>
+      <p><b data-out="kwh">29.4 kWh</b><span>charged in a typical session</span></p>
+      <p><b data-out="power">98 of 191</b><span>kW at most: what the car got, and what it asked for</span></p>
+    </div>
+    <div><h3>How full the battery is on arrival</h3><div class="columns" role="img" aria-label="Number of cars by battery level on arrival. The table below has the same numbers."></div><p class="axis"><span>0%</span><span>50%</span><span>100%</span></p>
+    <p class="key" style="margin-top:10px"><span style="--k:var(--c2)">Nearly empty, below 20%</span><span>Routine, 20 to 60%</span><span style="--k:var(--c0)">Top-up, above 60%</span></p></div>
+    <div><h3>Energy charged, by length of stay</h3><div class="bars"></div></div>
+    <details><summary><span>Show the numbers</span></summary><div class="tbl"><table></table></div></details>
+    <p class="foot">“Slowed down” means that the station limited the power at some point in the session. Typical values are medians.</p>
+  </div>
+</section>
+
+<section>
+  <h2>The project</h2>
+  <div class="prose"><p>We built a dashboard for the manager of a fast charging station in Switzerland. It has two outlets, and the public dataset covers April 2022 to July 2023. The dashboard answers four questions: when the station earns money, how customers behave, what happens when two cars share the power, and if the station is large enough.</p></div>
+</section>
+
+<section>
+  <h2>My part</h2>
+  <div class="prose"><p>I worked on how customers behave. I grouped them by how empty they arrive, compared how long they stay with how much they charge, and looked at how this changes during the day. I built these charts in Python with Plotly and Dash.</p></div>
+  {{ parts.figures([("26%", "arrive nearly empty"), ("64%", "routine charging"), ("10%", "only top up")]) }}
+</section>
+
+<section id="findings">
+  <h2>What I found</h2>
+  {{ parts.finding("75%", "of sessions were slowed down", "Being slowed down is normal at this station.", "It happens to 80% of the cars that arrive nearly empty, and to 66% of those that only top up.") }}
+  {{ parts.finding("33 vs 21", "kWh, slowed down and not", "The slowed-down cars still got more energy.", "They asked for about twice as much power: 225 kW against 111 kW. So it is mostly the cars that ask for a lot that get slowed down.") }}
+  {{ parts.finding("30 min", "typical stay in both groups", "Slowed-down cars don't stay longer than the others.") }}
+  {{ parts.finding("50 points", "of battery gained in the evening", "Evening visitors charge the most, but the difference is small.", "The typical gain is 40 points in the morning, 45 in the afternoon and 47 at night.") }}
+</section>
+
+<section>
+  <h2>What went wrong, and the limits</h2>
+  <ul class="points">
+    <li>Our report said that slowed-down cars got less energy for the same stay. When the numbers were calculated again for this page, it was the other way round for every length of stay. This page shows the corrected result.</li>
+    <li>Only 71 cars came at night, so the night numbers are uncertain.</li>
+    <li>The groups come from the battery level alone. Nobody asked the drivers why they stopped.</li>
+    <li>This is one station with two outlets. Others may look different.</li>
+  </ul>
+</section>
+
+<p class="end">Look at who gets slowed down before you ask what slowing down does.</p>
+{% endblock %}

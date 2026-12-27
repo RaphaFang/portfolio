@@ -1,0 +1,13 @@
+{# Building blocks for project pages #}
+{% macro figures(items) %}<dl class="figures card">{% for number, label in items %}<div><dt>{{ label }}</dt><dd>{{ number }}</dd></div>{% endfor %}</dl>{% endmacro %}
+
+{% macro steps(items) %}<ol class="steps">{% for title, text in items %}<li><h3>{{ title }}</h3><p>{{ text }}</p></li>{% endfor %}</ol>{% endmacro %}
+
+{% macro finding(number, label, text, note="") %}<article class="finding card"><div><p class="big">{{ number }}</p><p class="quiet">{{ label }}</p></div><div><p class="says">{{ text }}</p>{% if note %}<p class="quiet">{{ note }}</p>{% endif %}</div></article>{% endmacro %}
+
+{# rows: (label, share of the full width from 0 to 1, text at the end, highlighted) #}
+{% macro bars(rows) %}<div class="bars">{% for label, share, text, hot in rows %}<div class="meter{{ ' hot' if hot }}"><span>{{ label }}</span><div class="bar"><i style="width:{{ (share * 100) | round(1) }}%"></i></div><span class="num">{{ text }}</span></div>{% endfor %}</div>{% endmacro %}
+
+{% macro choice(name, label, options, active) %}<div class="choice"><p class="quiet" id="{{ name }}-label">{{ label }}</p><div class="seg" role="group" aria-labelledby="{{ name }}-label">{% for value, text in options %}<button type="button" data-choice="{{ name }}" value="{{ value }}" aria-pressed="{{ 'true' if value == active else 'false' }}">{{ text }}</button>{% endfor %}</div></div>{% endmacro %}
+
+{% macro embed(id, value) %}<script type="application/json" id="{{ id }}">{{ value | tojson }}</script>{% endmacro %}

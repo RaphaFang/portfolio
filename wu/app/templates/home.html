@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% import "visuals.html" as visuals with context %}
+{% import "parts.html" as parts %}
+{% macro facts(items) %}<div class="facts card">{% for f in items %}<div><p class="quiet">{{ f.when }}</p><div><h3>{{ f.what }}</h3><p>{{ f.where }}</p>{% if f.text %}<p class="quiet">{{ f.text }}</p>{% endif %}</div></div>{% endfor %}</div>{% endmacro %}
+{% macro about(p) %}<div>{% if p.new %}<p class="eyebrow">New</p>{% endif %}<h4>{{ p.title }}</h4><p>{{ p.summary }}</p><p class="foot">{{ p.date }}. {{ p.tech | join(", ") }}</p></div>{% endmacro %}
+{% block scripts %}<script src="{{ asset('covers.js') }}" defer></script>
+<script src="/shared/hero.js" defer></script>{% endblock %}
+{% block kind %} class="home"{% endblock %}
+{% block main %}
+<header class="top" id="home">
+  <h1 class="lit" data-t="{{ profile.name }}">{{ profile.name }}</h1>
+  <div class="role"><p class="soft">{{ profile.tagline }}</p><a class="btn cv" href="/cv/">{{ icon("document") }}CV</a></div>
+  <div class="said"><p class="soft">I have worked with</p>
+    <ul>{% for p in projects %}<li><a href="/projects/{{ p.slug }}/" data-dots="{{ p.slug }}">{{ p.hero }}</a></li>{% endfor %}</ul></div>
+  <div class="field-of-dots"><canvas id="dots" aria-hidden="true"></canvas></div>
+  <p class="shown"><a id="dots-link" href="/projects/{{ shapes[0].id }}/">{{ shapes[0].name }}</a><span id="dots-text">{{ shapes[0].caption }}</span></p>
+  {{ parts.embed("shapes", shapes) }}
+</header>
+
+<section id="about">
+  <h2>About</h2>
+  {% for text in profile.about %}<p>{{ text }}</p>{% endfor %}
+  <p class="links">{% for label, href in profile.links %}<a href="{{ href }}" rel="me noopener">{{ label }}</a>{% endfor %}</p>
+</section>
+
+<section id="projects">
+  <h2>Projects</h2>
+  <div class="seg" role="group" aria-label="Sort projects by">{% for key, label in [("topic", "By topic"), ("tech", "By technology"), ("year", "By year")] %}<button type="button" data-sort="{{ key }}" aria-pressed="{{ 'true' if key == 'topic' else 'false' }}">{{ label }}</button>{% endfor %}</div>
+  {% for key, list in groups.items() %}
+  <div data-sorted="{{ key }}"{% if key != "topic" %} hidden{% endif %}>
+    {% for name, items in list %}
+    <h3 class="sub">{{ name }}</h3>
+    {% if key == "tech" %}<div class="rows">{% for p in items %}<a class="row" href="/projects/{{ p.slug }}/"><figure class="cover">{% if p.visual == "discover" %}{{ visuals.discover() }}{% else %}{{ drawings[p.slug] | safe }}{% endif %}</figure>{{ about(p) }}</a>{% endfor %}</div>
+    {% else %}<div class="cards">{% for p in items %}<a class="project card" href="/projects/{{ p.slug }}/">{{ about(p) }}<figure class="cover"><div>{{ visuals.draw(p.visual) }}</div><figcaption>{{ p.visual_caption }}</figcaption></figure></a>{% endfor %}</div>{% endif %}
+    {% endfor %}
+  </div>
+  {% endfor %}
+</section>
+
+<section id="experience"><h2>Experience</h2>{{ facts(experience) }}</section>
+
+<section id="education">
+  <h2>Education</h2>{{ facts(education) }}
+  <h3 class="sub">Certificates</h3>{{ facts(certificates) }}
+  <h3 class="sub">Languages</h3><div class="facts card">{% for l in languages %}<div><h3>{{ l.name }}</h3><p>{{ l.level }}{% if l.new %} <span class="new">New</span>{% endif %}</p></div>{% endfor %}</div>
+</section>
+{% endblock %}
+{% block tabs %}<span class="lens" id="lens"><i></i></span>{% for name in ("Home", "Projects", "Experience", "Education") %}<button type="button" data-t="{{ name | lower }}"{% if loop.first %} aria-current="true"{% endif %}>{{ icon(name | lower) }}{{ name }}</button>{% endfor %}{% endblock %}

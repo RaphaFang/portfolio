@@ -1,0 +1,49 @@
+{% extends "project.html" %}
+{% import "visuals.html" as visuals with context %}
+{% block middle %}<a href="#evening">{{ icon("look") }}Story</a><a href="#findings">{{ icon("findings") }}Findings</a>{% endblock %}
+{% block body %}
+<section>
+  <h2>The need</h2>
+  <p class="question">You can read every word on the menu and still not know what you are ordering.</p>
+  <div class="prose"><p>Many people in Denmark come from somewhere else. A menu in Danish and English helps them only halfway, because the names of dishes and ingredients mean little without the story behind them. Common Tongue is an idea for an app that shows a restaurant's menu in your own language, with pictures, ingredients and a short explanation.</p></div>
+  <figure class="window card"><div class="drawing">{{ visuals.menu() }}</div><figcaption style="text-align:center">The idea in one picture: the name of the dish becomes a description. Drawn for this site.</figcaption></figure>
+</section>
+
+<section>
+  <h2>My part</h2>
+  <div class="prose"><p>I wrote about the trend and the people behind it, made the customer journey together with anonymous member 1, and evaluated our survey. I also wrote the part about how we made decisions with so little certainty. Anonymous members 1 and 2 worked on the business model, the test plan and the prototype.</p></div>
+</section>
+
+<section id="evening">
+  <h2>One evening at a restaurant</h2>
+  {{ parts.steps([
+    ("The menu", "Althea lives in Denmark and comes from the Philippines. The menu is in Danish and English, but the dishes mean nothing to her."),
+    ("The phone", "She scans the menu with a translation app. The result is clumsy, and some ingredients are lost."),
+    ("The waiter", "She shows the translation to the staff. The conversation is awkward."),
+    ("The order", "She orders anyway, and isn't sure what will arrive."),
+  ]) }}
+  <p class="foot">Althea is invented. We used her story to see where an app could help.</p>
+</section>
+
+<section id="findings">
+  <h2>What we found</h2>
+  {{ parts.finding("Under 30", "answers to our survey", "Nearly everyone wanted a better way to read a menu.", "Most used Google Translate, and several found it slow or wrong.") }}
+  {{ parts.finding("5", "students tried the prototype", "They liked the stories behind the dishes. Some found the screen too full.", "So the layout became simpler. The team also showed the prototype to two restaurants in Copenhagen, and they wanted it to be easy to run.") }}
+</section>
+
+<section>
+  <h2>How we decided</h2>
+  <div class="prose"><p>We began with what we had: our own experience and people we could ask. Each talk changed the idea. At first it was only a translator. Then we heard that unfamiliar ingredients were as big a problem as the language, and the pictures and explanations came in. Only after that did we set fixed goals and plan towards them.</p></div>
+</section>
+
+<section>
+  <h2>The limits</h2>
+  <ul class="points">
+    <li>Most of the people who answered were classmates and people we knew. That is enough to go on with, and too little to prove a market.</li>
+    <li>People who like an idea don't always pay for it. We didn't test the price.</li>
+    <li>The project ended with a prototype. There is no finished app.</li>
+  </ul>
+</section>
+
+<p class="end">Translating the words was the easy part. What people missed was the meaning.</p>
+{% endblock %}

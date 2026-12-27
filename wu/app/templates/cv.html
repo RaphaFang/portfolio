@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}CV · {{ profile.name }}{% endblock %}
+{% macro list(items) %}{% for f in items %}<div class="entry"><p class="quiet">{{ f.when }}</p><div><h3>{{ f.what }}</h3><p>{{ f.where }}</p>{% if f.text %}<p>{{ f.text }}</p>{% endif %}</div></div>{% endfor %}{% endmacro %}
+{% block main %}
+<article class="paper">
+  <header class="hero">
+    <div class="title"><h1>{{ profile.full_name }}</h1><div class="meta"><button class="btn" type="button" id="print">{{ icon("document") }}Print or save as PDF</button></div></div>
+    <p class="soft">{{ profile.tagline }}</p>
+    <p class="foot">Denmark{% for label, href in profile.links %} · <a href="{{ href }}">{{ href | replace("https://www.", "") }}</a>{% endfor %}</p>
+  </header>
+  <section><h2>Experience</h2>{{ list(experience) }}</section>
+  <section><h2>Education</h2>{{ list(education) }}{{ list(certificates) }}</section>
+  <section><h2>Selected projects</h2>{% for p in projects %}<div class="entry"><p class="quiet">{{ p.date }}</p><div><h3><a href="/projects/{{ p.slug }}/">{{ p.title }}</a></h3><p>{{ p.summary }}</p><p class="quiet">{{ p.role }}. {{ p.tech | join(", ") }}</p></div></div>{% endfor %}</section>
+  <section><h2>Skills</h2>{% for name, text in skills %}<div class="entry"><p class="quiet">{{ name }}</p><p>{{ text }}</p></div>{% endfor %}<div class="entry"><p class="quiet">Languages</p><div>{% for l in languages %}<p>{{ l.name }}: {{ l.level[0] | lower }}{{ l.level[1:] }}{% if l.new %} <span class="new">New</span>{% endif %}</p>{% endfor %}</div></div></section>
+</article>
+{% endblock %}

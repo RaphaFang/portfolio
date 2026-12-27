@@ -1,0 +1,98 @@
+/* Loaded after /shared/base.css. That is Siyu's stylesheet, copied by scripts/copy_look.sh, and it carries the look of both sites: colours, letters,
+   panels, buttons, the bar at the bottom, the list on the left and the light switch. Here is only what this site adds. */
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+ol{list-style:none}
+.quiet{color:var(--soft)}
+.card{background:var(--card);border:1px solid var(--edge);border-radius:28px}
+.skip{position:fixed;left:12px;top:-60px;z-index:9;background:var(--tint);color:var(--on-tint);padding:10px 16px;border-radius:12px}.skip:focus{top:12px}
+.links a{text-decoration:underline 1px color-mix(in srgb,currentColor 45%,transparent);text-underline-offset:4px}
+
+/* First screen. The same as in siyu/site/index.html, so change both together. Only the size of the name on phones differs, because this name is shorter. */
+.top{display:grid;grid-template:"name" auto "role" auto "dots" minmax(230px,1fr) "shown" auto "said" auto/minmax(0,1fr);padding-inline:4px;min-height:min(820px,calc(100svh - 150px))}
+.top h1{grid-area:name;font-size:clamp(50px,12.4cqw,116px);line-height:.98;letter-spacing:-.05em;margin-left:-.04em}
+.role{grid-area:role;margin-top:12px;display:grid;gap:16px;justify-items:start}.role .cv{min-height:44px;padding:0 20px;font-size:16px}.role p{font-size:clamp(17px,2.3cqw,21px);line-height:1.4;letter-spacing:-.01em}
+.said{grid-area:said;margin-top:20px}.said ul{margin-top:6px}
+.said a{display:block;padding:7px 0;font-size:23px;line-height:1.2;font-weight:600;letter-spacing:-.02em;color:var(--soft);text-decoration:none;transition:color .2s;-webkit-touch-callout:none}
+.field-of-dots{grid-area:dots;position:relative;margin-top:24px}#dots{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
+.shown{grid-area:shown;margin-top:8px;font-size:15px;line-height:22px;color:var(--soft);min-height:84px}.shown a{display:block;width:fit-content;font-weight:600;padding-block:8px 6px}.shown span{display:block}
+@container(max-width:320px){.shown{min-height:106px}}
+@property --split{syntax:"<number>";inherits:true;initial-value:.009}
+.lit{position:relative;width:fit-content;isolation:isolate;color:light-dark(#000,#fff);white-space:nowrap;filter:drop-shadow(0 0 16px light-dark(transparent,rgb(255 255 255/.13)));animation:focus 1.5s cubic-bezier(.16,.8,.24,1) both}
+.lit::before,.lit::after{content:attr(data-t);content:attr(data-t)/"";position:absolute;inset:0;z-index:-1;color:light-dark(#19c3dd,#f0301c);transform-origin:var(--fx,50%) 60%;transform:scale(calc(1 + var(--split)));filter:blur(1.1px)}
+.lit::after{color:light-dark(#f0532d,#2f49ff);transform:scale(calc(1 - var(--split)))}
+@keyframes focus{from{--split:.05}}
+#dots{filter:saturate(.72)}[data-theme=light] #dots{mix-blend-mode:multiply}
+.said a.on{color:var(--ink);text-shadow:-1px 0 1px light-dark(rgb(0 190 220/.8),rgb(240 60 40/.8)),1px 0 1px light-dark(rgb(235 60 30/.7),rgb(50 90 255/.9))}
+@media(forced-colors:active){.lit::before,.lit::after{display:none}}
+@container(max-width:639px){.top{padding-top:44px}.top h1{font-size:26.5cqw}}
+@container(min-width:640px){.top{justify-items:center;text-align:center;grid-template:"name" auto "role" auto "dots" minmax(280px,1fr) "shown" auto "said" auto/minmax(0,1fr);min-height:min(830px,calc(100svh - 150px))}
+.top h1{font-size:clamp(84px,17cqw,156px)}.field-of-dots{width:min(100%,640px)}.role{justify-items:center}.shown{min-height:0}.shown a{margin-inline:auto}
+.said{position:relative;width:100%;margin-top:28px;text-align:left}.said>p{position:absolute;clip-path:inset(50%);white-space:nowrap}
+.said ul{display:grid;grid-template-rows:repeat(3,auto);grid-auto-flow:column;justify-content:space-between}.said a{padding:5px 0;font-size:clamp(17px,2.2cqw,20px);line-height:1.25;white-space:nowrap}}
+
+/* Home page: project cards, the short list by technology, and the lens in the bar. Also as in siyu/site/index.html */
+#about>p{max-width:680px}
+.home section>h2{font-size:32px;letter-spacing:-.022em}h3.sub{font-size:15px;color:var(--soft);padding:26px 4px 0}
+[data-sorted]{display:grid;gap:14px}.side [data-sorted]{display:block}
+.cards{display:grid;gap:18px}
+.project{display:flex;flex-direction:column;color:var(--ink);overflow:hidden;transition:transform .25s}.project:active{transform:scale(.98)}
+.project>div{padding:26px 24px 20px;display:grid;gap:10px;align-content:center}.project h4,.row h4{margin:0;font-size:28px;line-height:1.14;font-weight:700;letter-spacing:-.022em;text-wrap:balance}.project>div p:not(.eyebrow){color:var(--soft)}
+.cover{padding:0 24px 24px;display:grid;gap:14px;align-content:center}.cover figcaption{font-size:13px;line-height:1.4;color:var(--soft)}.cover>svg{display:block;width:100%;height:auto;overflow:visible}.cover img{display:block;width:100%;height:auto;aspect-ratio:480/290;object-fit:cover;object-position:top;border-radius:16px}
+.rows{background:var(--card);border:1px solid var(--edge);border-radius:28px;padding-inline:14px}.row{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center;padding:14px 0;color:var(--ink);border-bottom:1px solid var(--line)}.row:last-child{border:0}.row .cover{padding:0}.row .cover img{border-radius:8px}.row h4{font-size:19px;letter-spacing:-.01em}.row p:not(.eyebrow){color:var(--soft);font-size:15px}
+.row .line{fill:none;stroke:var(--c1);stroke-width:8;stroke-linejoin:round;stroke-linecap:round}.row .area{fill:var(--c1);opacity:.14}.row circle{fill:var(--c1);r:7px}.row circle.grey{fill:var(--c0);r:2.5px}.row .word{font-size:130px;font-weight:700;fill:var(--ink)}
+.lens{position:absolute;top:4px;left:0;height:54px;border-radius:27px;pointer-events:none}.lens i{position:absolute;inset:0;border-radius:27px;background:var(--pick);transition:transform var(--bounce-t) var(--bounce),background .2s}.lift .lens i{transform:scale(1.08,1.18);background:light-dark(rgb(255 255 255/.6),rgb(255 255 255/.16));box-shadow:0 6px 18px var(--shade),inset 0 1.5px 1px var(--rim),inset 0 -1.5px 1px var(--rim)}
+.home~.dock .tabs{touch-action:none;user-select:none;-webkit-user-select:none}.home~.dock button{touch-action:none}.home~.dock .tabs svg{pointer-events:none}
+@container(min-width:560px){.project{display:grid;grid-template-columns:1fr 1.15fr;min-height:300px}.project>div{padding:28px 12px 28px 32px}.project .cover{padding:28px 32px 24px 20px}}
+@container(min-width:640px){.row{grid-template-columns:128px 1fr;gap:18px}.rows{padding-inline:20px}}
+
+/* Rows of dates and facts, with the measures of Siyu's .group and .when */
+.facts{padding-inline:20px}.facts>div{padding:15px 0;border-bottom:1px solid var(--line);display:grid;gap:2px}.facts>div:last-child{border:0}
+.facts mark{background:none;color:var(--c2);font-weight:600}.facts em{font-style:normal;font-weight:600}.facts h3+p+.quiet{margin-top:6px}
+@container(min-width:640px){.facts>div{grid-template-columns:230px 1fr;gap:20px}}
+span.new{margin-left:6px;padding:2px 9px;border-radius:9px;background:var(--well);color:var(--warn);font-size:14px;font-weight:600}
+
+/* Small pictures on the cards */
+.mini-cols{position:relative;display:flex;align-items:flex-end;gap:3px;height:190px;border-bottom:1px solid var(--soft)}.mini-cols i{flex:1;background:var(--c1);border-radius:3px 3px 0 0}.mini-cols i.hot{background:var(--c2)}
+.mini-cols.limit::after{content:"";position:absolute;left:calc(var(--at) - 1.5px);top:0;bottom:0;border-left:1.5px dashed var(--soft)}
+.mini-axis{position:relative;display:flex;justify-content:space-between;margin-top:7px;font-size:13px;color:var(--soft)}.mini-axis span:nth-child(2):not(:last-child){position:absolute;transform:translateX(-50%)}
+.mini-menu{display:grid;grid-template-columns:1fr 48px 1fr;gap:14px;align-items:center;color:var(--soft)}.mini-menu div{aspect-ratio:3/4;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:12px;text-align:center;border-radius:18px;background:var(--well)}.mini-menu .on{background:var(--tint);color:var(--on-tint)}.mini-menu b{font-size:19px;line-height:1.25;color:var(--ink)}.mini-menu .on b{color:inherit}.mini-menu em,.mini-menu small{font-size:13px;font-style:normal}
+
+/* Project pages */
+.prose{max-width:688px;padding-inline:4px;display:grid;gap:14px}
+.question,.says,.end{text-wrap:balance;font-weight:600;letter-spacing:-.018em;line-height:1.3}.question{max-width:760px;font-size:24px}.says{font-size:20px}.end{max-width:760px;padding-inline:4px;font-size:26px}
+section>.points{max-width:760px;margin-inline:4px}
+.figures{margin:0;padding:20px;display:grid;gap:16px}.figures div{display:flex;flex-direction:column-reverse}.figures dt{font-size:15px}.figures dd{font-size:30px;line-height:1.15;letter-spacing:-.02em;font-weight:700;font-variant-numeric:tabular-nums}
+.finding{padding:26px 24px;display:grid;gap:16px;align-items:center}.finding .quiet{margin-top:8px}
+.steps{display:grid;gap:18px;counter-reset:step;padding-inline:4px}.steps li{position:relative;counter-increment:step;padding-left:46px}
+.steps li::before{content:counter(step);position:absolute;left:0;top:0;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--card);border:1px solid var(--edge);font-size:15px;font-weight:600}
+.steps li:not(:last-child)::after{content:"";position:absolute;top:38px;bottom:-10px;left:15px;border-left:1px solid var(--line)}
+.steps p{font-size:15px;color:var(--soft)}
+.stats .hot b{color:var(--c2)}.stats p{min-width:0}
+.panel>div>h3{margin-bottom:12px}
+.choices{display:flex;flex-wrap:wrap;gap:18px 28px}.choice{flex:1 1 320px;display:grid;gap:7px}.choice>p{font-size:15px}.choice .seg button{flex:1 1 auto;white-space:nowrap}
+.bars{display:grid;gap:11px}.meter{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:15px;line-height:1.3}.meter .num{min-width:3.2em;text-align:right}.meter.hot i{background:var(--c2)}
+.cover .bar{background:light-dark(#d5d2c7,#434347)}
+.columns{display:flex;align-items:flex-end;gap:2px;height:160px;border-bottom:1px solid var(--soft)}.columns i{flex:1;height:100%;display:flex;align-items:flex-end}.columns b{width:100%;min-height:2px;border-radius:4px 4px 0 0;background:var(--c1);transition:height .35s,background .2s}.columns i:hover b{opacity:.75}.columns .hot b{background:var(--c2)}.columns .dim b{background:var(--c0)}
+.axis{display:flex;justify-content:space-between;margin-top:8px;font-size:13px;color:var(--soft)}
+.rule{border-bottom:1px solid var(--line)}.rule>summary{display:grid;grid-template-columns:1fr auto 20px;gap:16px;padding:12px 0;color:var(--ink);text-decoration:none}.rule>summary::after{content:"";width:8px;height:8px;margin:-4px 0 0 6px;border:solid var(--soft);border-width:0 1.5px 1.5px 0;transform:rotate(45deg);transition:transform .2s}.rule[open]>summary::after{transform:translateY(4px) rotate(225deg)}.rule span span{display:block;font-size:15px;font-weight:400;color:var(--soft)}.rule b{font-size:20px;font-variant-numeric:tabular-nums}
+.rules{display:grid}
+pre{margin:0 0 18px;padding:16px;border-radius:16px;background:var(--well);font:14px/1.55 ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:0;overflow-x:auto}
+.window{overflow:hidden}.window img{display:block;width:100%;height:auto;border-bottom:1px solid var(--edge)}.window .drawing{max-width:440px;margin:0 auto;padding:28px 20px 4px}.window figcaption{padding:16px 20px 18px;font-size:15px;color:var(--soft)}
+.chart .at{stroke:var(--soft);stroke-dasharray:4 4;fill:none}.chart .name{font-weight:600;fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:7px}.chart circle{stroke:var(--card);stroke-width:2.5}
+.tip{position:fixed;z-index:8;max-width:min(300px,calc(100vw - 16px));padding:7px 12px;border-radius:11px;background:var(--tint);color:var(--on-tint);font-size:14px;line-height:1.35;pointer-events:none}
+/* These follow the width of the page itself, like the last part of base.css */
+@container(max-width:559px){.chart text{font-size:21px}.choice .seg button{padding-inline:5px;font-size:14px}.finding .big{font-size:min(54px,13.4cqw)}}
+@container(max-width:300px){.choice .seg button{padding-inline:2px;font-size:13px;letter-spacing:-.02em}}
+@container(min-width:560px){.figures{grid-template-columns:repeat(3,1fr);padding:24px 26px}.columns{height:190px;gap:3px}.meter{grid-template-columns:minmax(0,1.05fr) minmax(0,1.25fr) auto;gap:14px}}
+@container(min-width:740px){.finding{grid-template-columns:1fr 1fr;gap:32px;padding:34px 32px}.question{font-size:28px}.end{font-size:28px}
+.steps{grid-auto-flow:column;grid-auto-columns:1fr;gap:20px}.steps li{padding:46px 0 0}.steps li:not(:last-child)::after{top:15px;bottom:auto;left:42px;right:-8px;border-left:0;border-top:1px solid var(--line)}}
+
+/* The CV page. The class .cv belongs to the button on the home page. */
+.paper{display:contents}.paper section{gap:4px}.paper section>h2{margin-bottom:8px}.entry{padding:10px 4px;display:grid;gap:2px}
+@container(min-width:640px){.entry{grid-template-columns:200px 1fr;gap:6px 32px}}
+@media print{
+:root,:root[data-theme]{color-scheme:light;--bg:#fff;--card:#fff;--ink:#111;--soft:#555}
+.side,.dock,.theme,.meta,.skip,span.new{display:none!important}
+body{padding:0;font-size:12.5px}main{display:block;max-width:none;padding:0;container-type:normal}.hero{padding:0 4px;gap:4px;min-height:0}.hero .title{min-height:0;margin:0;padding:0}.hero h1{font-size:28px}.hero .foot{font-size:12px}
+.paper section{display:block;padding-top:16px}.paper section>h2{font-size:16px;margin-bottom:4px}.entry{padding:4px;grid-template-columns:160px 1fr;gap:4px 24px;font-size:12px;break-inside:avoid}.entry h3{font-size:13px}
+}

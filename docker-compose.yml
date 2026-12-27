@@ -1,5 +1,5 @@
 # Local:   docker compose up --build          http://localhost:8000
-# Server:  docker compose --profile web up -d --build    https://siyu.all-at-once.here
+# Server:  docker compose --profile web up -d --build    https://siyu.all-at-once.here and https://wu.all-at-once.here
 name: portfolio
 # Docker keeps every log line unless it is told to stop
 x-logs: &logs {driver: json-file, options: {max-size: 10m, max-file: "3"}}
@@ -16,6 +16,16 @@ services:
     tmpfs: ["/tmp"]
     cap_drop: ["ALL"]
     security_opt: ["no-new-privileges:true"]
+  wu:
+    build: ./wu
+    image: portfolio-wu
+    mem_limit: 128m
+    logging: *logs
+    restart: unless-stopped
+    read_only: true
+    tmpfs: ["/tmp"]
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
   web:
     image: caddy:2-alpine
     profiles: ["web"]
@@ -24,7 +34,7 @@ services:
     restart: unless-stopped
     ports: ["80:80", "443:443"]
     volumes: ["./Caddyfile:/etc/caddy/Caddyfile:ro", "caddy:/data"]
-    depends_on: [siyu]
+    depends_on: [siyu, wu]
 volumes:
   data:
   caddy:
