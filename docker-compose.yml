@@ -5,7 +5,7 @@ name: portfolio
 x-logs: &logs {driver: json-file, options: {max-size: 10m, max-file: "3"}}
 services:
   siyu:
-    build: .
+    build: ./siyu
     image: portfolio-app
     mem_limit: 1g
     logging: *logs
