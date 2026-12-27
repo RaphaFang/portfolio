@@ -49,4 +49,4 @@ jobs:
           (umask 077 && printf '%s\n' "$DEPLOY_KEY" > ~/.ssh/deploy)
           ssh -i ~/.ssh/deploy -o BatchMode=yes -o StrictHostKeyChecking=yes -o ServerAliveInterval=30 "admin@$HOST" deploy
       - name: The site answers
-        run: curl -fsS --retry 5 --retry-delay 3 --retry-all-errors https://all-at-once.here/api/health
+        run: curl -fsS --retry 12 --retry-delay 5 --retry-all-errors https://siyu.all-at-once.here/api/health

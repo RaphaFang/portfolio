@@ -1,10 +1,10 @@
 # Local:   docker compose up --build          http://localhost:8000
-# Server:  docker compose --profile web up -d --build    https://all-at-once.here
+# Server:  docker compose --profile web up -d --build    https://siyu.all-at-once.here
 name: portfolio
 # Docker keeps every log line unless it is told to stop
 x-logs: &logs {driver: json-file, options: {max-size: 10m, max-file: "3"}}
 services:
-  app:
+  siyu:
     build: .
     image: portfolio-app
     mem_limit: 1g
@@ -24,7 +24,7 @@ services:
     restart: unless-stopped
     ports: ["80:80", "443:443"]
     volumes: ["./Caddyfile:/etc/caddy/Caddyfile:ro", "caddy:/data"]
-    depends_on: [app]
+    depends_on: [siyu]
 volumes:
   data:
   caddy:
