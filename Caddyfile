@@ -1,6 +1,8 @@
 # Caddy gets and renews the HTTPS certificates by itself once each name points to the server.
 # One block for each site: its name, then the service in docker-compose.yml and the port it listens on.
 siyu.all-at-once.here {
+	@ledger path /tool/ledger /tool/ledger/* /api/ledger/*
+	reverse_proxy @ledger ledger:8000
 	reverse_proxy siyu:8000
 }
 wu.all-at-once.here {
